@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+
+<html lang="hu"><head><meta charset="utf-8" /><meta content="width=device-width, initial-scale=1" name="viewport" /><title>12. Virtuális környezetek és csomagok - Python 3.13.7 dokumentáció</title><style>body{max-width: 880px;margin: 2rem auto;font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;line-height:1.55;padding:0 1rem;} pre,code{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace;} pre{overflow:auto;background:#f5f5f7;padding:1rem;border-radius:8px;} h1,h2,h3{line-height:1.25} a{color:#0066cc;text-decoration:none} a:hover{text-decoration:underline} hr{border:none;border-top:1px solid #ddd;margin:2rem 0}</style></head><body><section id="virtual-environments-and-packages">
+<span id="tut-venv"></span><h1><span class="section-number">12. </span>Virtuális környezetek és<a class="headerlink" href="#virtual-environments-and-packages" title="Link to this heading">csomagok</a></h1>
+<section id="introduction">
+<h2><span class="section-number">12.1. </span><a class="headerlink" href="#introduction" title="Link to this heading">Bevezetés¶</a></h2>
+<p>A Python alkalmazások gyakran használnak olyan csomagokat és modulokat, amelyek nem a szabványos könyvtár részét képezik.  Az alkalmazásoknak néha szükségük van egy könyvtár egy adott verziójára, mert az alkalmazás megkövetelheti, hogy egy adott hibát kijavítsanak, vagy az alkalmazás a könyvtár interfészének egy elavult verzióját használva íródott.</p>
+<p>Ez azt jelenti, hogy nem biztos, hogy egy Python telepítés minden alkalmazás követelményeinek megfelel.  Ha az A alkalmazásnak egy adott modul 1.0-s verziójára van szüksége, de a B alkalmazásnak a 2.0-s verzióra, akkor a követelmények ütköznek, és az 1.0-s vagy a 2.0-s verzió telepítése miatt az egyik alkalmazás nem fog tudni futni.</p>
+<p>A megoldás erre a problémára egy <a class="reference internal" href="../glossary.html#term-virtual-environment"><span class="xref std std-term">virtuális környezet</span></a> létrehozása <a class="reference internal" href="../glossary.html#term-virtual-environment"><span class="xref std std-term">,</span></a> egy olyan önálló könyvtárfa, amely a Python adott verziójához tartozó Python telepítést és számos további csomagot tartalmaz.</p>
+<p>A különböző alkalmazások így különböző virtuális környezeteket használhatnak. Az ellentmondásos követelményekre vonatkozó korábbi példa megoldására az A alkalmazásnak lehet saját virtuális környezete az 1.0-s verzióval, míg a B alkalmazásnak van egy másik virtuális környezete a 2.0-s verzióval. Ha a B alkalmazásnak szüksége van egy könyvtár 3.0-s verzióra való frissítésére, ez nem befolyásolja az A alkalmazás környezetét.</p>
+</section>
+<section id="creating-virtual-environments">
+<h2><span class="section-number">12.2. </span>Virtuális<a class="headerlink" href="#creating-virtual-environments" title="Link to this heading">környezetek</a> létrehozása</h2>
+<p>A virtuális környezetek létrehozásához és kezeléséhez használt modul neve<a class="reference internal" href="../library/venv.html#module-venv" title="venv: Creation of virtual environments."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">venv</span></code></a>.  <a class="reference internal" href="../library/venv.html#module-venv" title="venv: Creation of virtual environments."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">venv</span></code></a> telepíti azt a Python verziót, amelyből a parancsot futtattuk (ahogyan azt a <a class="reference internal" href="../using/cmdline.html#cmdoption-version"><code class="xref std std-option docutils literal notranslate" translate="no"><span class="pre">--version</span></code></a> opcióval). Példányként a parancs végrehajtása a <code class="docutils literal notranslate" translate="no"><span class="pre">python3.12</span></code> a 3.12-es verziót fogja telepíteni.</p>
+<p>A virtuális környezet létrehozásához válasszunk egy könyvtárat, ahová a virtuális környezetet helyezzük, és futtassuk a <a class="reference internal" href="../library/venv.html#module-venv" title="venv: Creation of virtual environments."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">venv</span></code></a> modul szkriptként a könyvtár elérési útvonalával:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">venv</span> <span class="n">tutorial</span><span class="o">-</span><span class="n">env</span>
+</pre></div>
+</div>
+<p>Ez létrehozza a <code class="docutils literal notranslate" translate="no"><span class="pre">tutorial-env</span></code> könyvtárat, ha még nem létezik, és létrehozza a könyvtáron belül a Python-értelmező és a különböző támogató fájlok másolatát tartalmazó könyvtárakat is.</p>
+<p>A virtuális környezet gyakori könyvtárhelye a következő <code class="docutils literal notranslate" translate="no"><span class="pre">.venv</span></code>Ez a név a könyvtárat általában a shellben rejtve tartja, így nem lesz útban, miközben olyan nevet ad neki, amely megmagyarázza, hogy miért létezik a könyvtár. Megakadályozza továbbá az ütközéseket a <code class="docutils literal notranslate" translate="no"><span class="pre">.env</span></code> környezeti változó definíciós fájlokkal, amelyeket egyes eszközök támogatnak.</p>
+<p>Miután létrehozott egy virtuális környezetet, aktiválhatja azt.</p>
+<p>Windowson futtassa a következőt:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">tutorial</span><span class="o">-</span><span class="n">env</span>\<span class="n">Scripts</span>\<span class="n">activate</span>
+</pre></div>
+</div>
+<p>Unix vagy MacOS rendszereken futtassa:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">source</span> <span class="n">tutorial</span><span class="o">-</span><span class="n">env</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">activate</span>
+</pre></div>
+</div>
+<p>(Ez a szkript a bash héjhoz készült.  Ha<strong class="program">a csh vagy</strong> <strong class="program">a fish parancsértelmező (shell)eket</strong> használja, vannak alternatívák is<code class="docutils literal notranslate" translate="no"><span class="pre">activate.csh</span></code> és <code class="docutils literal notranslate" translate="no"><span class="pre">activate.fish</span></code> szkripteket kell használnia.)</p>
+<p>A virtuális környezet aktiválása megváltoztatja a parancsértelmező (shell) parancsértelmezőjének prompt jelét, hogy megmutassa, milyen virtuális környezetet használ, és úgy módosítja a környezetet, hogy a futtatásával<code class="docutils literal notranslate" translate="no"><span class="pre">python</span></code> a Python adott verzióját és telepítését kapja meg. Például:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre translate="no"><span></span>$<span class="w"> </span><span class="nb">source</span><span class="w"> </span>~/envs/tutorial-env/bin/activate
+<span class="o">(</span>tutorial-env<span class="o">)</span><span class="w"> </span>$<span class="w"> </span>python
+Python<span class="w"> </span><span class="m">3</span>.5.1<span class="w"> </span><span class="o">(</span>default,<span class="w"> </span>May<span class="w">  </span><span class="m">6</span><span class="w"> </span><span class="m">2016</span>,<span class="w"> </span><span class="m">10</span>:59:36<span class="o">)</span>
+<span class="w">  </span>...
+&gt;&gt;&gt;<span class="w"> </span>import<span class="w"> </span>sys
+&gt;&gt;&gt;<span class="w"> </span>sys.path
+<span class="o">[</span><span class="s1">''</span>,<span class="w"> </span><span class="s1">'/usr/local/lib/python35.zip'</span>,<span class="w"> </span>...,
+<span class="s1">'~/envs/tutorial-env/lib/python3.5/site-packages'</span><span class="o">]</span>
+&gt;&gt;&gt;
+</pre></div>
+</div>
+<p>A virtuális környezet deaktiválásahez írja be a következőt:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">deactivate</span>
+</pre></div>
+</div>
+<p>a terminálba.</p>
+</section>
+<section id="managing-packages-with-pip">
+<h2><span class="section-number">12.3. </span>Csomagok kezelése<a class="headerlink" href="#managing-packages-with-pip" title="Link to this heading">pip</a> csomagkezelő-vel</h2>
+<p>A pip nevű programmal telepíthet, frissíthet és távolíthat el csomagokat.  Alapértelmezés szerint <code class="docutils literal notranslate" translate="no"><span class="pre">pip</span></code> a <a class="reference external" href="https://pypi.org">Python Package Indexből</a> telepíti a csomagokat <a class="reference external" href="https://pypi.org">.</a> A Python Csomag Indexet böngészheted, ha a webböngésződben megnyitod.</p>
+<p><code class="docutils literal notranslate" translate="no"><span class="pre">pip</span></code> A pip programnak számok alparancsa van: "(A Python modulok telepítése című útmutatóban találja meg <a class="reference internal" href="../installing/index.html#installing-index"><span class="std std-ref">a teljes dokumentációt</span></a>. <code class="docutils literal notranslate" translate="no"><span class="pre">pip</span></code>.)</p>
+<p>A csomag nevének megadásával telepítheti a csomag legújabb verzióját:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre translate="no"><span></span><span class="o">(</span>tutorial-env<span class="o">)</span><span class="w"> </span>$<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>novas
+Collecting<span class="w"> </span>novas
+<span class="w">  </span>Downloading<span class="w"> </span>novas-3.1.1.3.tar.gz<span class="w"> </span><span class="o">(</span>136kB<span class="o">)</span>
+Installing<span class="w"> </span>collected<span class="w"> </span>packages:<span class="w"> </span>novas
+<span class="w">  </span>Running<span class="w"> </span>setup.py<span class="w"> </span>install<span class="w"> </span><span class="k">for</span><span class="w"> </span>novas
+Successfully<span class="w"> </span>installed<span class="w"> </span>novas-3.1.1.3
+</pre></div>
+</div>
+<p>Egy csomag egy adott verzióját is telepítheti a csomag nevének megadásával, amelyet a következő karakter követ. <code class="docutils literal notranslate" translate="no"><span class="pre">==</span></code> és a verziószám megadása után:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre translate="no"><span></span><span class="o">(</span>tutorial-env<span class="o">)</span><span class="w"> </span>$<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">requests</span><span class="o">==</span><span class="m">2</span>.6.0
+Collecting<span class="w"> </span><span class="nv">requests</span><span class="o">==</span><span class="m">2</span>.6.0
+<span class="w">  </span>Using<span class="w"> </span>cached<span class="w"> </span>requests-2.6.0-py2.py3-none-any.whl
+Installing<span class="w"> </span>collected<span class="w"> </span>packages:<span class="w"> </span>requests
+Successfully<span class="w"> </span>installed<span class="w"> </span>requests-2.6.0
+</pre></div>
+</div>
+<p>Ha újra lefuttatja ezt a parancsot, <code class="docutils literal notranslate" translate="no"><span class="pre">pip</span></code> észreveszi, hogy a kért verzió már telepítve van, és nem tesz semmit.  Megad egy másik verziószámot is, hogy megkapja azt a verziót, vagy futtathatja a következő parancsot <code class="docutils literal notranslate" translate="no"><span class="pre">python</span>
+<span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--upgrade</span></code> a csomagot a legújabb verzióra frissíti:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre translate="no"><span></span><span class="o">(</span>tutorial-env<span class="o">)</span><span class="w"> </span>$<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>requests
+Collecting<span class="w"> </span>requests
+Installing<span class="w"> </span>collected<span class="w"> </span>packages:<span class="w"> </span>requests
+<span class="w">  </span>Found<span class="w"> </span>existing<span class="w"> </span>installation:<span class="w"> </span>requests<span class="w"> </span><span class="m">2</span>.6.0
+<span class="w">    </span>Uninstalling<span class="w"> </span>requests-2.6.0:
+<span class="w">      </span>Successfully<span class="w"> </span>uninstalled<span class="w"> </span>requests-2.6.0
+Successfully<span class="w"> </span>installed<span class="w"> </span>requests-2.7.0
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate" translate="no"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">uninstall</span></code> amelyet egy vagy több csomag neve követ, eltávolítja a csomagokat a virtuális környezetből.</p>
+<p><code class="docutils literal notranslate" translate="no"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">show</span></code> megjeleníti az adott csomagra vonatkozó információkat:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre translate="no"><span></span><span class="o">(</span>tutorial-env<span class="o">)</span><span class="w"> </span>$<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>show<span class="w"> </span>requests
+---
+Metadata-Version:<span class="w"> </span><span class="m">2</span>.0
+Name:<span class="w"> </span>requests
+Version:<span class="w"> </span><span class="m">2</span>.7.0
+Summary:<span class="w"> </span>Python<span class="w"> </span>HTTP<span class="w"> </span><span class="k">for</span><span class="w"> </span>Humans.
+Home-page:<span class="w"> </span>http://python-requests.org
+Author:<span class="w"> </span>Kenneth<span class="w"> </span>Reitz
+Author-email:<span class="w"> </span>me@kennethreitz.com
+License:<span class="w"> </span>Apache<span class="w"> </span><span class="m">2</span>.0
+Location:<span class="w"> </span>/Users/akuchling/envs/tutorial-env/lib/python3.4/site-packages
+Requires:
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate" translate="no"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">list</span></code> megjeleníti a virtuális környezetbe telepített összes csomagot:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre translate="no"><span></span><span class="o">(</span>tutorial-env<span class="o">)</span><span class="w"> </span>$<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>list
+novas<span class="w"> </span><span class="o">(</span><span class="m">3</span>.1.1.3<span class="o">)</span>
+numpy<span class="w"> </span><span class="o">(</span><span class="m">1</span>.9.2<span class="o">)</span>
+pip<span class="w"> </span><span class="o">(</span><span class="m">7</span>.0.3<span class="o">)</span>
+requests<span class="w"> </span><span class="o">(</span><span class="m">2</span>.7.0<span class="o">)</span>
+setuptools<span class="w"> </span><span class="o">(</span><span class="m">16</span>.0<span class="o">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate" translate="no"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">freeze</span></code> a telepített csomagok hasonló listáját adja ki, de a kimenet a következő formátumot használja <code class="docutils literal notranslate" translate="no"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span></code> Gyakori szokás, hogy ezt a listát a csomagok listájába helyezzük. <code class="docutils literal notranslate" translate="no"><span class="pre">requirements.txt</span></code> fájlba:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre translate="no"><span></span><span class="o">(</span>tutorial-env<span class="o">)</span><span class="w"> </span>$<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>freeze<span class="w"> </span>&gt;<span class="w"> </span>requirements.txt
+<span class="o">(</span>tutorial-env<span class="o">)</span><span class="w"> </span>$<span class="w"> </span>cat<span class="w"> </span>requirements.txt
+<span class="nv">novas</span><span class="o">==</span><span class="m">3</span>.1.1.3
+<span class="nv">numpy</span><span class="o">==</span><span class="m">1</span>.9.2
+<span class="nv">requests</span><span class="o">==</span><span class="m">2</span>.7.0
+</pre></div>
+</div>
+<p>A <code class="docutils literal notranslate" translate="no"><span class="pre">requirements.txt</span></code> ezután a verziókezelőben rögzíthető és az alkalmazás részeként szállítható.  A felhasználók ezután az összes szükséges csomagot telepíthetik a <code class="docutils literal notranslate" translate="no"><span class="pre">install</span> <span class="pre">-r</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre translate="no"><span></span><span class="o">(</span>tutorial-env<span class="o">)</span><span class="w"> </span>$<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+Collecting<span class="w"> </span><span class="nv">novas</span><span class="o">==</span><span class="m">3</span>.1.1.3<span class="w"> </span><span class="o">(</span>from<span class="w"> </span>-r<span class="w"> </span>requirements.txt<span class="w"> </span><span class="o">(</span>line<span class="w"> </span><span class="m">1</span><span class="o">))</span>
+<span class="w">  </span>...
+Collecting<span class="w"> </span><span class="nv">numpy</span><span class="o">==</span><span class="m">1</span>.9.2<span class="w"> </span><span class="o">(</span>from<span class="w"> </span>-r<span class="w"> </span>requirements.txt<span class="w"> </span><span class="o">(</span>line<span class="w"> </span><span class="m">2</span><span class="o">))</span>
+<span class="w">  </span>...
+Collecting<span class="w"> </span><span class="nv">requests</span><span class="o">==</span><span class="m">2</span>.7.0<span class="w"> </span><span class="o">(</span>from<span class="w"> </span>-r<span class="w"> </span>requirements.txt<span class="w"> </span><span class="o">(</span>line<span class="w"> </span><span class="m">3</span><span class="o">))</span>
+<span class="w">  </span>...
+Installing<span class="w"> </span>collected<span class="w"> </span>packages:<span class="w"> </span>novas,<span class="w"> </span>numpy,<span class="w"> </span>requests
+<span class="w">  </span>Running<span class="w"> </span>setup.py<span class="w"> </span>install<span class="w"> </span><span class="k">for</span><span class="w"> </span>novas
+Successfully<span class="w"> </span>installed<span class="w"> </span>novas-3.1.1.3<span class="w"> </span>numpy-1.9.2<span class="w"> </span>requests-2.7.0
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate" translate="no"><span class="pre">pip</span></code> számos további lehetőséggel rendelkezik.  A <a class="reference internal" href="../installing/index.html#installing-index"><span class="std std-ref">Python modulok telepítése</span></a>című útmutatóban található a teljes dokumentáció a következő témakörökhöz <code class="docutils literal notranslate" translate="no"><span class="pre">pip</span></code>.  Ha írtál egy csomagot, és elérhetővé akarod tenni a Python Package Indexen, nézd meg a Python <a class="reference external" href="https://packaging.python.org/en/latest/tutorials/packaging-projects/">csomagolási felhasználói kézikönyvet.</a></p>
+</section>
+</section><div class="clearer"></div></body></html>

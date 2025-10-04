@@ -1,0 +1,250 @@
+﻿<!DOCTYPE html>
+
+<html lang="hu"><head><meta charset="utf-8" /><meta content="width=device-width, initial-scale=1" name="viewport" /><title>10. Rövid túra a szabványos könyvtárban - Python 3.13.7 dokumentáció</title><style>body{max-width: 880px;margin: 2rem auto;font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;line-height:1.55;padding:0 1rem;} pre,code{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace;} pre{overflow:auto;background:#f5f5f7;padding:1rem;border-radius:8px;} h1,h2,h3{line-height:1.25} a{color:#0066cc;text-decoration:none} a:hover{text-decoration:underline} hr{border:none;border-top:1px solid #ddd;margin:2rem 0}</style></head><body><section id="brief-tour-of-the-standard-library">
+<span id="tut-brieftour"></span><h1><span class="section-number">10. </span>A szabványos<a class="headerlink" href="#brief-tour-of-the-standard-library" title="Link to this heading">könyvtár</a> rövid bemutatása¶</h1>
+<section id="operating-system-interface">
+<span id="tut-os-interface"></span><h2><span class="section-number">10.1. </span>Operációs rendszer<a class="headerlink" href="#operating-system-interface" title="Link to this heading">interfész¶</a></h2>
+<p>A <a class="reference internal" href="../library/os.html#module-os" title="os: Miscellaneous operating system interfaces."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">os</span></code></a> modul több tucatnyi függvényt biztosít az operációs rendszerrel való interakcióhoz:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span>      <span class="c1"># Return the current working directory</span>
+<span class="go">'C:\\Python313'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="s1">'/server/accesslogs'</span><span class="p">)</span>   <span class="c1"># Change current working directory</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">os</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="s1">'mkdir today'</span><span class="p">)</span>   <span class="c1"># Run the command mkdir in the system shell</span>
+<span class="go">0</span>
+</pre></div>
+</div>
+<p>Mindenképpen használja a <code class="docutils literal notranslate" translate="no"><span class="pre">import</span> <span class="pre">os</span></code> stílus helyett <code class="docutils literal notranslate" translate="no"><span class="pre">from</span> <span class="pre">os</span> <span class="pre">import</span> <span class="pre">*</span></code>.  Ezáltal a <a class="reference internal" href="../library/os.html#os.open" title="os.open"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">os.open()</span></code></a> hogy ne árnyékolja be a beépített <a class="reference internal" href="../library/functions.html#open" title="open"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">open()</span></code></a> függvényt, amely sokkal másképp működik.</p>
+<p id="index-0">A beépített <a class="reference internal" href="../library/functions.html#dir" title="dir"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">dir()</span></code></a> és a <a class="reference internal" href="../library/functions.html#help" title="help"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">help()</span></code></a> függvények interaktív segédeszközökként hasznosak az olyan nagy modulokkal való munkához, mint a <a class="reference internal" href="../library/os.html#module-os" title="os: Miscellaneous operating system interfaces."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">os</span></code></a>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">dir</span><span class="p">(</span><span class="n">os</span><span class="p">)</span>
+<span class="go">&lt;returns a list of all module functions&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">help</span><span class="p">(</span><span class="n">os</span><span class="p">)</span>
+<span class="go">&lt;returns an extensive manual page created from the module's docstrings&gt;</span>
+</pre></div>
+</div>
+<p>A napi fájl- és könyvtárkezelési feladatokhoz a <a class="reference internal" href="../library/shutil.html#module-shutil" title="shutil: High-level file operations, including copying."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">shutil</span></code></a> modul egy magasabb szintű, könnyebben használható felületet biztosít:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">shutil</span><span class="o">.</span><span class="n">copyfile</span><span class="p">(</span><span class="s1">'data.db'</span><span class="p">,</span> <span class="s1">'archive.db'</span><span class="p">)</span>
+<span class="go">'archive.db'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">shutil</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="s1">'/build/executables'</span><span class="p">,</span> <span class="s1">'installdir'</span><span class="p">)</span>
+<span class="go">'installdir'</span>
+</pre></div>
+</div>
+</section>
+<section id="file-wildcards">
+<span id="tut-file-wildcards"></span><h2><span class="section-number">10.2. </span>Fájl<a class="headerlink" href="#file-wildcards" title="Link to this heading">vadkártyák¶</a></h2>
+<p>A <a class="reference internal" href="../library/glob.html#module-glob" title="glob: Unix shell style pathname pattern expansion."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">glob</span></code></a> modul egy olyan funkciót biztosít, amellyel a könyvtárak vadkártyás kereséseiből fájllistákat készíthet:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">glob</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s1">'*.py'</span><span class="p">)</span>
+<span class="go">['primes.py', 'random.py', 'quote.py']</span>
+</pre></div>
+</div>
+</section>
+<section id="command-line-arguments">
+<span id="tut-command-line-arguments"></span><h2><span class="section-number">10.3. </span>Parancssor<a class="headerlink" href="#command-line-arguments" title="Link to this heading">argumentumok¶</a></h2>
+<p>A gyakori segédprogramok szkriptjeinek gyakran kell feldolgozniuk a parancssori argumentumokat. Ezeket az argumentumokat a <a class="reference internal" href="../library/sys.html#module-sys" title="sys: Access system-specific parameters and functions."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">sys</span></code></a> modul argv <em>attribútumában</em> tárolódnak listaként.  Vegyük például a következőt <code class="file docutils literal notranslate" translate="no"><span class="pre">demo.py</span></code> file:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="c1"># File demo.py</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Itt van a kimenet a futtatás után <code class="docutils literal notranslate" translate="no"><span class="pre">python</span> <span class="pre">demo.py</span> <span class="pre">one</span> <span class="pre">two</span> <span class="pre">three</span></code> parancssoron történő futtatása:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="p">[</span><span class="s1">'demo.py'</span><span class="p">,</span> <span class="s1">'one'</span><span class="p">,</span> <span class="s1">'two'</span><span class="p">,</span> <span class="s1">'three'</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>A <a class="reference internal" href="../library/argparse.html#module-argparse" title="argparse: Command-line option and argument parsing library."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">argparse</span></code></a> modul kifinomultabb mechanizmust biztosít a parancssori argumentumok feldolgozásához.  A következő szkript egy vagy több fájlnevet és a megjelenítendő sorok opcionális számát vonja ki:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+
+<span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span>
+    <span class="n">prog</span><span class="o">=</span><span class="s1">'top'</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s1">'Show top lines from each file'</span><span class="p">)</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'filenames'</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s1">'+'</span><span class="p">)</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'-l'</span><span class="p">,</span> <span class="s1">'--lines'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Ha a parancssorból futtatja a <code class="docutils literal notranslate" translate="no"><span class="pre">python</span> <span class="pre">top.py</span> <span class="pre">--lines=5</span> <span class="pre">alpha.txt</span>
+<span class="pre">beta.txt</span></code>, a szkript beállítja a <code class="docutils literal notranslate" translate="no"><span class="pre">args.lines</span></code> a  értéket. <code class="docutils literal notranslate" translate="no"><span class="pre">5</span></code> és <code class="docutils literal notranslate" translate="no"><span class="pre">args.filenames</span></code>
+a  címre. <code class="docutils literal notranslate" translate="no"><span class="pre">['alpha.txt',</span> <span class="pre">'beta.txt']</span></code>.</p>
+</section>
+<section id="error-output-redirection-and-program-termination">
+<span id="tut-stderr"></span><h2><span class="section-number">10.4. </span>Hibakimenet átirányítása és a program<a class="headerlink" href="#error-output-redirection-and-program-termination" title="Link to this heading">befejezése¶</a></h2>
+<p>A <a class="reference internal" href="../library/sys.html#module-sys" title="sys: Access system-specific parameters and functions."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">sys</span></code></a> modul rendelkezik attribútumokkal <em>az stdin,</em> <em>stdout és</em> stderr számára is. <em>Ez utóbbi</em> hasznos a figyelmeztetések és hibaüzenetek kiadásához, hogy azok akkor is láthatóak legyenek, ha az stdout <em>át lett irányítva</em>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'Warning, log file not found starting a new one</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="go">Warning, log file not found starting a new one</span>
+</pre></div>
+</div>
+<p>A szkript befejezésének legközvetlenebb módja a <code class="docutils literal notranslate" translate="no"><span class="pre">sys.exit()</span></code>.</p>
+</section>
+<section id="string-pattern-matching">
+<span id="tut-string-pattern-matching"></span><h2><span class="section-number">10.5. </span>Sztringek minták<a class="headerlink" href="#string-pattern-matching" title="Link to this heading">egyeztetése¶</a></h2>
+<p>A <a class="reference internal" href="../library/re.html#module-re" title="re: Regular expression operations."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">re</span></code></a> modul szabályos kifejezések eszközeit biztosítja a fejlett sztring-feldolgozáshoz. Az összetett megfeleltetésekhez és manipulációkhoz a reguláris kifejezések tömör, optimalizált megoldásokat kínálnak:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s1">'\bf[a-z]*'</span><span class="p">,</span> <span class="s1">'which foot or hand fell fastest'</span><span class="p">)</span>
+<span class="go">['foot', 'fell', 'fastest']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">'(\b[a-z]+) \1'</span><span class="p">,</span> <span class="sa">r</span><span class="s1">'\1'</span><span class="p">,</span> <span class="s1">'cat in the the hat'</span><span class="p">)</span>
+<span class="go">'cat in the hat'</span>
+</pre></div>
+</div>
+<p>Ha csak egyszerű képességekre van szükség, a sztring-metódusok előnyben részesülnek, mert könnyebben olvashatók és hibakereshetők:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="s1">'tea for too'</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'too'</span><span class="p">,</span> <span class="s1">'two'</span><span class="p">)</span>
+<span class="go">'tea for two'</span>
+</pre></div>
+</div>
+</section>
+<section id="mathematics">
+<span id="tut-mathematics"></span><h2><span class="section-number">10.6. </span><a class="headerlink" href="#mathematics" title="Link to this heading">Matematika¶</a></h2>
+<p>A <a class="reference internal" href="../library/math.html#module-math" title="math: Mathematical functions (sin() etc.)."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">math</span></code></a> modul hozzáférést biztosít a lebegőpontos matematika mögöttes C könyvtári függvényeihez:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">4</span><span class="p">)</span>
+<span class="go">0.70710678118654757</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">1024</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">10.0</span>
+</pre></div>
+</div>
+<p>A <a class="reference internal" href="../library/random.html#module-random" title="random: Generate pseudo-random numbers with various common distributions."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">random</span></code></a> modul eszközöket biztosít a véletlenszerű kiválasztások elvégzéséhez:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'pear'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">])</span>
+<span class="go">'apple'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">random</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">),</span> <span class="mi">10</span><span class="p">)</span>   <span class="c1"># sampling without replacement</span>
+<span class="go">[30, 83, 16, 4, 8, 81, 41, 50, 18, 33]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span>    <span class="c1"># random float from the interval [0.0, 1.0)</span>
+<span class="go">0.17970987693706186</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">random</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>    <span class="c1"># random integer chosen from range(6)</span>
+<span class="go">4</span>
+</pre></div>
+</div>
+<p>A <a class="reference internal" href="../library/statistics.html#module-statistics" title="statistics: Mathematical statistics functions"><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">statistics</span></code></a> modul alapvető statisztikai property tulajdonságokat (átlag, medián, szórás stb.) számadatokból számol ki:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">statistics</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mf">2.75</span><span class="p">,</span> <span class="mf">1.75</span><span class="p">,</span> <span class="mf">1.25</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.25</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">statistics</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="go">1.6071428571428572</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">statistics</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="go">1.25</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">statistics</span><span class="o">.</span><span class="n">variance</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="go">1.3720238095238095</span>
+</pre></div>
+</div>
+<p>A SciPy projekt &lt;<a class="reference external" href="https://scipy.org">HTTPS://scipy</a>.org&gt; számos más modul tartalmaz numerikus számításokhoz.</p>
+</section>
+<section id="internet-access">
+<span id="tut-internet-access"></span><h2><span class="section-number">10.7. </span>Internet<a class="headerlink" href="#internet-access" title="Link to this heading">hozzáférés¶</a></h2>
+<p>Az internet eléréséhez és az internetes protokollok feldolgozásához számos modul áll rendelkezésre. A két legegyszerűbb a következő <a class="reference internal" href="../library/urllib.request.html#module-urllib.request" title="urllib.request: Extensible library for opening URLs."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">urllib.request</span></code></a> az URL-ekből történő adatlekérdezéshez és <a class="reference internal" href="../library/smtplib.html#module-smtplib" title="smtplib: SMTP protocol client (requires sockets)."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">smtplib</span></code></a> a levelek küldése:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">urllib.request</span><span class="w"> </span><span class="kn">import</span> <span class="n">urlopen</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">urlopen</span><span class="p">(</span><span class="s1">'http://worldtimeapi.org/api/timezone/etc/UTC.txt'</span><span class="p">)</span> <span class="k">as</span> <span class="n">response</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">response</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span>             <span class="c1"># Convert bytes to a str</span>
+<span class="gp">... </span>        <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'datetime'</span><span class="p">):</span>
+<span class="gp">... </span>            <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">rstrip</span><span class="p">())</span>         <span class="c1"># Remove trailing newline</span>
+<span class="gp">...</span>
+<span class="go">datetime: 2022-01-01T01:36:47.689215+00:00</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">smtplib</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">server</span> <span class="o">=</span> <span class="n">smtplib</span><span class="o">.</span><span class="n">SMTP</span><span class="p">(</span><span class="s1">'localhost'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">server</span><span class="o">.</span><span class="n">sendmail</span><span class="p">(</span><span class="s1">'soothsayer@example.org'</span><span class="p">,</span> <span class="s1">'jcaesar@example.org'</span><span class="p">,</span>
+<span class="gp">... </span><span class="sd">"""To: jcaesar@example.org</span>
+<span class="gp">... </span><span class="sd">From: soothsayer@example.org</span>
+<span class="gp">...</span>
+<span class="gp">... </span><span class="sd">Beware the Ides of March.</span>
+<span class="gp">... </span><span class="sd">"""</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">server</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>(Megjegyzendő, hogy a második példához egy localhoston futó levelezőszerverre van szükség.)</p>
+</section>
+<section id="dates-and-times">
+<span id="tut-dates-and-times"></span><h2><span class="section-number">10.8. </span>Dátumok és<a class="headerlink" href="#dates-and-times" title="Link to this heading">időpontok¶</a></h2>
+<p>A <a class="reference internal" href="../library/datetime.html#module-datetime" title="datetime: Basic date and time types."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">datetime</span></code></a> modul a dátumok és időpontok egyszerű és összetett módon történő manipulálására szolgáló osztályokat biztosít. Míg a dátum- és időaritmetika támogatott, az implementáció középpontjában a kimeneti formázás és manipuláció hatékony tagkiemelése áll.  A modul támogatja az időzóna-tudatos objektumokat is.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># dates are easily constructed and formatted</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">now</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">now</span>
+<span class="go">datetime.date(2003, 12, 2)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">now</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%m-</span><span class="si">%d</span><span class="s2">-%y. </span><span class="si">%d</span><span class="s2"> %b %Y is a %A on the </span><span class="si">%d</span><span class="s2"> day of %B."</span><span class="p">)</span>
+<span class="go">'12-02-03. 02 Dec 2003 is a Tuesday on the 02 day of December.'</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># dates support calendar arithmetic</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">birthday</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">1964</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">age</span> <span class="o">=</span> <span class="n">now</span> <span class="o">-</span> <span class="n">birthday</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">age</span><span class="o">.</span><span class="n">days</span>
+<span class="go">14368</span>
+</pre></div>
+</div>
+</section>
+<section id="data-compression">
+<span id="tut-data-compression"></span><h2><span class="section-number">10.9. </span>Adattömörítés<a class="headerlink" href="#data-compression" title="Link to this heading">¶</a></h2>
+<p>Az általános adatarchiválási és tömörítési formátumokat közvetlenül támogatják a modulok, többek között: <a class="reference internal" href="../library/zlib.html#module-zlib" title="zlib: Low-level interface to compression and decompression routines compatible with gzip."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">zlib</span></code></a>, <a class="reference internal" href="../library/gzip.html#module-gzip" title="gzip: Interfaces for gzip compression and decompression using file objects."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">gzip</span></code></a>, <a class="reference internal" href="../library/bz2.html#module-bz2" title="bz2: Interfaces for bzip2 compression and decompression."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">bz2</span></code></a>, <a class="reference internal" href="../library/lzma.html#module-lzma" title="lzma: A Python wrapper for the liblzma compression library."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">lzma</span></code></a>, <a class="reference internal" href="../library/zipfile.html#module-zipfile" title="zipfile: Read and write ZIP-format archive files."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">zipfile</span></code></a> és a<a class="reference internal" href="../library/tarfile.html#module-tarfile" title="tarfile: Read and write tar-format archive files."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">tarfile</span></code></a>.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">zlib</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">'witch which has which witches wrist watch'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="go">41</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">zlib</span><span class="o">.</span><span class="n">compress</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<span class="go">37</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">zlib</span><span class="o">.</span><span class="n">decompress</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<span class="go">b'witch which has which witches wrist watch'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">zlib</span><span class="o">.</span><span class="n">crc32</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="go">226805979</span>
+</pre></div>
+</div>
+</section>
+<section id="performance-measurement">
+<span id="tut-performance-measurement"></span><h2><span class="section-number">10.10. </span>Teljesítménymérés<a class="headerlink" href="#performance-measurement" title="Link to this heading">¶</a></h2>
+<p>Néhány Python-felhasználó mély érdeklődést mutat az iránt, hogy megismerje ugyanazon probléma különböző megközelítéseinek relatív teljesítményét. A Python olyan mérőeszközt biztosít, amely azonnal választ ad ezekre a kérdésekre.</p>
+<p>Például csábító lehet a tuple packing és unpacking funkció használata az argumentumok cseréjének hagyományos megközelítése helyett. A <a class="reference internal" href="../library/timeit.html#module-timeit" title="timeit: Measure the execution time of small code snippets."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">timeit</span></code></a>
+modul gyorsan demonstrálja a szerény teljesítményelőnyt:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">timeit</span><span class="w"> </span><span class="kn">import</span> <span class="n">Timer</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Timer</span><span class="p">(</span><span class="s1">'t=a; a=b; b=t'</span><span class="p">,</span> <span class="s1">'a=1; b=2'</span><span class="p">)</span><span class="o">.</span><span class="n">timeit</span><span class="p">()</span>
+<span class="go">0.57535828626024577</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Timer</span><span class="p">(</span><span class="s1">'a,b = b,a'</span><span class="p">,</span> <span class="s1">'a=1; b=2'</span><span class="p">)</span><span class="o">.</span><span class="n">timeit</span><span class="p">()</span>
+<span class="go">0.54962537085770791</span>
+</pre></div>
+</div>
+<p>Szemben a <a class="reference internal" href="../library/timeit.html#module-timeit" title="timeit: Measure the execution time of small code snippets."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">timeit</span></code></a>finom granularitási szintjével ellentétben a <a class="reference internal" href="../library/profile.html#module-profile" title="profile: Python source profiler."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">profile</span></code></a> és a<a class="reference internal" href="../library/profile.html#module-pstats" title="pstats: Statistics object for use with the profiler."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">pstats</span></code></a> modulok eszközöket biztosítanak a nagyobb kódblokkok időkritikus szakaszainak azonosítására.</p>
+</section>
+<section id="quality-control">
+<span id="tut-quality-control"></span><h2><span class="section-number">10.11. </span><a class="headerlink" href="#quality-control" title="Link to this heading">Min</a>őségellenőrzés¶</h2>
+<p>A magas minőségű szoftverek fejlesztésének egyik megközelítése, hogy minden egyes függvényhez teszteket írunk a fejlesztés során, és ezeket a teszteket a fejlesztési folyamat során gyakran futtatjuk.</p>
+<p>A <a class="reference internal" href="../library/doctest.html#module-doctest" title="doctest: Test pieces of code within docstrings."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">doctest</span></code></a> modul egy eszközt biztosít a modul átvizsgálására és a program doksistringeibe ágyazott tesztek érvényesítésére.  A tesztek építése olyan egyszerű, mint egy tipikus hívás kivágása és beillesztése az eredményeivel együtt a doksistringbe. Ez javítja a dokumentációt azáltal, hogy a felhasználónak példát ad, és lehetővé teszi a doctest modul számára, hogy megbizonyosodjon arról, hogy a kód hű marad a dokumentációhoz:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">def</span><span class="w"> </span><span class="nf">average</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Computes the arithmetic mean of a list of numbers.</span>
+
+<span class="sd">    &gt;&gt;&gt; print(average([20, 30, 70]))</span>
+<span class="sd">    40.0</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">doctest</span>
+<span class="n">doctest</span><span class="o">.</span><span class="n">testmod</span><span class="p">()</span>   <span class="c1"># automatically validate the embedded tests</span>
+</pre></div>
+</div>
+<p>A <a class="reference internal" href="../library/unittest.html#module-unittest" title="unittest: Unit testing framework for Python."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">unittest</span></code></a> modul nem olyan egyszerű, mint a <a class="reference internal" href="../library/doctest.html#module-doctest" title="doctest: Test pieces of code within docstrings."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">doctest</span></code></a> modul, de lehetővé teszi, hogy a tesztek átfogóbb készletét egy külön fájlban tartsuk fenn:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">unittest</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">TestStatisticalFunctions</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_average</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">average</span><span class="p">([</span><span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">70</span><span class="p">]),</span> <span class="mf">40.0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">average</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">]),</span> <span class="mi">1</span><span class="p">),</span> <span class="mf">4.3</span><span class="p">)</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ZeroDivisionError</span><span class="p">):</span>
+            <span class="n">average</span><span class="p">([])</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">TypeError</span><span class="p">):</span>
+            <span class="n">average</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">70</span><span class="p">)</span>
+
+<span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>  <span class="c1"># Calling from the command line invokes all tests</span>
+</pre></div>
+</div>
+</section>
+<section id="batteries-included">
+<span id="tut-batteries-included"></span><h2><span class="section-number">10.12. </span><a class="headerlink" href="#batteries-included" title="Link to this heading">Beépített</a> eszközök filozófia¶</h2>
+<p>A Python az "beépített eszközök filozófia" vallja.  Ez leginkább a nagyobb csomagoknak a kifinomult és robusztus képességein keresztül mutatkozik meg. Például:</p>
+<ul class="simple">
+<li><p>A <a class="reference internal" href="../library/xmlrpc.client.html#module-xmlrpc.client" title="xmlrpc.client: XML-RPC client access."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">xmlrpc.client</span></code></a> és a <a class="reference internal" href="../library/xmlrpc.server.html#module-xmlrpc.server" title="xmlrpc.server: Basic XML-RPC server implementations."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">xmlrpc.server</span></code></a> modulok szinte triviális feladattá teszik a távoli eljáráshívások megvalósítását.  A modulok neve ellenére nincs szükség az XML közvetlen ismeretére vagy kezelésére.</p></li>
+<li><p>A <a class="reference internal" href="../library/email.html#module-email" title="email: Package supporting the parsing, manipulating, and generating email messages."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">email</span></code></a> csomag egy könyvtár az e-mail üzenetek kezelésére, beleértve a MIME és más <span class="target" id="index-1"></span> RFC 2822 alapú üzenetdokumentumokat is. Ellentétben a <a class="reference internal" href="../library/smtplib.html#module-smtplib" title="smtplib: SMTP protocol client (requires sockets)."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">smtplib</span></code></a> és a<a class="reference internal" href="../library/poplib.html#module-poplib" title="poplib: POP3 protocol client (requires sockets)."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">poplib</span></code></a> amelyek ténylegesen üzeneteket küldenek és fogadnak, az email csomag teljes eszközkészlettel rendelkezik az összetett üzenetstruktúrák (beleértve a csatolmányokat is) felépítéséhez vagy dekódolásához, valamint az internetes kódolási és fejlécprotokollok megvalósításához.</p></li>
+<li><p>A <a class="reference internal" href="../library/json.html#module-json" title="json: Encode and decode the JSON format."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">json</span></code></a> csomag robusztus támogatást nyújt ennek a népszerű adatcsere-formátumnak az elemzésére.  A <a class="reference internal" href="../library/csv.html#module-csv" title="csv: Write and read tabular data to and from delimited files."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">csv</span></code></a> modul támogatja az adatbázisok és táblázatkezelők által általánosan támogatott, vesszővel elválasztott érték formátumú fájlok közvetlen olvasását és írását.  Az XML-feldolgozást a <a class="reference internal" href="../library/xml.etree.elementtree.html#module-xml.etree.ElementTree" title="xml.etree.ElementTree: Implementation of the ElementTree API."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">xml.etree.ElementTree</span></code></a>, <a class="reference internal" href="../library/xml.dom.html#module-xml.dom" title="xml.dom: Document Object Model API for Python."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">xml.dom</span></code></a> és a<a class="reference internal" href="../library/xml.sax.html#module-xml.sax" title="xml.sax: Package containing SAX2 base classes and convenience functions."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">xml.sax</span></code></a> csomagok. Ezek a modulok és csomagok együttesen nagymértékben leegyszerűsítik az adatcserét a Python-alkalmazások és más eszközök között.</p></li>
+<li><p>A <a class="reference internal" href="../library/sqlite3.html#module-sqlite3" title="sqlite3: A DB-API 2.0 implementation using SQLite 3.x."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">sqlite3</span></code></a> modul az SQLite adatbázis-könyvtár burkolója, amely egy olyan tartós adatbázist biztosít, amely frissíthető és elérhető egy kissé nem szabványos SQL-szintaxis segítségével.</p></li>
+<li><p>A nemzetköziesítést számos modul támogatja, többek között a következőkkel<a class="reference internal" href="../library/gettext.html#module-gettext" title="gettext: Multilingual internationalization services."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">gettext</span></code></a>, <a class="reference internal" href="../library/locale.html#module-locale" title="locale: Internationalization services."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">locale</span></code></a>, és a <a class="reference internal" href="../library/codecs.html#module-codecs" title="codecs: Encode and decode data and streams."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">codecs</span></code></a> csomag.</p></li>
+</ul>
+</section>
+</section><div class="clearer"></div></body></html>

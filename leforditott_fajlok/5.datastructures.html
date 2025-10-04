@@ -1,0 +1,506 @@
+﻿<!DOCTYPE html>
+
+<html lang="hu"><head><meta charset="utf-8" /><meta content="width=device-width, initial-scale=1" name="viewport" /><title>5. Adatszerkezetek - Python 3.13.7 dokumentáció</title><style>body{max-width: 880px;margin: 2rem auto;font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;line-height:1.55;padding:0 1rem;} pre,code{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace;} pre{overflow:auto;background:#f5f5f7;padding:1rem;border-radius:8px;} h1,h2,h3{line-height:1.25} a{color:#0066cc;text-decoration:none} a:hover{text-decoration:underline} hr{border:none;border-top:1px solid #ddd;margin:2rem 0}</style></head><body><section id="data-structures">
+<span id="tut-structures"></span><h1><span class="section-number">5. </span>Adats<a class="headerlink" href="#data-structures" title="Link to this heading">zer</a>kezetek¶</h1>
+<p>Ez a fejezet néhány már tanult dolgot részletesebben ismertet, és néhány új dolgot is hozzáad.</p>
+<section id="more-on-lists">
+<span id="tut-morelists"></span><h2><span class="section-number">5.1. </span>Még több a listákról<a class="headerlink" href="#more-on-lists" title="Link to this heading">¶</a></h2>
+<p>A lista adattípusnak van még néhány metódusa.  Íme a listaobjektumok összes metódusa:</p>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">list.append(x)</span></span></dt>
+<dd><p>Adjon hozzá egy elemet a lista végére.  Hasonlóan a <code class="docutils literal notranslate" translate="no"><span class="pre">a[len(a):]</span> <span class="pre">=</span> <span class="pre">[x]</span></code>.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lista.extend(</span></span><span class="sig-name descname"><span class="pre">iterable</span></span><span class="sig-paren">)</span></dt>
+<dd><p>Bővítse a listáját az összes elem hozzáadásával az iterábilisból.  Hasonlóan a<code class="docutils literal notranslate" translate="no"><span class="pre">a[len(a):]</span> <span class="pre">=</span> <span class="pre">iterable</span></code>.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lista.insert(i,</span></span><span class="sig-name descname"><span class="pre">x)</span></span></dt>
+<dd><p>Egy elem beillesztése egy adott pozícióba.  Az első argumentum annak az elemnek az indexe, amely előtt a beillesztendő elem áll, tehát <code class="docutils literal notranslate" translate="no"><span class="pre">a.insert(0,</span> <span class="pre">x)</span></code> a lista elejére illeszti be a listát, és a <code class="docutils literal notranslate" translate="no"><span class="pre">a.insert(len(a),</span> <span class="pre">x)</span></code> egyenértékű a <code class="docutils literal notranslate" translate="no"><span class="pre">a.append(x)</span></code>.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lista.remove(x)</span></span></dt>
+<dd><p>Eltávolítja az első olyan elemet a listából, amelynek értéke egyenlő x-szel <em>.</em><a class="reference internal" href="../library/exceptions.html#ValueError" title="ValueError"><code class="xref py py-exc docutils literal notranslate" translate="no"><span class="pre">ValueError</span></code></a> ha nincs ilyen elem.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">list.pop([i])</span></span></dt>
+<dd><p>Eltávolítja a listában megadott pozícióban lévő elemet, és visszaadja azt.  Ha nincs index megadva, <code class="docutils literal notranslate" translate="no"><span class="pre">a.pop()</span></code> eltávolítja és visszaadja a lista utolsó elemét. <a class="reference internal" href="../library/exceptions.html#IndexError" title="IndexError"><code class="xref py py-exc docutils literal notranslate" translate="no"><span class="pre">IndexError</span></code></a> ha a lista üres, vagy az index a lista range-én kívül esik.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lista.clear()</span></span></dt>
+<dd><p>Eltávolítja az összes elemet a listaból.  Hasonlóan a <code class="docutils literal notranslate" translate="no"><span class="pre">del</span> <span class="pre">a[:]</span></code>.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lista.indexelés(x[,</span></span><span class="sig-paren"> start[, end]]</span><em class="sig-param"><span class="n"><span class="pre">)</span></span></em></dt>
+<dd><p>Visszaadja az x első előfordulásának nulla alapú indexét <em>a listában</em>. Raises a <a class="reference internal" href="../library/exceptions.html#ValueError" title="ValueError"><code class="xref py py-exc docutils literal notranslate" translate="no"><span class="pre">ValueError</span></code></a> ha nincs ilyen elem.</p>
+<p><em>A start és</em> <em>end</em> opcionális argumentumok a slice jelölés szerint <em>értelmezendők</em>, és arra szolgálnak, hogy a keresést a lista egy adott részfolyamatára korlátozzuk.  A visszaadott index a teljes sorozat elejéhez képest kerül kiszámításra, nem pedig a <em>start argumentumhoz</em> képest.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">list.count(x)</span></span></dt>
+<dd><p>Visszaadja, hogy x hányszor <em>szerepel</em> a listában.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">list.sort(*,</span></span><span class="sig-paren"> key=None,</span> <em class="sig-param"><span class="n"><span class="pre">reverse=False)</span></span></em></dt>
+<dd><p>A lista elemeinek hely szerinti rendezése (az argumentumok felhasználhatók a rendezés testreszabásához, lásd <a class="reference internal" href="../library/functions.html#sorted" title="sorted"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">sorted()</span></code></a> azok magyarázatát).</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">list.reverse()</span></span></dt>
+<dd><p>A lista elemeinek helyben történő reversed visszaforgatás.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">list.copy()</span></span></dt>
+<dd><p>Visszaadja a lista sekély másolatát.  Hasonlóan a <code class="docutils literal notranslate" translate="no"><span class="pre">a[:]</span></code>.</p>
+</dd></dl>
+<p>Egy példa, amely a legtöbb lista metódust használja:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fruits</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'orange'</span><span class="p">,</span> <span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'pear'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">,</span> <span class="s1">'kiwi'</span><span class="p">,</span> <span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fruits</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s1">'apple'</span><span class="p">)</span>
+<span class="go">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fruits</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s1">'tangerine'</span><span class="p">)</span>
+<span class="go">0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fruits</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">'banana'</span><span class="p">)</span>
+<span class="go">3</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fruits</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">'banana'</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>  <span class="c1"># Find next banana starting at position 4</span>
+<span class="go">6</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fruits</span><span class="o">.</span><span class="n">reverse</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fruits</span>
+<span class="go">['banana', 'apple', 'kiwi', 'banana', 'pear', 'apple', 'orange']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fruits</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'grape'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fruits</span>
+<span class="go">['banana', 'apple', 'kiwi', 'banana', 'pear', 'apple', 'orange', 'grape']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fruits</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fruits</span>
+<span class="go">['apple', 'apple', 'banana', 'banana', 'grape', 'kiwi', 'orange', 'pear']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fruits</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+<span class="go">'pear'</span>
+</pre></div>
+</div>
+<p>Talán észrevetted, hogy az olyan metódusok, mint <code class="docutils literal notranslate" translate="no"><span class="pre">insert</span></code>, <code class="docutils literal notranslate" translate="no"><span class="pre">remove</span></code> vagy a <code class="docutils literal notranslate" translate="no"><span class="pre">sort</span></code> amelyek csak a listát módosítják, nem írnak ki visszatérési értéket - ezek az alapértelmezett értéket adják vissza.<code class="docutils literal notranslate" translate="no"><span class="pre">None</span></code>. <a class="footnote-reference brackets" href="#id2" id="id1" role="doc-noteref"><span class="fn-bracket">[1]</span><span class="fn-bracket"> Ez a</span></a> Pythonban minden változtatható adatszerkezet tervezési elve.</p>
+<p>Egy másik dolog, amit észrevehetsz, hogy nem minden adatot lehet sorted rendezés vagy összehasonlítani.  Például, <code class="docutils literal notranslate" translate="no"><span class="pre">[None,</span> <span class="pre">'hello',</span> <span class="pre">10]</span></code> nem rendezi, mert az egész számok nem hasonlíthatók össze a sztringekkel, a <code class="docutils literal notranslate" translate="no"><span class="pre">None</span></code> nem lehet összehasonlítani más típusokkal.  Továbbá vannak olyan típusok, amelyeknek nincs definiált rendezési viszonya.  Például, <code class="docutils literal notranslate" translate="no"><span class="pre">3+4j</span> <span class="pre">&lt;</span> <span class="pre">5+7j</span></code> nem érvényes összehasonlítás.</p>
+<section id="using-lists-as-stacks">
+<span id="tut-lists-as-stacks"></span><h3><span class="section-number">5.1.1. </span>Listák használata halmazként<a class="headerlink" href="#using-lists-as-stacks" title="Link to this heading">¶</a></h3>
+<p>A lista metódusok segítségével nagyon egyszerűen használhatunk egy listát halomként, ahol az utoljára hozzáadott elem az első elem, amit visszahozunk ("last-in, first-out").  Egy elem hozzáadásához a verem tetejére, használd a <a class="reference internal" href="../library/stdtypes.html#list.append" title="list.append"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">append()</span></code></a>.  Egy elemnek a verem tetejéről való kinyeréséhez használja a <a class="reference internal" href="../library/stdtypes.html#list.pop" title="list.pop"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">pop()</span></code></a> kifejezett index nélkül.  Például:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">stack</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">stack</span>
+<span class="go">[3, 4, 5, 6, 7]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+<span class="go">7</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">stack</span>
+<span class="go">[3, 4, 5, 6]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+<span class="go">6</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+<span class="go">5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">stack</span>
+<span class="go">[3, 4]</span>
+</pre></div>
+</div>
+</section>
+<section id="using-lists-as-queues">
+<span id="tut-lists-as-queues"></span><h3><span class="section-number">5.1.2. </span>Listák használata várólistaként<a class="headerlink" href="#using-lists-as-queues" title="Link to this heading">¶</a></h3>
+<p>Lehetőség van arra is, hogy egy listát sorbanállásként használjunk, ahol az elsőként hozzáadott elem az elsőként előhívott elem ("first-in, first-out"); a listák azonban nem hatékonyak erre a célra.  Míg a lista végéről történő beillesztés és kitöltés gyors, addig a lista elejéről történő beillesztés vagy kitöltés lassú (mivel az összes többi elemet eggyel el kell tolni).</p>
+<p>A várólista megvalósításához használjuk a <a class="reference internal" href="../library/collections.html#collections.deque" title="collections.deque"><code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">collections.deque</span></code></a> amelyet úgy terveztek, hogy mindkét végéről gyors legyen a beillesztés és a kilépés.  Például:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">queue</span> <span class="o">=</span> <span class="n">deque</span><span class="p">([</span><span class="s2">"Eric"</span><span class="p">,</span> <span class="s2">"John"</span><span class="p">,</span> <span class="s2">"Michael"</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">queue</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Terry"</span><span class="p">)</span>           <span class="c1"># Terry arrives</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">queue</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Graham"</span><span class="p">)</span>          <span class="c1"># Graham arrives</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">queue</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>                 <span class="c1"># The first to arrive now leaves</span>
+<span class="go">'Eric'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">queue</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>                 <span class="c1"># The second to arrive now leaves</span>
+<span class="go">'John'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">queue</span>                           <span class="c1"># Remaining queue in order of arrival</span>
+<span class="go">deque(['Michael', 'Terry', 'Graham'])</span>
+</pre></div>
+</div>
+</section>
+<section id="list-comprehensions">
+<span id="tut-listcomps"></span><h3><span class="section-number">5.1.3. </span>Lista<a class="headerlink" href="#list-comprehensions" title="Link to this heading">‑komprehenziók¶</a></h3>
+<p>A lista‑komprehenziók biztosítják a listák létrehozásához tömör módot. Gyakori alkalmazások új listák készítésére, ahol minden elem egy másik sorozat vagy iterábilis minden egyes tagjára alkalmazott műveletek eredménye, vagy egy részfolyamat létrehozására azokból az elemekből, amelyek egy bizonyos feltételnek megfelelnek.</p>
+<p>Tegyük fel például, hogy egy négyzetekből álló listát akarunk létrehozni, például:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">squares</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">squares</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">squares</span>
+<span class="go">[0, 1, 4, 9, 16, 25, 36, 49, 64, 81]</span>
+</pre></div>
+</div>
+<p>Megjegyezzük, hogy ez létrehoz (vagy felülír) egy változót, amelynek a neve <code class="docutils literal notranslate" translate="no"><span class="pre">x</span></code> amely a ciklus befejezése után is létezik.  A négyzetek lista listáját mindenféle mellékhatás nélkül kiszámíthatjuk a következővel:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">squares</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>vagy ennek megfelelően:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">squares</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">)]</span>
+</pre></div>
+</div>
+<p>ami tömörebb és olvashatóbb.</p>
+<p>A lista‑komprehenziók egy kifejezést tartalmazó zárójelekből állnak, amelyet egy <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">for</span></code> záradék, majd nulla vagy több <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">for</span></code> vagy <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">if</span></code>
+záradékból áll.  Az eredmény egy új lista lesz, amely a kifejezés kiértékeléséből származik a kontextusban a <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">for</span></code> és a <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">if</span></code> Például ez a listcomp két lista elemeit kombinálja, ha azok nem egyenlők:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="p">[(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">]</span> <span class="k">if</span> <span class="n">x</span> <span class="o">!=</span> <span class="n">y</span><span class="p">]</span>
+<span class="go">[(1, 3), (1, 4), (2, 3), (2, 1), (2, 4), (3, 1), (3, 4)]</span>
+</pre></div>
+</div>
+<p>és ez egyenértékű a következőkkel:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">combs</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]:</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">]:</span>
+<span class="gp">... </span>        <span class="k">if</span> <span class="n">x</span> <span class="o">!=</span> <span class="n">y</span><span class="p">:</span>
+<span class="gp">... </span>            <span class="n">combs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">))</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">combs</span>
+<span class="go">[(1, 3), (1, 4), (2, 3), (2, 1), (2, 4), (3, 1), (3, 4)]</span>
+</pre></div>
+</div>
+<p>Vegyük észre, hogy a sorrend a <a class="reference internal" href="../reference/compound_stmts.html#for"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">for</span></code></a> és <a class="reference internal" href="../reference/compound_stmts.html#if"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">if</span></code></a> utasítások sorrendje mindkét részletben megegyezik.</p>
+<p>Ha a kifejezés egy tuple (pl. a <code class="docutils literal notranslate" translate="no"><span class="pre">(x,</span> <span class="pre">y)</span></code> az előző példában), akkor azt zárójelbe kell tenni.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">vec</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># create a new list with the values doubled</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">x</span><span class="o">*</span><span class="mi">2</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">vec</span><span class="p">]</span>
+<span class="go">[-8, -4, 0, 4, 8]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># filter the list to exclude negative numbers</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">vec</span> <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">]</span>
+<span class="go">[0, 2, 4]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># apply a function to all the elements</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">vec</span><span class="p">]</span>
+<span class="go">[4, 2, 0, 2, 4]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># call a method on each element</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">freshfruit</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'  banana'</span><span class="p">,</span> <span class="s1">'  loganberry '</span><span class="p">,</span> <span class="s1">'passion fruit  '</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">weapon</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">weapon</span> <span class="ow">in</span> <span class="n">freshfruit</span><span class="p">]</span>
+<span class="go">['banana', 'loganberry', 'passion fruit']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># create a list of 2-tuples like (number, square)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[(</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">)]</span>
+<span class="go">[(0, 0), (1, 1), (2, 4), (3, 9), (4, 16), (5, 25)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># the tuple must be parenthesized, otherwise an error is raised</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">)]</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>
+<span class="w">    </span><span class="p">[</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">)]</span>
+<span class="w">     </span><span class="pm">^^^^^^^</span>
+<span class="gr">SyntaxError</span>: <span class="n">did you forget parentheses around the comprehension target?</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># flatten a list using a listcomp with two 'for'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">vec</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">],</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">9</span><span class="p">]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">num</span> <span class="k">for</span> <span class="n">elem</span> <span class="ow">in</span> <span class="n">vec</span> <span class="k">for</span> <span class="n">num</span> <span class="ow">in</span> <span class="n">elem</span><span class="p">]</span>
+<span class="go">[1, 2, 3, 4, 5, 6, 7, 8, 9]</span>
+</pre></div>
+</div>
+<p>A lista‑komprehenziók tartalmazhatnak összetett kifejezéseket és egymásba ágyazott függvényeket:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">pi</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">pi</span><span class="p">,</span> <span class="n">i</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]</span>
+<span class="go">['3.1', '3.14', '3.142', '3.1416', '3.14159']</span>
+</pre></div>
+</div>
+</section>
+<section id="nested-list-comprehensions">
+<h3><span class="section-number">5.1.4. </span>Beágyazott lista<a class="headerlink" href="#nested-list-comprehensions" title="Link to this heading">‑komprehenziók</a></h3>
+<p>A lista‑komprehenziók kezdeti kifejezése bármilyen tetszőleges kifejezés lehet, beleértve egy másik lista‑komprehenziót is.</p>
+<p>Tekintsük a következő példát egy 3x4-es mátrixra, amelyet 3 darab 4-es hosszúságú lista lista listájaként valósítunk meg:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">matrix</span> <span class="o">=</span> <span class="p">[</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span>
+<span class="gp">... </span><span class="p">]</span>
+</pre></div>
+</div>
+<p>A következő lista‑komprehenzió a sorokat és oszlopokat transzponálja:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="p">[[</span><span class="n">row</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">matrix</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)]</span>
+<span class="go">[[1, 5, 9], [2, 6, 10], [3, 7, 11], [4, 8, 12]]</span>
+</pre></div>
+</div>
+<p>Ahogy az előző szakaszban láttuk, a belső lista‑komprehenzió kiértékelése a következő kontextusban történik <a class="reference internal" href="../reference/compound_stmts.html#for"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">for</span></code></a> ami utána következik, így ez a példa egyenértékű a következővel:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">transposed</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">transposed</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">row</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">matrix</span><span class="p">])</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">transposed</span>
+<span class="go">[[1, 5, 9], [2, 6, 10], [3, 7, 11], [4, 8, 12]]</span>
+</pre></div>
+</div>
+<p>ami viszont megegyezik a következővel:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">transposed</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="c1"># the following 3 lines implement the nested listcomp</span>
+<span class="gp">... </span>    <span class="n">transposed_row</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">matrix</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="n">transposed_row</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<span class="gp">... </span>    <span class="n">transposed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">transposed_row</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">transposed</span>
+<span class="go">[[1, 5, 9], [2, 6, 10], [3, 7, 11], [4, 8, 12]]</span>
+</pre></div>
+</div>
+<p>A való világban a beépített függvényeket kell előnyben részesítenie a bonyolult folyamatutasításokkal szemben. A <a class="reference internal" href="../library/functions.html#zip" title="zip"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">zip()</span></code></a> függvény nagyszerű munkát végezne ebben a felhasználási esetben:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">matrix</span><span class="p">))</span>
+<span class="go">[(1, 5, 9), (2, 6, 10), (3, 7, 11), (4, 8, 12)]</span>
+</pre></div>
+</div>
+<p>Az ebben a sorban lévő csillaggal kapcsolatos <a class="reference internal" href="controlflow.html#tut-unpacking-arguments"><span class="std std-ref">részletekért</span></a> lásd <a class="reference internal" href="controlflow.html#tut-unpacking-arguments"><span class="std std-ref">az Argumentumlisták kicsomagolása című fejezetet</span></a>.</p>
+</section>
+</section>
+<section id="the-del-statement">
+<span id="tut-del"></span><h2><span class="section-number">5.2. </span>A <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">del</span></code><a class="headerlink" href="#the-del-statement" title="Link to this heading">utasítás¶</a></h2>
+<p>Van egy módja annak, hogy egy elemet eltávolítsuk egy listából, ha az értéke helyett az indexét adjuk meg: a <a class="reference internal" href="../reference/simple_stmts.html#del"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">del</span></code></a> utasítás.  Ez különbözik a <a class="reference internal" href="../library/stdtypes.html#list.pop" title="list.pop"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">pop()</span></code></a> metódus, amely egy értéket ad vissza.  A <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">del</span></code> utasítás arra is használható, hogy szeleteket távolítsunk el egy listából, vagy töröljük a teljes listát (amit korábban egy üres lista szelethez értékadásával tettünk meg).  Például:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">66.25</span><span class="p">,</span> <span class="mi">333</span><span class="p">,</span> <span class="mi">333</span><span class="p">,</span> <span class="mf">1234.5</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">del</span> <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span>
+<span class="go">[1, 66.25, 333, 333, 1234.5]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">del</span> <span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span>
+<span class="go">[1, 66.25, 1234.5]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">del</span> <span class="n">a</span><span class="p">[:]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span>
+<span class="go">[]</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="../reference/simple_stmts.html#del"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">del</span></code></a> egész változók törlésére is használható:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">del</span> <span class="n">a</span>
+</pre></div>
+</div>
+<p>Hivatkozás a névre <code class="docutils literal notranslate" translate="no"><span class="pre">a</span></code> a továbbiakban hiba (legalábbis addig, amíg más értékátadást nem hajtunk végre rá)  Majd találunk más felhasználási módokat is a <a class="reference internal" href="../reference/simple_stmts.html#del"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">del</span></code></a> később.</p>
+</section>
+<section id="tuples-and-sequences">
+<span id="tut-tuples"></span><h2><span class="section-number">5.3. </span>Tuple-ök és<a class="headerlink" href="#tuples-and-sequences" title="Link to this heading">szekvenciák</a></h2>
+<p>Láttuk, hogy a listáknak és a sztringeknek sok közös property tulajdonságuk van, például az indexelés és a szeletelés műveletek.  Ezek két példája a <em>szekvencia adattípusoknak</em> (lásd:<a class="reference internal" href="../library/stdtypes.html#typesseq"><span class="std std-ref">Szekvencia típusok - lista, tuple, range).</span></a> Mivel a Python egy fejlődő nyelv, más szekvencia adattípusok is hozzáadódhatnak.  Van egy másik szabványos szekvencia adattípus is: a tuple<em>.</em></p>
+<p>A tuple több, vesszővel elválasztott értékből áll, például:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="mi">12345</span><span class="p">,</span> <span class="mi">54321</span><span class="p">,</span> <span class="s1">'hello!'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="go">12345</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">t</span>
+<span class="go">(12345, 54321, 'hello!')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># Tuples may be nested:</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">u</span> <span class="o">=</span> <span class="n">t</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">u</span>
+<span class="go">((12345, 54321, 'hello!'), (1, 2, 3, 4, 5))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># Tuples are immutable:</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">88888</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">TypeError</span>: <span class="n">'tuple' object does not support item assignment</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># but they can contain mutable objects:</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">v</span> <span class="o">=</span> <span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">v</span>
+<span class="go">([1, 2, 3], [3, 2, 1])</span>
+</pre></div>
+</div>
+<p>Mint látható, a kimeneten a tuple-ok mindig zárójelekbe vannak zárva, hogy a beágyazott tuple-ok helyesen értelmezhetők legyenek; a bevitel történhet környező zárójelekkel vagy anélkül, bár gyakran a zárójelek egyébként is szükségesek (ha a tuple egy nagyobb kifejezés része).  Egy tuple egyes elemeihez nem lehet hozzárendelni, azonban lehetséges olyan tuple-ök létrehozása, amelyek megváltoztatható objektumokat, például listákat tartalmaznak.</p>
+<p>Bár a tuple-ok hasonlónak tűnhetnek a listákhoz, gyakran más helyzetekben és más célokra használják őket. A tuple-ok megváltoztathatatlanok <a class="reference internal" href="../glossary.html#term-immutable"><span class="xref std std-term">, és általában</span></a> elemek heterogén sorozatát tartalmazzák, amelyekhez a kicsomagolás (lásd később ebben a szakaszban) vagy az indexelés (vagy akár attribútum alapján a(z) <a class="reference internal" href="../library/collections.html#collections.namedtuple" title="collections.namedtuple"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">namedtuples</span></code></a>A listák <a class="reference internal" href="../glossary.html#term-mutable"><span class="xref std std-term">változtathatóak,</span></a> elemeik általában homogének, <a class="reference internal" href="../glossary.html#term-mutable"><span class="xref std std-term">és</span></a> a listán való iterálással érhetők el.</p>
+<p>Különleges problémát jelent a 0 vagy 1 elemet tartalmazó tuple-ök konstruálása: a szintaxisnak van néhány extra furcsasága, hogy ezekhez alkalmazkodni tudjon.  Az üres tuple-ök egy üres zárójelpárral állítjuk elő; az egy elemet tartalmazó tuple-öt úgy állítjuk elő, hogy egy értéket vesszővel követünk (nem elegendő egyetlen értéket zárójelbe tenni). Csúnya, de hatékony.  Például:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">empty</span> <span class="o">=</span> <span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">singleton</span> <span class="o">=</span> <span class="s1">'hello'</span><span class="p">,</span>    <span class="c1"># &lt;-- note trailing comma</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">empty</span><span class="p">)</span>
+<span class="go">0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">singleton</span><span class="p">)</span>
+<span class="go">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">singleton</span>
+<span class="go">('hello',)</span>
+</pre></div>
+</div>
+<p>Az utasítás <code class="docutils literal notranslate" translate="no"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">12345,</span> <span class="pre">54321,</span> <span class="pre">'hello!'</span></code> példa a <em>tuple packingre:</em> az értékek <code class="docutils literal notranslate" translate="no"><span class="pre">12345</span></code>, <code class="docutils literal notranslate" translate="no"><span class="pre">54321</span></code> és <code class="docutils literal notranslate" translate="no"><span class="pre">'hello!'</span></code> értékek egy tuplába vannak csomagolva. A fordított művelet is lehetséges:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">t</span>
+</pre></div>
+</div>
+<p>Ezt nevezzük megfelelően szekvencia <em>kicsomagolásnak, és</em> a jobb oldalon lévő bármely szekvenciára <em>működik</em>.  A szekvencia kicsomagolás megköveteli, hogy az egyenlőségjel bal oldalán annyi változó legyen, ahány elem van a szekvenciában.  Vegyük észre, hogy a többszörös értékadás valójában csak a tuple packing és a sequence unpacking kombinációja.</p>
+</section>
+<section id="sets">
+<span id="tut-sets"></span><h2><span class="section-number">5.4. </span><a class="headerlink" href="#sets" title="Link to this heading">Halmazok¶</a></h2>
+<p>A Python tartalmaz egy adattípust <em>a halmazok</em> számára is <em>.</em> A halmaz egy rendezetlen gyűjtemény, amelynek nincsenek duplikált elemei.  Alapvető felhasználási területei közé tartozik a tagsági tesztelés és a duplikált bejegyzések kiküszöbölése.  A halmazok olyan matematikai műveleteket is támogatnak, mint az unió, a metszés, a különbség és a szimmetrikus különbség.</p>
+<p>A szögletes zárójelek vagy a <a class="reference internal" href="../library/stdtypes.html#set" title="set"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">set()</span></code></a> függvény használható halmazok létrehozására.  Megjegyzés: üres halmaz létrehozásához az alábbiakat kell használnia <code class="docutils literal notranslate" translate="no"><span class="pre">set()</span></code>, nem pedig <code class="docutils literal notranslate" translate="no"><span class="pre">{}</span></code>; ez utóbbi egy üres szótárat hoz létre, egy olyan adatszerkezetet, amelyet a következő szakaszban tárgyalunk.</p>
+<p>Íme egy rövid bemutató:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">basket</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'orange'</span><span class="p">,</span> <span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'pear'</span><span class="p">,</span> <span class="s1">'orange'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">basket</span><span class="p">)</span>                      <span class="c1"># show that duplicates have been removed</span>
+<span class="go">{'orange', 'banana', 'pear', 'apple'}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">'orange'</span> <span class="ow">in</span> <span class="n">basket</span>                 <span class="c1"># fast membership testing</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">'crabgrass'</span> <span class="ow">in</span> <span class="n">basket</span>
+<span class="go">False</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># Demonstrate set operations on unique letters from two words</span>
+<span class="gp">&gt;&gt;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s1">'abracadabra'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s1">'alacazam'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span>                                  <span class="c1"># unique letters in a</span>
+<span class="go">{'a', 'r', 'b', 'c', 'd'}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">-</span> <span class="n">b</span>                              <span class="c1"># letters in a but not in b</span>
+<span class="go">{'r', 'd', 'b'}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">|</span> <span class="n">b</span>                              <span class="c1"># letters in a or b or both</span>
+<span class="go">{'a', 'c', 'r', 'd', 'b', 'm', 'z', 'l'}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">&amp;</span> <span class="n">b</span>                              <span class="c1"># letters in both a and b</span>
+<span class="go">{'a', 'c'}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">^</span> <span class="n">b</span>                              <span class="c1"># letters in a or b but not both</span>
+<span class="go">{'r', 'd', 'b', 'm', 'z', 'l'}</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="#tut-listcomps"><span class="std std-ref">A lista‑komprehenziókhoz</span></a> hasonlóan a halmaz‑komprehenziók is támogatottak:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="p">{</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="s1">'abracadabra'</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s1">'abc'</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span>
+<span class="go">{'r', 'd'}</span>
+</pre></div>
+</div>
+</section>
+<section id="dictionaries">
+<span id="tut-dictionaries"></span><h2><span class="section-number">5.5. </span><a class="headerlink" href="#dictionaries" title="Link to this heading">Szótárak¶</a></h2>
+<p>Egy másik hasznos, Pythonba épített adattípus a <em>szótár (</em> lásd<a class="reference internal" href="../library/stdtypes.html#typesmapping"><span class="std std-ref">leképezési típusok - dict).</span></a> A szótárak más nyelvekben néha "asszociatív memóriák" vagy "asszociatív tömbök" néven fordulnak elő.  A szekvenciákkal ellentétben, amelyeket egy számtartomány indexel, a szótárak indexelése kulcsok alapján történik, <em>amelyek</em> bármilyen megváltoztathatatlan típusok <em>lehetnek</em>; a sztringek és a számok mindig lehetnek kulcsok.  Tuple-ök akkor lehet kulcsként használni, ha csak sztringeket, számokat vagy tuple-öket tartalmaznak; ha egy tuple közvetlenül vagy közvetve bármilyen változtatható objektumot tartalmaz, akkor nem használható kulcsként. Listákat nem lehet kulcsként használni, mivel a listák helyben módosíthatók index értékadásokkal, szelet értékadásokkal vagy olyan metódusokkal, mint a(z) <a class="reference internal" href="../library/stdtypes.html#list.append" title="list.append"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">append()</span></code></a> és a<a class="reference internal" href="../library/stdtypes.html#list.extend" title="list.extend"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">extend()</span></code></a>.</p>
+<p>A legjobb, ha a szótárra úgy gondolunk, mint <em>kulcs: érték párok</em> halmazára, azzal a követelménnyel, hogy a kulcsok egyediek legyenek (egy szótáron belül). Egy zárójeles pár üres szótárakat hoz létre: <code class="docutils literal notranslate" translate="no"><span class="pre">{}</span></code>. A kulcs:érték párok vesszővel elválasztott listájának a zárójelek közé helyezése hozzáadja a szótárhoz a kezdeti kulcs:érték párokat; a szótárak kimeneten is így íródnak ki.</p>
+<p>A szótár fő műveletei egy érték tárolása valamilyen kulcshoz, és az érték kinyerése a kulcshoz adott értékkel.  Lehetőség van egy kulcs:érték pár törlésére is a következővel <code class="docutils literal notranslate" translate="no"><span class="pre">del</span></code>. Ha olyan kulcs használatával tárolunk, amely már használatban van, a kulcshoz tartozó régi érték elfelejtődik.  Hiba, ha nem létező kulcsot használva vonunk ki értéket.</p>
+<p>A  végrehajtása <code class="docutils literal notranslate" translate="no"><span class="pre">list(d)</span></code> végrehajtása egy szótáron a szótárban használt összes kulcs listáját adja vissza, beszúrási sorrendben (ha sorted rendezést szeretne, csak használja a<code class="docutils literal notranslate" translate="no"><span class="pre">sorted(d)</span></code> helyette). Annak ellenőrzéséhez, hogy egy kulcs szerepel-e a szótárban, használja a <a class="reference internal" href="../reference/expressions.html#in"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">in</span></code></a> kulcsszót.</p>
+<p>Íme egy kis példa egy szótár használatával:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">tel</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'jack'</span><span class="p">:</span> <span class="mi">4098</span><span class="p">,</span> <span class="s1">'sape'</span><span class="p">:</span> <span class="mi">4139</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tel</span><span class="p">[</span><span class="s1">'guido'</span><span class="p">]</span> <span class="o">=</span> <span class="mi">4127</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tel</span>
+<span class="go">{'jack': 4098, 'sape': 4139, 'guido': 4127}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tel</span><span class="p">[</span><span class="s1">'jack'</span><span class="p">]</span>
+<span class="go">4098</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">del</span> <span class="n">tel</span><span class="p">[</span><span class="s1">'sape'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tel</span><span class="p">[</span><span class="s1">'irv'</span><span class="p">]</span> <span class="o">=</span> <span class="mi">4127</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tel</span>
+<span class="go">{'jack': 4098, 'guido': 4127, 'irv': 4127}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">tel</span><span class="p">)</span>
+<span class="go">['jack', 'guido', 'irv']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">tel</span><span class="p">)</span>
+<span class="go">['guido', 'irv', 'jack']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">'guido'</span> <span class="ow">in</span> <span class="n">tel</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">'jack'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">tel</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+<p>A <a class="reference internal" href="../library/stdtypes.html#dict" title="dict"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">dict()</span></code></a> __init__ konstruktor közvetlenül kulcs-érték párok sorozataiból épít szótárakat:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">dict</span><span class="p">([(</span><span class="s1">'sape'</span><span class="p">,</span> <span class="mi">4139</span><span class="p">),</span> <span class="p">(</span><span class="s1">'guido'</span><span class="p">,</span> <span class="mi">4127</span><span class="p">),</span> <span class="p">(</span><span class="s1">'jack'</span><span class="p">,</span> <span class="mi">4098</span><span class="p">)])</span>
+<span class="go">{'sape': 4139, 'guido': 4127, 'jack': 4098}</span>
+</pre></div>
+</div>
+<p>Ezen kívül a szótár‑komprehenziók segítségével tetszőleges kulcs- és értékkifejezésekből is létrehozhatók szótárak:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="p">{</span><span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">)}</span>
+<span class="go">{2: 4, 4: 16, 6: 36}</span>
+</pre></div>
+</div>
+<p>Ha a kulcsok egyszerű sztringek, néha egyszerűbb a párokat kulcsszavas argumentumokkal megadni:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">dict</span><span class="p">(</span><span class="n">sape</span><span class="o">=</span><span class="mi">4139</span><span class="p">,</span> <span class="n">guido</span><span class="o">=</span><span class="mi">4127</span><span class="p">,</span> <span class="n">jack</span><span class="o">=</span><span class="mi">4098</span><span class="p">)</span>
+<span class="go">{'sape': 4139, 'guido': 4127, 'jack': 4098}</span>
+</pre></div>
+</div>
+</section>
+<section id="looping-techniques">
+<span id="tut-loopidioms"></span><h2><span class="section-number">5.6. </span>Huroktechnikák<a class="headerlink" href="#looping-techniques" title="Link to this heading">¶</a></h2>
+<p>A szótárakon való hurokkal való végighaladáskor a kulcs és a megfelelő érték egyszerre kérhető le a <a class="reference internal" href="../library/stdtypes.html#dict.items" title="dict.items"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">items()</span></code></a> metódus.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">knights</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'gallahad'</span><span class="p">:</span> <span class="s1">'the pure'</span><span class="p">,</span> <span class="s1">'robin'</span><span class="p">:</span> <span class="s1">'the brave'</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">knights</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">gallahad the pure</span>
+<span class="go">robin the brave</span>
+</pre></div>
+</div>
+<p>A szekvenciákon való hurokba lépéskor a pozícióindex és a megfelelő érték egyszerre kérhető le a <a class="reference internal" href="../library/functions.html#enumerate" title="enumerate"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">enumerate()</span></code></a> függvény.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s1">'tic'</span><span class="p">,</span> <span class="s1">'tac'</span><span class="p">,</span> <span class="s1">'toe'</span><span class="p">]):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">0 tic</span>
+<span class="go">1 tac</span>
+<span class="go">2 toe</span>
+</pre></div>
+</div>
+<p>Két vagy több szekvencián való egyidejű végighaladáshoz a bejegyzések párosíthatók a <a class="reference internal" href="../library/functions.html#zip" title="zip"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">zip()</span></code></a> függvény.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">questions</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'name'</span><span class="p">,</span> <span class="s1">'quest'</span><span class="p">,</span> <span class="s1">'favorite color'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">answers</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'lancelot'</span><span class="p">,</span> <span class="s1">'the holy grail'</span><span class="p">,</span> <span class="s1">'blue'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">q</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">questions</span><span class="p">,</span> <span class="n">answers</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s1">'What is your </span><span class="si">{0}</span><span class="s1">?  It is </span><span class="si">{1}</span><span class="s1">.'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">a</span><span class="p">))</span>
+<span class="gp">...</span>
+<span class="go">What is your name?  It is lancelot.</span>
+<span class="go">What is your quest?  It is the holy grail.</span>
+<span class="go">What is your favorite color?  It is blue.</span>
+</pre></div>
+</div>
+<p>Egy szekvencia reversed visszaforgatásához először adja meg a szekvenciát előrefelé, majd hívja meg a <a class="reference internal" href="../library/functions.html#reversed" title="reversed"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">reversed()</span></code></a> függvény.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">)):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">9</span>
+<span class="go">7</span>
+<span class="go">5</span>
+<span class="go">3</span>
+<span class="go">1</span>
+</pre></div>
+</div>
+<p>Ha egy szekvencián sorted rendezésben szeretne hurkot húzni, használja a <a class="reference internal" href="../library/functions.html#sorted" title="sorted"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">sorted()</span></code></a> függvény, amely egy új sorted listát ad vissza, miközben a forrást változatlanul hagyja.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">basket</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'orange'</span><span class="p">,</span> <span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'pear'</span><span class="p">,</span> <span class="s1">'orange'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">basket</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">apple</span>
+<span class="go">apple</span>
+<span class="go">banana</span>
+<span class="go">orange</span>
+<span class="go">orange</span>
+<span class="go">pear</span>
+</pre></div>
+</div>
+<p>A  használata <a class="reference internal" href="../library/stdtypes.html#set" title="set"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">set()</span></code></a> használata egy szekvencián megszünteti a duplikált elemeket. A<a class="reference internal" href="../library/functions.html#sorted" title="sorted"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">sorted()</span></code></a> kombinálva a <a class="reference internal" href="../library/stdtypes.html#set" title="set"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">set()</span></code></a> over egy szekvencia felett egy idiomatikus módja annak, hogy a szekvencia egyedi elemein sorted rendezésben végighaladjunk.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">basket</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'orange'</span><span class="p">,</span> <span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'pear'</span><span class="p">,</span> <span class="s1">'orange'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">basket</span><span class="p">)):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">apple</span>
+<span class="go">banana</span>
+<span class="go">orange</span>
+<span class="go">pear</span>
+</pre></div>
+</div>
+<p>Néha csábító a listát megváltoztatni, miközben átfutunk rajta; gyakran azonban egyszerűbb és biztonságosabb ehelyett egy új listát létrehozni.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">raw_data</span> <span class="o">=</span> <span class="p">[</span><span class="mf">56.2</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s1">'NaN'</span><span class="p">),</span> <span class="mf">51.7</span><span class="p">,</span> <span class="mf">55.3</span><span class="p">,</span> <span class="mf">52.5</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s1">'NaN'</span><span class="p">),</span> <span class="mf">47.8</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">filtered_data</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">raw_data</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+<span class="gp">... </span>        <span class="n">filtered_data</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">filtered_data</span>
+<span class="go">[56.2, 51.7, 55.3, 52.5, 47.8]</span>
+</pre></div>
+</div>
+</section>
+<section id="more-on-conditions">
+<span id="tut-conditions"></span><h2><span class="section-number">5.7. </span>További<a class="headerlink" href="#more-on-conditions" title="Link to this heading">feltételek¶</a></h2>
+<p>A feltételek, amelyeket a <code class="docutils literal notranslate" translate="no"><span class="pre">while</span></code> és a <code class="docutils literal notranslate" translate="no"><span class="pre">if</span></code> utasítások bármilyen operátort tartalmazhatnak, nem csak összehasonlításokat.</p>
+<p>Az összehasonlítás operátorok <code class="docutils literal notranslate" translate="no"><span class="pre">in</span></code> és <code class="docutils literal notranslate" translate="no"><span class="pre">not</span> <span class="pre">in</span></code> olyan tagsági tesztek, amelyek meghatározzák, hogy egy érték benne van-e (vagy sem) egy tárolóban.  Az operátorok <code class="docutils literal notranslate" translate="no"><span class="pre">is</span></code>
+és <code class="docutils literal notranslate" translate="no"><span class="pre">is</span> <span class="pre">not</span></code> összehasonlítják, hogy két objektum valóban ugyanaz az objektum-e.  Minden összehasonlítás operátornak ugyanaz a prioritása, ami alacsonyabb, mint a numerikus operátoroké.</p>
+<p>Az összehasonlítások láncolhatók.  Például, <code class="docutils literal notranslate" translate="no"><span class="pre">a</span> <span class="pre">&lt;</span> <span class="pre">b</span> <span class="pre">==</span> <span class="pre">c</span></code> azt vizsgálja, hogy <code class="docutils literal notranslate" translate="no"><span class="pre">a</span></code> kisebb, mint <code class="docutils literal notranslate" translate="no"><span class="pre">b</span></code> és a moreover <code class="docutils literal notranslate" translate="no"><span class="pre">b</span></code> egyenlő <code class="docutils literal notranslate" translate="no"><span class="pre">c</span></code>.</p>
+<p>Az összehasonlítások a Boolean operátorok segítségével kombinálhatók. <code class="docutils literal notranslate" translate="no"><span class="pre">and</span></code> és <code class="docutils literal notranslate" translate="no"><span class="pre">or</span></code>, és az összehasonlítás (vagy bármely más logikai érték kifejezés) eredménye negálható az alábbi parancsokkal <code class="docutils literal notranslate" translate="no"><span class="pre">not</span></code>.  Ezek alacsonyabb prioritásúak, mint az összehasonlító operátorok; közöttük, <code class="docutils literal notranslate" translate="no"><span class="pre">not</span></code> a legmagasabb prioritású, és <code class="docutils literal notranslate" translate="no"><span class="pre">or</span></code> a legalacsonyabb, így <code class="docutils literal notranslate" translate="no"><span class="pre">A</span> <span class="pre">and</span>
+<span class="pre">not</span> <span class="pre">B</span> <span class="pre">or</span> <span class="pre">C</span></code> egyenértékű a <code class="docutils literal notranslate" translate="no"><span class="pre">(A</span> <span class="pre">and</span> <span class="pre">(not</span> <span class="pre">B))</span> <span class="pre">or</span> <span class="pre">C</span></code>. Mint mindig, most zárójeleket használhatjuk a kívánt összetétel kifejezésére.</p>
+<p>A Logikai értékek operátorok <code class="docutils literal notranslate" translate="no"><span class="pre">and</span></code> és <code class="docutils literal notranslate" translate="no"><span class="pre">or</span></code> úgynevezett <em>rövidzárlatos</em>operátorok: argumentumok kiértékelése balról jobbra történik, és a kiértékelés leáll, amint a végeredmény megállapításra került.  Például, ha <code class="docutils literal notranslate" translate="no"><span class="pre">A</span></code> és <code class="docutils literal notranslate" translate="no"><span class="pre">C</span></code> igaz, de <code class="docutils literal notranslate" translate="no"><span class="pre">B</span></code> hamis, <code class="docutils literal notranslate" translate="no"><span class="pre">A</span> <span class="pre">and</span> <span class="pre">B</span> <span class="pre">and</span> <span class="pre">C</span></code> nem értékeli ki a kifejezést<code class="docutils literal notranslate" translate="no"><span class="pre">C</span></code>.  Ha általános értékként és nem logikai értékekként használjuk, a rövidzárlat-operátor visszatérési értéke az utolsó kiértékelt argumentum.</p>
+<p>Lehetőség van arra, hogy egy összehasonlítás vagy más logikai kifejezés eredményét egy változóhoz értékeljük.  Például,</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">string1</span><span class="p">,</span> <span class="n">string2</span><span class="p">,</span> <span class="n">string3</span> <span class="o">=</span> <span class="s1">''</span><span class="p">,</span> <span class="s1">'Trondheim'</span><span class="p">,</span> <span class="s1">'Hammer Dance'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">non_null</span> <span class="o">=</span> <span class="n">string1</span> <span class="ow">or</span> <span class="n">string2</span> <span class="ow">or</span> <span class="n">string3</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">non_null</span>
+<span class="go">'Trondheim'</span>
+</pre></div>
+</div>
+<p>Megjegyzendő, hogy a Pythonban a C-től eltérően a kifejezéseken belüli értékadást explicit módon kell elvégezni<a class="reference internal" href="../faq/design.html#why-can-t-i-use-an-assignment-in-an-expression"><span class="std std-ref">a</span></a> walrus<a class="reference internal" href="../faq/design.html#why-can-t-i-use-an-assignment-in-an-expression"><span class="std std-ref">operátorral</span></a> <code class="docutils literal notranslate" translate="no"><span class="pre">:=</span></code>Ezzel elkerülhető a C programokban gyakran előforduló problémák egy osztálya: a begépelés. <code class="docutils literal notranslate" translate="no"><span class="pre">=</span></code>
+beírása egy kifejezésbe, amikor <code class="docutils literal notranslate" translate="no"><span class="pre">==</span></code> volt a cél.</p>
+</section>
+<section id="comparing-sequences-and-other-types">
+<span id="tut-comparing"></span><h2><span class="section-number">5.8. </span>Sorozatok és más<a class="headerlink" href="#comparing-sequences-and-other-types" title="Link to this heading">típusok</a> összehasonlítása¶</h2>
+<p>A szekvencia objektumok jellemzően összehasonlíthatók más, azonos szekvencia típusú objektumokkal. Az összehasonlítás <em>lexikográfiai sorrendet</em> használ: először az első két elemet hasonlítjuk össze, és ha különböznek, ez határozza meg az összehasonlítás eredményét; ha egyenlők, akkor a következő két elemet hasonlítjuk össze, és így tovább, amíg bármelyik szekvencia ki nem merül. Ha két összehasonlítandó elem maga is azonos típusú sorozat, a lexikográfiai összehasonlítás rekurzív módon történik.  Ha két sorozat minden eleme egyenlő, akkor a sorozatokat egyenlőnek tekintjük. Ha az egyik sorozat a másik kezdeti részsorozata, akkor a rövidebb sorozat a kisebb (kisebb).  A sztringek lexikográfiai rendezése az egyes karakterek rendezéséhez az Unicode kódpontok számát használja. Néhány példa az azonos típusú szekvenciák közötti összehasonlításra:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>              <span class="o">&lt;</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>              <span class="o">&lt;</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
+<span class="s1">'ABC'</span> <span class="o">&lt;</span> <span class="s1">'C'</span> <span class="o">&lt;</span> <span class="s1">'Pascal'</span> <span class="o">&lt;</span> <span class="s1">'Python'</span>
+<span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>           <span class="o">&lt;</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>                 <span class="o">&lt;</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>             <span class="o">==</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">)</span>
+<span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="s1">'aa'</span><span class="p">,</span> <span class="s1">'ab'</span><span class="p">))</span>   <span class="o">&lt;</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="s1">'abc'</span><span class="p">,</span> <span class="s1">'a'</span><span class="p">),</span> <span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Vegyük észre, hogy a különböző típusú objektumok összehasonlítása <code class="docutils literal notranslate" translate="no"><span class="pre">&lt;</span></code> vagy <code class="docutils literal notranslate" translate="no"><span class="pre">&gt;</span></code> összehasonlítása legális, feltéve, hogy az objektumok megfelelő összehasonlítási metódusokkal rendelkeznek.  Például a vegyes numerikus típusok összehasonlítása a numerikus értékük szerint történik, így a 0 egyenlő 0,0-val stb.  Ellenkező esetben ahelyett, hogy tetszőleges sorrendiséget adna meg, az értelmező egy <a class="reference internal" href="../library/exceptions.html#TypeError" title="TypeError"><code class="xref py py-exc docutils literal notranslate" translate="no"><span class="pre">TypeError</span></code></a> kivétel.</p>
+<p class="rubric">Lábjegyzetek</p>
+</section>
+</section><div class="clearer"></div></body></html>

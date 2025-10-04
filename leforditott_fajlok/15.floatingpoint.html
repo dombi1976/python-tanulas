@@ -1,0 +1,196 @@
+﻿<!DOCTYPE html>
+
+<html lang="hu"><head><meta charset="utf-8" /><meta content="width=device-width, initial-scale=1" name="viewport" /><title>15. Lebegőpontos aritmetika: problémák és korlátozások - Python 3.13.7 dokumentáció</title><style>body{max-width: 880px;margin: 2rem auto;font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;line-height:1.55;padding:0 1rem;} pre,code{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace;} pre{overflow:auto;background:#f5f5f7;padding:1rem;border-radius:8px;} h1,h2,h3{line-height:1.25} a{color:#0066cc;text-decoration:none} a:hover{text-decoration:underline} hr{border:none;border-top:1px solid #ddd;margin:2rem 0}</style></head><body><section id="floating-point-arithmetic-issues-and-limitations">
+<span id="tut-fp-issues"></span><h1><span class="section-number">15. </span>Lebegőpontos aritmetika: problémák és korlátozások¶</h1>
+<p>A lebegőpontos számokat a számítógépes hardverben 2. bázisú (bináris) törtekként ábrázolják.  Például a <strong>tizedes törtrész</strong> <code class="docutils literal notranslate" translate="no"><span class="pre">0.625</span></code>
+értéke 6/10 + 2/100 + 5/1000, és ugyanígy a <strong>bináris törtrész</strong> is <code class="docutils literal notranslate" translate="no"><span class="pre">0.101</span></code>
+értéke 1/2 + 0/4 + 1/8. E két tört értéke megegyezik, az egyetlen valódi különbség az, hogy az elsőt 10-es bázisú tört jelöléssel írjuk, a másodikat pedig 2-es bázisúval.</p>
+<p>Sajnos a legtöbb tizedes törtrész nem lehet pontosan bináris törtrészként ábrázolni.  Ennek az a következménye, hogy a beírt tizedes lebegőpontos számokat általában csak megközelítőleg a gépben ténylegesen tárolt bináris lebegőpontos számok adják meg.</p>
+<p>A probléma elsőre könnyebben érthető a 10-es bázison.  Tekintsük az 1/3-as törtet.  Ezt 10-es bázisú törtként közelíthetjük:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="mf">0.3</span>
+</pre></div>
+</div>
+<p>vagy még jobb,</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="mf">0.33</span>
+</pre></div>
+</div>
+<p>vagy, jobb,</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="mf">0.333</span>
+</pre></div>
+</div>
+<p>és így tovább.  Nem számít, hogy hány számjegyet vagy hajlandó leírni, az eredmény soha nem lesz pontosan 1/3, hanem az 1/3 egyre jobb közelítése lesz.</p>
+<p>Ugyanígy, akárhány bázis 2-es számjegyet is akarsz használni, a 0,1 tizedes értéket nem lehet pontosan bázis 2-es törtként ábrázolni.  A 2-es bázisban az 1/10 a végtelenül ismétlődő tört</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="mf">0.0001100110011001100110011001100110011001100110011</span><span class="o">...</span>
+</pre></div>
+</div>
+<p>Bármilyen véges számú bitnél megállhatsz, és csak közelítést kapsz.  A legtöbb mai gépen a lebegőszámokat bináris törtrészzel közelítik, ahol a számláló az első 53 bitet használja, a legjelentősebb bitből kiindulva, a nevező pedig kettes hatványként szerepel.  Az 1/10 esetében a bináris törtrész a következő <code class="docutils literal notranslate" translate="no"><span class="pre">3602879701896397</span> <span class="pre">/</span> <span class="pre">2</span> <span class="pre">**</span> <span class="pre">55</span></code> ami közel, de nem pontosan megegyezik az 1/10 valódi értékével.</p>
+<p>Az értékek megjelenítési módja miatt sok felhasználó nem tud a közelítésről.  A Python csak a gép által tárolt bináris közelítés valódi decimális értékének tizedes közelítését írja ki.  A legtöbb gépen, ha a Python a 0,1-re tárolt bináris közelítés valódi decimális értékét nyomtatná ki, akkor a következőket kellene megjelenítenie:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mf">0.1</span>
+<span class="go">0.1000000000000000055511151231257827021181583404541015625</span>
+</pre></div>
+</div>
+<p>Ez több számjegy, mint amennyit a legtöbb ember hasznosnak talál, ezért a Python a számjegyek számát úgy tartja kezelhetően, hogy helyette egy kerekített értéket jelenít meg:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mi">1</span> <span class="o">/</span> <span class="mi">10</span>
+<span class="go">0.1</span>
+</pre></div>
+</div>
+<p>Ne feledjük, hogy bár a nyomtatott eredmény úgy néz ki, mintha az 1/10 pontos értéke lenne, a tényleges tárolt érték a legközelebbi ábrázolható bináris törtrész.</p>
+<p>Érdekes módon sok különböző decimális szám van, amelyeknek ugyanaz a legközelebbi közelítő bináris törtrész.  Például a számok <code class="docutils literal notranslate" translate="no"><span class="pre">0.1</span></code> és a<code class="docutils literal notranslate" translate="no"><span class="pre">0.10000000000000001</span></code> és a<code class="docutils literal notranslate" translate="no"><span class="pre">0.1000000000000000055511151231257827021181583404541015625</span></code> mindegyike a következővel közelíthető <code class="docutils literal notranslate" translate="no"><span class="pre">3602879701896397</span> <span class="pre">/</span> <span class="pre">2</span> <span class="pre">**</span> <span class="pre">55</span></code>.  Mivel ezek a tizedesértékek mindegyike ugyanazt a közelítést használja, bármelyikük megjeleníthető úgy, hogy közben megmarad az invariáns <code class="docutils literal notranslate" translate="no"><span class="pre">eval(repr(x))</span> <span class="pre">==</span> <span class="pre">x</span></code>.</p>
+<p>Történelmileg a Python prompt jel és a beépített <a class="reference internal" href="../library/functions.html#repr" title="repr"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">repr()</span></code></a> függvény a 17 szignifikáns számjegyű számjegyet választotta, <code class="docutils literal notranslate" translate="no"><span class="pre">0.10000000000000001</span></code>.   A Python 3.1-től kezdve a Python (a legtöbb rendszeren) már képes kiválasztani a legrövidebbet ezek közül, és egyszerűen megjeleníti a következő értéket <code class="docutils literal notranslate" translate="no"><span class="pre">0.1</span></code>.</p>
+<p>Vegyük észre, hogy ez a bináris lebegőpontos számrendszer természetéből fakad: ez nem hiba a Pythonban, és nem hiba a kódunkban sem.  Ugyanezt fogod látni minden olyan nyelvben, amely támogatja a hardvered lebegőpontos aritmetikáját (bár néhány nyelv <em>alapértelmezésben</em> vagy minden kimeneti módban nem jeleníti meg a <em>különbséget</em> ).</p>
+<p>A kellemesebb kimenet érdekében érdemes lehet sztringformázást használni a szignifikáns számjegyek korlátozott számának előállításához:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">format</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="s1">'.12g'</span><span class="p">)</span>  <span class="c1"># give 12 significant digits</span>
+<span class="go">'3.14159265359'</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">format</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="s1">'.2f'</span><span class="p">)</span>   <span class="c1"># give 2 digits after the point</span>
+<span class="go">'3.14'</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">repr</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+<span class="go">'3.141592653589793'</span>
+</pre></div>
+</div>
+<p>Fontos tudatosítani, hogy ez valódi értelemben illúzió: egyszerűen csak kerekítjük a valódi <em>gépi érték</em> megjelenítését.</p>
+<p>Az egyik illúzió egy másikat szülhet.  Például, mivel a 0,1 nem pontosan 1/10, három 0,1-es érték összegzése sem adhat pontosan 0,3-at:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">==</span> <span class="mf">0.3</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+<p>Továbbá, mivel a 0,1 nem tud közelebb kerülni a pontos 1/10 értékhez, és a 0,3 nem tud közelebb kerülni a pontos 3/10 értékhez, ezért az előkerekítés a következővel történik<a class="reference internal" href="../library/functions.html#round" title="round"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">round()</span></code></a> függvény nem segíthet:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="nb">round</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="nb">round</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="nb">round</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+<p>Bár a számokat nem lehet közelebb hozni a tervezett pontos értékükhöz, a <a class="reference internal" href="../library/math.html#math.isclose" title="math.isclose"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">math.isclose()</span></code></a> függvény hasznos lehet a nem pontos értékek összehasonlításához:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p>Alternatív megoldásként a <a class="reference internal" href="../library/functions.html#round" title="round"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">round()</span></code></a> függvény használható durva közelítések összehasonlítására:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">ndigits</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="nb">round</span><span class="p">(</span><span class="mi">22</span> <span class="o">/</span> <span class="mi">7</span><span class="p">,</span> <span class="n">ndigits</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p>A bináris lebegőpontos aritmetika sok ilyen meglepetést tartogat.  A "0,1"-gyel kapcsolatos problémát alább, a "Ábrázolás hiba" szakaszban pontosan kifejtjük. <a class="reference external" href="https://jvns.ca/blog/2023/01/13/examples-of-floating-point-problems/">A példák a lebegőpontos problémákra című</a> fejezetben talál kellemes összefoglalót a bináris lebegőpontos számítás működéséről és a gyakorlatban gyakran előforduló problémák fajtáiról.  Lásd még<a class="reference external" href="http://www.indowsway.com/floatingpoint.htm">A lebegőpontos számítás veszélyei című fejezetet</a>, ahol egyéb gyakori meglepetésekről olvashat bővebben.</p>
+<p>Ahogy az a vége felé áll, "nincsenek könnyű válaszok".  Mégis, ne legyen indokolatlanul óvatos a lebegőponttal szemben!  A Python lebegőpontos műveletek hibái a lebegőpontos hardvertől öröklődés útján jutnak a gépre, és a legtöbb gépen legfeljebb 1 rész a 2**53-ból műveletenként.  Ez a legtöbb feladathoz több mint megfelelő, de szem előtt kell tartanod, hogy ez nem tizedes aritmetika, és hogy minden lebegőpontos művelet újabb kerekítési hibát szenvedhet el.</p>
+<p>Bár léteznek kóros esetek, a lebegőpontos aritmetika legtöbb alkalmi használata esetén a végén a várt eredményt fogja látni, ha a végeredmény megjelenítését egyszerűen a várt tizedesjegyek számára kerekíti.<a class="reference internal" href="../library/stdtypes.html#str" title="str"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">str()</span></code></a> általában elegendő, a finomabb szabályozáshoz pedig lásd a <a class="reference internal" href="../library/stdtypes.html#str.format" title="str.format"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">str.format()</span></code></a>
+módszer formátumait a Format <a class="reference internal" href="../library/string.html#formatstrings"><span class="std std-ref">String Syntax</span></a> című fejezetben <a class="reference internal" href="../library/string.html#formatstrings"><span class="std std-ref">.</span></a></p>
+<p>A pontos tizedesjegyes ábrázolást igénylő felhasználási esetekben próbálja meg a<a class="reference internal" href="../library/decimal.html#module-decimal" title="decimal: Implementation of the General Decimal Arithmetic Specification."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">decimal</span></code></a> modul, amely számviteli alkalmazásokhoz és nagy pontosságú alkalmazásokhoz alkalmas tizedes aritmetikát valósít meg.</p>
+<p>Az egzakt aritmetika egy másik formáját támogatja a <a class="reference internal" href="../library/fractions.html#module-fractions" title="fractions: Rational numbers."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">fractions</span></code></a> modul, amely racionális számokon alapuló aritmetikát valósít meg (így az olyan számok, mint az 1/3 pontosan ábrázolhatók).</p>
+<p>Ha a lebegőpontos műveletek nagy felhasználója vagy, érdemes megnézned a NumPy csomagot és a SciPy projekt által szállított számos más, matematikai és statisztikai műveletekre szolgáló csomagokat. Lásd &lt;<a class="reference external" href="https://scipy.org">https://scipy</a>.org&gt;.</p>
+<p>A Python olyan eszközöket biztosít, amelyek segíthetnek azokban a ritka esetekben, amikor<em>valóban</em> tudni<em>akarjuk</em> egy lebegőszám pontos értékét.  A<a class="reference internal" href="../library/stdtypes.html#float.as_integer_ratio" title="float.as_integer_ratio"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">float.as_integer_ratio()</span></code></a> metódus kifejezés a lebegőszám értéke egy törtként:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="mf">3.14159</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="o">.</span><span class="n">as_integer_ratio</span><span class="p">()</span>
+<span class="go">(3537115888337719, 1125899906842624)</span>
+</pre></div>
+</div>
+<p>Mivel a hányados pontos, felhasználható az eredeti érték veszteségmentes visszaállítására:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">==</span> <span class="mi">3537115888337719</span> <span class="o">/</span> <span class="mi">1125899906842624</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p>A <a class="reference internal" href="../library/stdtypes.html#float.hex" title="float.hex"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">float.hex()</span></code></a> metódus hexadecimálisan (16-os bázis) kifejezi a lebegőértéket, ami ismét a számítógép által tárolt pontos értéket adja meg:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="o">.</span><span class="n">hex</span><span class="p">()</span>
+<span class="go">'0x1.921f9f01b866ep+1'</span>
+</pre></div>
+</div>
+<p>Ez a pontos hexadecimális ábrázolás felhasználható a float érték pontos rekonstruálására:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">==</span> <span class="nb">float</span><span class="o">.</span><span class="n">fromhex</span><span class="p">(</span><span class="s1">'0x1.921f9f01b866ep+1'</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p>Mivel az ábrázolás pontos, hasznos az értékek megbízható átviteléhez a Python különböző verzióiban (platformfüggetlenség) és az adatcseréhez más olyan nyelvekkel, amelyek támogatják ugyanazt a formátumot (például a Java és a C99).</p>
+<p>Egy másik hasznos eszköz a <a class="reference internal" href="../library/functions.html#sum" title="sum"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">sum()</span></code></a> függvény, amely segít csökkenteni a pontosságvesztést az összegzés során.  Kiterjesztett pontosságot használ a közbenső kerekítési lépésekhez, amikor az értékeket hozzáadjuk a futó összeghez. Ez nagyban hozzájárulhat az általános pontossághoz, így a hibák nem halmozódnak fel annyira, hogy befolyásolják a végső összeget:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">==</span> <span class="mf">1.0</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">sum</span><span class="p">([</span><span class="mf">0.1</span><span class="p">]</span> <span class="o">*</span> <span class="mi">10</span><span class="p">)</span> <span class="o">==</span> <span class="mf">1.0</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p>A <a class="reference internal" href="../library/math.html#math.fsum" title="math.fsum"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">math.fsum()</span></code></a> továbbmegy, és az összes "elveszett számjegyet" nyomon követi, ahogy az értékeket hozzáadjuk a futó összeghez, így az eredményben csak egyetlen kerekítés szerepel.  Ez lassabb, mint a <a class="reference internal" href="../library/functions.html#sum" title="sum"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">sum()</span></code></a> de pontosabb lesz olyan ritka esetekben, amikor a nagy nagyságrendű bemenetek többnyire kioltják egymást, így a végösszeg közel nulla lesz:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">arr</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.10430216751806065</span><span class="p">,</span> <span class="o">-</span><span class="mf">266310978.67179024</span><span class="p">,</span> <span class="mf">143401161448607.16</span><span class="p">,</span>
+<span class="gp">... </span>       <span class="o">-</span><span class="mf">143401161400469.7</span><span class="p">,</span> <span class="mf">266262841.31058735</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.003244936839808227</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">float</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">Fraction</span><span class="p">,</span> <span class="n">arr</span><span class="p">)))</span>   <span class="c1"># Exact summation with single rounding</span>
+<span class="go">8.042173697819788e-13</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">math</span><span class="o">.</span><span class="n">fsum</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>                   <span class="c1"># Single rounding</span>
+<span class="go">8.042173697819788e-13</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">sum</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>                         <span class="c1"># Multiple roundings in extended precision</span>
+<span class="go">8.042178034628478e-13</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">total</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">arr</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">total</span> <span class="o">+=</span> <span class="n">x</span>                   <span class="c1"># Multiple roundings in standard precision</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">total</span>                            <span class="c1"># Straight addition has no correct digits!</span>
+<span class="go">-0.0051575902860057365</span>
+</pre></div>
+</div>
+<section id="representation-error">
+<span id="tut-fp-error"></span><h2><span class="section-number">15.1. </span>Ábrázolás<a class="headerlink" href="#representation-error" title="Link to this heading">hiba¶</a></h2>
+<p>Ez a szakasz részletesen elmagyarázza a "0,1" példát, és megmutatja, hogyan végezheted el te magad is az ilyen esetek pontos elemzését.  A bináris lebegőpontos ábrázolás alapvető ismeretét feltételezzük.</p>
+<p><em class="dfn">A reprezentációs hiba</em> arra a tényre<em class="dfn">utal</em>, hogy néhány (valójában a legtöbb) tizedes törtrész nem ábrázolható pontosan bináris (2. bázisú) törtrészként. Ez a fő oka annak, hogy a Python (vagy a Perl, C, C++, Java, Fortran és sok más) gyakran nem pontosan a várt tizedes számot jeleníti meg.</p>
+<p>Miért van ez így?  Az 1/10 nem pontosan ábrázolható bináris törtrészként.  Legalább 2000 óta szinte minden gép az IEEE 754 bináris lebegőpontos aritmetikát használja, és szinte minden platform a Python lebegőpontokat az IEEE 754 bináris64 "dupla pontosságú" értékekre képezi le.  Az IEEE 754 bináris64 értékek 53 bit pontosságot tartalmaznak, így a számítógép a bevitelkor arra törekszik, hogy a 0,1 értéket a lehető legközelebbi J/2**N alakú törtre alakítsa át, ahol <em>J</em><em>egy</em> pontosan 53 bitet tartalmazó <em>egész szám</em>. Átírása</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="mi">1</span> <span class="o">/</span> <span class="mi">10</span> <span class="o">~=</span> <span class="n">J</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="n">N</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>a  címre</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">J</span> <span class="o">~=</span> <span class="mi">2</span><span class="o">**</span><span class="n">N</span> <span class="o">/</span> <span class="mi">10</span>
+</pre></div>
+</div>
+<p>és emlékeztetve arra, hogy J pontosan 53 bitből <em>áll</em> (az <code class="docutils literal notranslate" translate="no"><span class="pre">&gt;=</span> <span class="pre">2**52</span></code> de <code class="docutils literal notranslate" translate="no"><span class="pre">&lt;</span> <span class="pre">2**53</span></code>), a legjobb N érték <em>56</em>:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mi">2</span><span class="o">**</span><span class="mi">52</span> <span class="o">&lt;=</span>  <span class="mi">2</span><span class="o">**</span><span class="mi">56</span> <span class="o">//</span> <span class="mi">10</span>  <span class="o">&lt;</span> <span class="mi">2</span><span class="o">**</span><span class="mi">53</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p>Azaz 56 az egyetlen olyan N-érték, <em>amelynél</em> a J pontosan 53 bitet <em>tartalmaz</em>.  A J legjobb lehetséges értéke tehát <em>az</em> a hányados, amely kerekítéssel <em>kapja meg a végzőt</em>.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">q</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="mi">56</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span>
+<span class="go">6</span>
+</pre></div>
+</div>
+<p>Mivel a maradék több mint 10 fele, a legjobb közelítést kerekítéssel kapjuk:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">q</span><span class="o">+</span><span class="mi">1</span>
+<span class="go">7205759403792794</span>
+</pre></div>
+</div>
+<p>Ezért az IEEE 754 kettős pontosságú 1/10-hez a lehető legjobb közelítés:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="mi">7205759403792794</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">**</span> <span class="mi">56</span>
+</pre></div>
+</div>
+<p>A számláló és a nevező kettővel való osztása a törtet a következőre csökkenti:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="mi">3602879701896397</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">**</span> <span class="mi">55</span>
+</pre></div>
+</div>
+<p>Ha nem kerekítettünk volna felfelé, akkor a hányados valamivel kisebb lenne, mint 1/10.  De semmiképpen sem lehet <em>pontosan 1/10</em>!</p>
+<p>A számítógép tehát soha nem "lát" 1/10-et: amit lát, az a fent megadott pontos tört, a legjobb IEEE 754-es dupla közelítés, amit kaphat:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mf">0.1</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">**</span> <span class="mi">55</span>
+<span class="go">3602879701896397.0</span>
+</pre></div>
+</div>
+<p>Ha ezt a törtet megszorozzuk 10**55-tel, akkor 55 tizedesjegyig látjuk az értéket:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mi">3602879701896397</span> <span class="o">*</span> <span class="mi">10</span> <span class="o">**</span> <span class="mi">55</span> <span class="o">//</span> <span class="mi">2</span> <span class="o">**</span> <span class="mi">55</span>
+<span class="go">1000000000000000055511151231257827021181583404541015625</span>
+</pre></div>
+</div>
+<p>ami azt jelenti, hogy a számítógépben tárolt pontos szám egyenlő a 0,1000000000000000055511151231257827021181583404541015625 tizedes értékkel. Ahelyett, hogy a teljes tizedes értéket jelenítené meg, sok nyelv (beleértve a Python régebbi verzióit is) 17 szignifikáns számjegyre kerekíti az eredményt:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">format</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="s1">'.17f'</span><span class="p">)</span>
+<span class="go">'0.10000000000000001'</span>
+</pre></div>
+</div>
+<p>A <a class="reference internal" href="../library/fractions.html#module-fractions" title="fractions: Rational numbers."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">fractions</span></code></a> és <a class="reference internal" href="../library/decimal.html#module-decimal" title="decimal: Implementation of the General Decimal Arithmetic Specification."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">decimal</span></code></a> modulok megkönnyítik ezeket a számításokat:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fraction</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Fraction</span><span class="o">.</span><span class="n">from_float</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
+<span class="go">Fraction(3602879701896397, 36028797018963968)</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span><span class="o">.</span><span class="n">as_integer_ratio</span><span class="p">()</span>
+<span class="go">(3602879701896397, 36028797018963968)</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Decimal</span><span class="o">.</span><span class="n">from_float</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
+<span class="go">Decimal('0.1000000000000000055511151231257827021181583404541015625')</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">format</span><span class="p">(</span><span class="n">Decimal</span><span class="o">.</span><span class="n">from_float</span><span class="p">(</span><span class="mf">0.1</span><span class="p">),</span> <span class="s1">'.17'</span><span class="p">)</span>
+<span class="go">'0.10000000000000001'</span>
+</pre></div>
+</div>
+</section>
+</section><div class="clearer"></div></body></html>

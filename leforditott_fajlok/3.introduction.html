@@ -1,0 +1,421 @@
+﻿<!DOCTYPE html>
+
+<html lang="hu"><head><meta charset="utf-8" /><meta content="width=device-width, initial-scale=1" name="viewport" /><title>3. Nem hivatalos bevezetés a Pythonba - Python 3.13.7 dokumentáció</title><style>body{max-width: 880px;margin: 2rem auto;font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;line-height:1.55;padding:0 1rem;} pre,code{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace;} pre{overflow:auto;background:#f5f5f7;padding:1rem;border-radius:8px;} h1,h2,h3{line-height:1.25} a{color:#0066cc;text-decoration:none} a:hover{text-decoration:underline} hr{border:none;border-top:1px solid #ddd;margin:2rem 0}</style></head><body><section id="an-informal-introduction-to-python">
+<span id="tut-informal"></span><h1><span class="section-number">3. </span>Nem hivatalos bevezetés a<a class="headerlink" href="#an-informal-introduction-to-python" title="Link to this heading">Pythonba¶</a></h1>
+<p>A következő példákban a be- és kimenetet a prompt jel (&gt;&gt;&gt;<a class="reference internal" href="../glossary.html#term-0"><span class="xref std std-term"> és ...)</span></a> jelenléte vagy hiánya különbözteti meg: <a class="reference internal" href="../glossary.html#term-..."><span class="xref std std-term">a példa megismétléséhez</span></a> mindent a prompt jel után kell beírni, amikor a prompt jel megjelenik; a prompt jel nem kezdődő sorokat az értelmező adja ki. Vegye figyelembe, hogy a példában a másodlagos prompt egy sorban önmagában azt jelenti, hogy egy üres sort kell beírnia; ez a többsoros parancsok befejezésére szolgál.</p>
+<p>A "Másolás" gombbal (a jobb felső sarokban jelenik meg, ha a gépet egy kódpélda fölé helyezi vagy megérinti), amely a promptokat eltávolítja és a kimenetet kihagyja, a bemeneti sorokat másolhatja és beillesztheti az értelmezőbe.</p>
+<p id="index-0">A kézikönyvben található példák közül sok, még az interaktív prompt jelén beírt példák is tartalmaznak megjegyzéseket.  A megjegyzések a Pythonban a hash karakterrel kezdődnek,<code class="docutils literal notranslate" translate="no"><span class="pre">#</span></code>, és a fizikai sor végéig tart.  Egy megjegyzés megjelenhet a sor elején, vagy a szóközök vagy a kód után, de nem egy sztring literálon belül.  A hash karakter egy sztring belül csak egy hash karakter. Mivel a megjegyzések a kód egyértelműsítésére szolgálnak, és a Python nem értelmezi őket, a példák beírásakor elhagyhatók.</p>
+<p>Néhány példa:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="c1"># this is the first comment</span>
+<span class="n">spam</span> <span class="o">=</span> <span class="mi">1</span>  <span class="c1"># and this is the second comment</span>
+          <span class="c1"># ... and now a third!</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"# This is not a comment because it's inside quotes."</span>
+</pre></div>
+</div>
+<section id="using-python-as-a-calculator">
+<span id="tut-calculator"></span><h2><span class="section-number">3.1. </span>A Python használata<a class="headerlink" href="#using-python-as-a-calculator" title="Link to this heading">kalkulátorként¶</a></h2>
+<p>Próbáljunk ki néhány egyszerű Python-parancsot.  Indítsuk el az értelmezőt, és várjuk meg az elsődleges prompt (&gt;&gt;&gt;) jelét, <code class="docutils literal notranslate" translate="no"><span class="pre">&gt;&gt;&gt;</span></code>.  (Ez nem tarthat sokáig.)</p>
+<section id="numbers">
+<span id="tut-numbers"></span><h3><span class="section-number">3.1.1. </span><a class="headerlink" href="#numbers" title="Link to this heading">Számok¶</a></h3>
+<p>Az értelmező egyszerű számológépként viselkedik: beírhatunk neki egy kifejezést, és kiírja az értéket.  A kifejezések szintaxisa egyszerű: az operátorok <code class="docutils literal notranslate" translate="no"><span class="pre">+</span></code>, <code class="docutils literal notranslate" translate="no"><span class="pre">-</span></code>, <code class="docutils literal notranslate" translate="no"><span class="pre">*</span></code> és <code class="docutils literal notranslate" translate="no"><span class="pre">/</span></code> használhatóak aritmetikai műveletek elvégzésére; a zárójelek (<code class="docutils literal notranslate" translate="no"><span class="pre">()</span></code>) használhatók csoportosításra. Például:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span>
+<span class="go">4</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mi">50</span> <span class="o">-</span> <span class="mi">5</span><span class="o">*</span><span class="mi">6</span>
+<span class="go">20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="mi">50</span> <span class="o">-</span> <span class="mi">5</span><span class="o">*</span><span class="mi">6</span><span class="p">)</span> <span class="o">/</span> <span class="mi">4</span>
+<span class="go">5.0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mi">8</span> <span class="o">/</span> <span class="mi">5</span>  <span class="c1"># division always returns a floating-point number</span>
+<span class="go">1.6</span>
+</pre></div>
+</div>
+<p>Az egész számok (pl. <code class="docutils literal notranslate" translate="no"><span class="pre">2</span></code>, <code class="docutils literal notranslate" translate="no"><span class="pre">4</span></code>, <code class="docutils literal notranslate" translate="no"><span class="pre">20</span></code>) típusa <a class="reference internal" href="../library/functions.html#int" title="int"><code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">int</span></code></a>, a törtrészes számok (pl. <code class="docutils literal notranslate" translate="no"><span class="pre">5.0</span></code>, <code class="docutils literal notranslate" translate="no"><span class="pre">1.6</span></code>) típusa<a class="reference internal" href="../library/functions.html#float" title="float"><code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">float</span></code></a>.  A numerikus típusokról később még többet fogunk látni a bemutató során.</p>
+<p>Osztás (<code class="docutils literal notranslate" translate="no"><span class="pre">/</span></code>) mindig egy lebegőszámot ad vissza.  Ha <a class="reference internal" href="../glossary.html#term-floor-division"><span class="xref std std-term">egészrészes osztást</span></a> akarsz végezni, és egész eredményt kapni, akkor használhatod a <code class="docutils literal notranslate" translate="no"><span class="pre">//</span></code> operátort; a maradék kiszámításához használhatjuk a <code class="docutils literal notranslate" translate="no"><span class="pre">%</span></code>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mi">17</span> <span class="o">/</span> <span class="mi">3</span>  <span class="c1"># classic division returns a float</span>
+<span class="go">5.666666666666667</span>
+<span class="gp">&gt;&gt;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mi">17</span> <span class="o">//</span> <span class="mi">3</span>  <span class="c1"># floor division discards the fractional part</span>
+<span class="go">5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mi">17</span> <span class="o">%</span> <span class="mi">3</span>  <span class="c1"># the % operator returns the remainder of the division</span>
+<span class="go">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mi">5</span> <span class="o">*</span> <span class="mi">3</span> <span class="o">+</span> <span class="mi">2</span>  <span class="c1"># floored quotient * divisor + remainder</span>
+<span class="go">17</span>
+</pre></div>
+</div>
+<p>A Python nyelvvel lehetséges a <code class="docutils literal notranslate" translate="no"><span class="pre">**</span></code> operátort a hatványok kiszámítására [ <a class="footnote-reference brackets" href="#id3" id="id1" role="doc-noteref"><span class="fn-bracket">1]:</span></a></p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mi">5</span> <span class="o">**</span> <span class="mi">2</span>  <span class="c1"># 5 squared</span>
+<span class="go">25</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mi">2</span> <span class="o">**</span> <span class="mi">7</span>  <span class="c1"># 2 to the power of 7</span>
+<span class="go">128</span>
+</pre></div>
+</div>
+<p>Az egyenlőségjel (<code class="docutils literal notranslate" translate="no"><span class="pre">=</span></code>) arra szolgál, hogy értéket adjunk egy változóhoz. Ezután a következő interaktív prompt jel előtt nem jelenik meg eredmény:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">width</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">height</span> <span class="o">=</span> <span class="mi">5</span> <span class="o">*</span> <span class="mi">9</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">width</span> <span class="o">*</span> <span class="n">height</span>
+<span class="go">900</span>
+</pre></div>
+</div>
+<p>Ha egy változó nincs "definiálva" (értékadás nélkül), akkor hibát kapunk, ha megpróbáljuk használni:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">n</span>  <span class="c1"># try to access an undefined variable</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">NameError</span>: <span class="n">name 'n' is not defined</span>
+</pre></div>
+</div>
+<p>A lebegőpont teljes mértékben támogatott; a vegyes típusú operandusokat tartalmazó operátorok az egész szám operandusokat lebegőpontosra konvertálják:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mi">4</span> <span class="o">*</span> <span class="mf">3.75</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="go">14.0</span>
+</pre></div>
+</div>
+<p>Interaktív módban az utolsó nyomtatott kifejezés kerül hozzárendelésre a változóhoz.<code class="docutils literal notranslate" translate="no"><span class="pre">_</span></code>.  Ez azt jelenti, hogy amikor a Pythont asztali számológépként használjuk, valamivel könnyebb a számítások folytatása, például :</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">tax</span> <span class="o">=</span> <span class="mf">12.5</span> <span class="o">/</span> <span class="mi">100</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">price</span> <span class="o">=</span> <span class="mf">100.50</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">price</span> <span class="o">*</span> <span class="n">tax</span>
+<span class="go">12.5625</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">price</span> <span class="o">+</span> <span class="n">_</span>
+<span class="go">113.0625</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">113.06</span>
+</pre></div>
+</div>
+<p>Ezt a változót a felhasználónak csak olvashatónak kell kezelnie.  Ne adjanak explicit módon értéket hozzá - létrehoznának egy független lokális változtatót ugyanezzel a névvel, amely a beépített változót a mágikus viselkedésével elfedné.</p>
+<p>A <a class="reference internal" href="../library/functions.html#int" title="int"><code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">int</span></code></a> és a <a class="reference internal" href="../library/functions.html#float" title="float"><code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">float</span></code></a>mellett a Python más számtípusokat is támogat, mint például a <a class="reference internal" href="../library/decimal.html#decimal.Decimal" title="decimal.Decimal"><code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">Decimal</span></code></a> és <a class="reference internal" href="../library/fractions.html#fractions.Fraction" title="fractions.Fraction"><code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">Fraction</span></code></a>A Python beépített támogatással rendelkezik <a class="reference internal" href="../library/stdtypes.html#typesnumeric"><span class="std std-ref">a komplex számok</span></a> számára is <a class="reference internal" href="../library/stdtypes.html#typesnumeric"><span class="std std-ref">,</span></a> és használja a <code class="docutils literal notranslate" translate="no"><span class="pre">j</span></code> vagy a <code class="docutils literal notranslate" translate="no"><span class="pre">J</span></code> utótagot használja a képzetes rész jelölésére (pl. <code class="docutils literal notranslate" translate="no"><span class="pre">3+5j</span></code>).</p>
+</section>
+<section id="text">
+<span id="tut-strings"></span><h3><span class="section-number">3.1.2. </span><a class="headerlink" href="#text" title="Link to this heading">Szöveg¶</a></h3>
+<p>A Python képes manipulálni a szöveget (amelyet a típus <a class="reference internal" href="../library/stdtypes.html#str" title="str"><code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">str</span></code></a>, úgynevezett "sztringek"), valamint számokat is.  Ez magában foglalja a karaktereket "<code class="docutils literal notranslate" translate="no"><span class="pre">!</span></code>", szavak "<code class="docutils literal notranslate" translate="no"><span class="pre">rabbit</span></code>", nevek "<code class="docutils literal notranslate" translate="no"><span class="pre">Paris</span></code>", mondatokat "<code class="docutils literal notranslate" translate="no"><span class="pre">Got</span> <span class="pre">your</span> <span class="pre">back.</span></code>", " stb.<code class="docutils literal notranslate" translate="no"><span class="pre">Yay!</span> <span class="pre">:)</span></code>". Ezeket szimpla idézőjelek közé lehet zárni (<code class="docutils literal notranslate" translate="no"><span class="pre">'...'</span></code>) vagy kettős idézőjelek (<code class="docutils literal notranslate" translate="no"><span class="pre">"..."</span></code>) ugyanezzel az eredménnyel [ <a class="footnote-reference brackets" href="#id4" id="id2" role="doc-noteref"><span class="fn-bracket">2].</span></a></p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="s1">'spam eggs'</span>  <span class="c1"># single quotes</span>
+<span class="go">'spam eggs'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"Paris rabbit got your back :)! Yay!"</span>  <span class="c1"># double quotes</span>
+<span class="go">'Paris rabbit got your back :)! Yay!'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">'1975'</span>  <span class="c1"># digits and numerals enclosed in quotes are also strings</span>
+<span class="go">'1975'</span>
+</pre></div>
+</div>
+<p>Ha idézőjelet akarunk használni, akkor "menekülnünk" kell az idézőjel elől, mégpedig úgy, hogy előtte a <code class="docutils literal notranslate" translate="no"><span class="pre">\</span></code>Alternatívaként használhatjuk a másik típusú idézőjeleket is:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="s1">'doesn</span><span class="se">\'</span><span class="s1">t'</span>  <span class="c1"># use \' to escape the single quote...</span>
+<span class="go">"doesn't"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"doesn't"</span>  <span class="c1"># ...or use double quotes instead</span>
+<span class="go">"doesn't"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">'"Yes," they said.'</span>
+<span class="go">'"Yes," they said.'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"</span><span class="se">\"</span><span class="s2">Yes,</span><span class="se">\"</span><span class="s2"> they said."</span>
+<span class="go">'"Yes," they said.'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">'"Isn</span><span class="se">\'</span><span class="s1">t," they said.'</span>
+<span class="go">'"Isn\'t," they said.'</span>
+</pre></div>
+</div>
+<p>A Python parancsértelmező (shell)ben a sztring definíció és a kimeneti sztring másképp nézhet ki.  A <a class="reference internal" href="../library/functions.html#print" title="print"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">print()</span></code></a> függvény olvashatóbb kimenetet eredményez, mivel elhagyja a körülzáró idézőjeleket, és kiírja a szökött és speciális karaktereket:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="s1">'First line.</span><span class="se">\n</span><span class="s1">Second line.'</span>  <span class="c1"># \n means newline</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span>  <span class="c1"># without print(), special characters are included in the string</span>
+<span class="go">'First line.\nSecond line.'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>  <span class="c1"># with print(), special characters are interpreted, so \n produces new line</span>
+<span class="go">First line.</span>
+<span class="go">Second line.</span>
+</pre></div>
+</div>
+<p>Ha nem akarjuk, hogy a karakterek előtt a <code class="docutils literal notranslate" translate="no"><span class="pre">\</span></code> speciális karakterekként értelmezzék, használhat nyers <em>sztringeket, ha hozzáad</em> egy <code class="docutils literal notranslate" translate="no"><span class="pre">r</span></code> az első idézőjel előtt:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">'C:\some</span><span class="se">\n</span><span class="s1">ame'</span><span class="p">)</span>  <span class="c1"># here \n means newline!</span>
+<span class="go">C:\some</span>
+<span class="go">ame</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">r</span><span class="s1">'C:\some\name'</span><span class="p">)</span>  <span class="c1"># note the r before the quote</span>
+<span class="go">C:\some\name</span>
+</pre></div>
+</div>
+<p>A nyers sztringeknek van egy finom aspektusa: egy nyers sztring nem végződhet páratlan számú <code class="docutils literal notranslate" translate="no"><span class="pre">\</span></code> karakterrel;<a class="reference internal" href="../faq/programming.html#faq-programming-raw-string-backslash"><span class="std std-ref">további információkért</span></a> és megoldásokért lásd a<a class="reference internal" href="../faq/programming.html#faq-programming-raw-string-backslash"><span class="std std-ref">GYIK bejegyzést</span></a>.</p>
+<p>Sztringek literálok több soron is átívelhetnek.  Ennek egyik módja a hármas idézőjelek használata:<code class="docutils literal notranslate" translate="no"><span class="pre">"""..."""</span></code> vagy <code class="docutils literal notranslate" translate="no"><span class="pre">'''...'''</span></code>.  A sor végi karakterek automatikusan bekerülnek a sztringbe, de ezt meg lehet akadályozni egy <code class="docutils literal notranslate" translate="no"><span class="pre">\</span></code> a sor végére.  A következő példában a kezdeti újsor nem szerepel:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s2">"""</span><span class="se">\</span>
+<span class="gp">... </span><span class="s2">Usage: thingy [OPTIONS]</span>
+<span class="gp">... </span><span class="s2">     -h                        Display this usage message</span>
+<span class="gp">... </span><span class="s2">     -H hostname               Hostname to connect to</span>
+<span class="gp">... </span><span class="s2">"""</span><span class="p">)</span>
+<span class="go">Usage: thingy [OPTIONS]</span>
+<span class="go">     -h                        Display this usage message</span>
+<span class="go">     -H hostname               Hostname to connect to</span>
+
+<span class="gp">&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+<p>A sztringeket a következővel lehet összefűzni (összeragasztani) <code class="docutils literal notranslate" translate="no"><span class="pre">+</span></code> operátorral, és megismételhető a <code class="docutils literal notranslate" translate="no"><span class="pre">*</span></code>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># 3 times 'un', followed by 'ium'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mi">3</span> <span class="o">*</span> <span class="s1">'un'</span> <span class="o">+</span> <span class="s1">'ium'</span>
+<span class="go">'unununium'</span>
+</pre></div>
+</div>
+<p>Két vagy több egymás melletti <em>(</em> azaz idézőjelek közé zárt) <em>sztring literál</em> automatikusan összefűződik.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="s1">'Py'</span> <span class="s1">'thon'</span>
+<span class="go">'Python'</span>
+</pre></div>
+</div>
+<p>Ez a funkció különösen akkor hasznos, ha hosszú sztringeket akarunk megszakítani:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">text</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'Put several strings within parentheses '</span>
+<span class="gp">... </span>        <span class="s1">'to have them joined together.'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">text</span>
+<span class="go">'Put several strings within parentheses to have them joined together.'</span>
+</pre></div>
+</div>
+<p>Ez azonban csak két irodalmi karakterrel működik, változókkal vagy kifejezésekkel nem:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">prefix</span> <span class="o">=</span> <span class="s1">'Py'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">prefix</span> <span class="s1">'thon'</span>  <span class="c1"># can't concatenate a variable and a string literal</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>
+<span class="w">    </span><span class="n">prefix</span> <span class="s1">'thon'</span>
+<span class="w">           </span><span class="pm">^^^^^^</span>
+<span class="gr">SyntaxError</span>: <span class="n">invalid syntax</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="s1">'un'</span> <span class="o">*</span> <span class="mi">3</span><span class="p">)</span> <span class="s1">'ium'</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>
+<span class="w">    </span><span class="p">(</span><span class="s1">'un'</span> <span class="o">*</span> <span class="mi">3</span><span class="p">)</span> <span class="s1">'ium'</span>
+<span class="w">               </span><span class="pm">^^^^^</span>
+<span class="gr">SyntaxError</span>: <span class="n">invalid syntax</span>
+</pre></div>
+</div>
+<p>Ha változókat vagy egy változót és egy szó szerinti karaktert akar összekapcsolni, használja a <code class="docutils literal notranslate" translate="no"><span class="pre">+</span></code>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">prefix</span> <span class="o">+</span> <span class="s1">'thon'</span>
+<span class="go">'Python'</span>
+</pre></div>
+</div>
+<p>Sztringek <em>indexelhetők (</em> indexelhetők), az első sztring indexe 0. Nincs külön sztringtípus; a sztring egyszerűen egy egyméretű sztring:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">word</span> <span class="o">=</span> <span class="s1">'Python'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># character in position 0</span>
+<span class="go">'P'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span>  <span class="c1"># character in position 5</span>
+<span class="go">'n'</span>
+</pre></div>
+</div>
+<p>Az indexek lehetnek negatív számok is, hogy a számolást jobbról kezdjük:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># last character</span>
+<span class="go">'n'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span>  <span class="c1"># second-last character</span>
+<span class="go">'o'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="o">-</span><span class="mi">6</span><span class="p">]</span>
+<span class="go">'P'</span>
+</pre></div>
+</div>
+<p>Figyeljük meg, hogy mivel a -0 egyenlő a 0-val, a negatív indexelés -1-től kezdődött.</p>
+<p>Az indexelés mellett <em>a szeletelés is</em> támogatott.  Míg az indexelés az egyes karakterek kinyerésére szolgál, <em>a szeletelés lehetővé teszi</em> egy részlánc kinyerését:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span>  <span class="c1"># characters from position 0 (included) to 2 (excluded)</span>
+<span class="go">'Py'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">5</span><span class="p">]</span>  <span class="c1"># characters from position 2 (included) to 5 (excluded)</span>
+<span class="go">'tho'</span>
+</pre></div>
+</div>
+<p>A szeletelési indexek hasznos alapértelmezésekkel rendelkeznek; az első index elhagyása alapértelmezés szerint nulla, a második index elhagyása szerint a szeletelendő sztringek mérete.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>   <span class="c1"># character from the beginning to position 2 (excluded)</span>
+<span class="go">'Py'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="mi">4</span><span class="p">:]</span>   <span class="c1"># characters from position 4 (included) to the end</span>
+<span class="go">'on'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]</span>  <span class="c1"># characters from the second-last (included) to the end</span>
+<span class="go">'on'</span>
+</pre></div>
+</div>
+<p>Figyeljük meg, hogy a kezdet mindig benne van, a vége pedig mindig nincs benne.  Ez biztosítja, hogy <code class="docutils literal notranslate" translate="no"><span class="pre">s[:i]</span> <span class="pre">+</span> <span class="pre">s[i:]</span></code> mindig egyenlő <code class="docutils literal notranslate" translate="no"><span class="pre">s</span></code>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">word</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span>
+<span class="go">'Python'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[:</span><span class="mi">4</span><span class="p">]</span> <span class="o">+</span> <span class="n">word</span><span class="p">[</span><span class="mi">4</span><span class="p">:]</span>
+<span class="go">'Python'</span>
+</pre></div>
+</div>
+<p>A szeletelés működésének egyik módja, ha az indexeket úgy képzeljük el, mintha<em>a karakterek közé mutatnának</em>, és az első karakter bal szélének száma 0. Ezután <em>egy</em> n <em>sztringből álló sztring</em> utolsó <em>sztringének</em> jobb szélének indexe <em>például</em> n <em>indexű</em>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span> <span class="o">+---+---+---+---+---+---+</span>
+ <span class="o">|</span> <span class="n">P</span> <span class="o">|</span> <span class="n">y</span> <span class="o">|</span> <span class="n">t</span> <span class="o">|</span> <span class="n">h</span> <span class="o">|</span> <span class="n">o</span> <span class="o">|</span> <span class="n">n</span> <span class="o">|</span>
+ <span class="o">+---+---+---+---+---+---+</span>
+ <span class="mi">0</span>   <span class="mi">1</span>   <span class="mi">2</span>   <span class="mi">3</span>   <span class="mi">4</span>   <span class="mi">5</span>   <span class="mi">6</span>
+<span class="o">-</span><span class="mi">6</span>  <span class="o">-</span><span class="mi">5</span>  <span class="o">-</span><span class="mi">4</span>  <span class="o">-</span><span class="mi">3</span>  <span class="o">-</span><span class="mi">2</span>  <span class="o">-</span><span class="mi">1</span>
+</pre></div>
+</div>
+<p>A számok első sora a 0...6 indexek helyét adja meg a sztringben; a második sor a megfelelő negatív indexeket. Az i-től j <em>-ig</em> terjedő szelet az i <em>és</em> j jelű élek közötti összes karakterből<em>áll</em> <em>.</em></p>
+<p>Nem negatív indexek esetén a szelet hossza az indexek különbsége, ha mindkettő határon belül van.  Például a <code class="docutils literal notranslate" translate="no"><span class="pre">word[1:3]</span></code> 2.</p>
+<p>Ha túl nagy indexet próbálunk használni, az hibát eredményez:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="mi">42</span><span class="p">]</span>  <span class="c1"># the word only has 6 characters</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">IndexError</span>: <span class="n">string index out of range</span>
+</pre></div>
+</div>
+<p>A tartományon kívüli szeletindexeket azonban a rendszer elegánsan kezeli, amikor szeletelésre használják:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="mi">4</span><span class="p">:</span><span class="mi">42</span><span class="p">]</span>
+<span class="go">'on'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="mi">42</span><span class="p">:]</span>
+<span class="go">''</span>
+</pre></div>
+</div>
+<p>A Python sztringek nem módosíthatók - <a class="reference internal" href="../glossary.html#term-immutable"><span class="xref std std-term">megváltoztathatatlanok</span></a>. Ezért a sztring egy indexelt pozíciójához való értékadás hibát eredményez:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'J'</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">TypeError</span>: <span class="n">'str' object does not support item assignment</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span> <span class="o">=</span> <span class="s1">'py'</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">TypeError</span>: <span class="n">'str' object does not support item assignment</span>
+</pre></div>
+</div>
+<p>Ha más sztringre van szükségünk, hozzunk létre egy újat:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="s1">'J'</span> <span class="o">+</span> <span class="n">word</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+<span class="go">'Jython'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="s1">'py'</span>
+<span class="go">'Pypy'</span>
+</pre></div>
+</div>
+<p>A beépített függvény <a class="reference internal" href="../library/functions.html#len" title="len"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">len()</span></code></a> egy sztring hosszát adja vissza:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="s1">'supercalifragilisticexpialidocious'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="go">34</span>
+</pre></div>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">Lásd még</p>
+<dl class="simple">
+<dt><a class="reference internal" href="../library/stdtypes.html#textseq"><span class="std std-ref">Szövegsorozat típusa - str</span></a></dt><dd><p>Sztringek a <em>szekvencia típusok</em> példái <em>,</em> és támogatják az ilyen típusok által támogatott általános műveleteket.</p>
+</dd>
+<dt><a class="reference internal" href="../library/stdtypes.html#string-methods"><span class="std std-ref">Sztring metódusok</span></a></dt><dd><p>Sztringek számos metódust támogatnak az alapvető átalakításokhoz és kereséshez.</p>
+</dd>
+<dt><a class="reference internal" href="../reference/lexical_analysis.html#f-strings"><span class="std std-ref">f-stringek</span></a></dt><dd><p>Sztringek, amelyek beágyazott kifejezéseket tartalmaznak.</p>
+</dd>
+<dt><a class="reference internal" href="../library/string.html#formatstrings"><span class="std std-ref">Sztring formázása Szintaxis</span></a></dt><dd><p>A sztringformázásról szóló információk a <a class="reference internal" href="../library/stdtypes.html#str.format" title="str.format"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">str.format()</span></code></a>.</p>
+</dd>
+<dt><a class="reference internal" href="../library/stdtypes.html#old-string-formatting"><span class="std std-ref">printf-stílusú sztringformázás</span></a></dt><dd><p>A régi formázási műveletek, amelyeket akkor hívunk elő, ha a sztringek a bal oldali operandusa a <code class="docutils literal notranslate" translate="no"><span class="pre">%</span></code> operátor hatására lépnek be, itt részletesebben ismertetjük.</p>
+</dd>
+</dl>
+</div>
+</section>
+<section id="lists">
+<span id="tut-lists"></span><h3><span class="section-number">3.1.3. </span><a class="headerlink" href="#lists" title="Link to this heading">Listák¶</a></h3>
+<p>A Python számos <em>összetett adattípust</em> ismer, amelyeket más értékek csoportosítására használunk.  A legsokoldalúbb a <em>lista,</em> amelyet szögletes zárójelek között vesszővel elválasztott értékek (elemek) listájaként írhatunk le.  A listák különböző típusú elemeket tartalmazhatnak, de általában az elemek mindegyike azonos típusú.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">squares</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">25</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">squares</span>
+<span class="go">[1, 4, 9, 16, 25]</span>
+</pre></div>
+</div>
+<p>A sztringekhez (és az összes többi beépített <a class="reference internal" href="../glossary.html#term-sequence"><span class="xref std std-term">szekvencia típushoz</span></a> ) hasonlóan a listák is indexelhetők és szeletelhetők:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">squares</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># indexing returns the item</span>
+<span class="go">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">squares</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="go">25</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">squares</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">:]</span>  <span class="c1"># slicing returns a new list</span>
+<span class="go">[9, 16, 25]</span>
+</pre></div>
+</div>
+<p>A listák támogatják az olyan műveleteket is, mint az összekapcsolás:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">squares</span> <span class="o">+</span> <span class="p">[</span><span class="mi">36</span><span class="p">,</span> <span class="mi">49</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">81</span><span class="p">,</span> <span class="mi">100</span><span class="p">]</span>
+<span class="go">[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]</span>
+</pre></div>
+</div>
+<p>A sztringekkel ellentétben, amelyek <a class="reference internal" href="../glossary.html#term-immutable"><span class="xref std std-term">megváltoztathatatlanok, a listák</span></a> mutálható <a class="reference internal" href="../glossary.html#term-mutable"><span class="xref std std-term">típusok, azaz</span></a>megváltoztatható a tartalmuk:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cubes</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">27</span><span class="p">,</span> <span class="mi">65</span><span class="p">,</span> <span class="mi">125</span><span class="p">]</span>  <span class="c1"># something's wrong here</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mi">4</span> <span class="o">**</span> <span class="mi">3</span>  <span class="c1"># the cube of 4 is 64, not 65!</span>
+<span class="go">64</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cubes</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="mi">64</span>  <span class="c1"># replace the wrong value</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cubes</span>
+<span class="go">[1, 8, 27, 64, 125]</span>
+</pre></div>
+</div>
+<p>Új elemeket is hozzáadhatunk a lista végére, a <a class="reference internal" href="../library/stdtypes.html#list.append" title="list.append"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">list.append()</span></code></a> <em>metódus segítségével (</em> a metódusokról később még többet fogunk látni):</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cubes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">216</span><span class="p">)</span>  <span class="c1"># add the cube of 6</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cubes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">7</span> <span class="o">**</span> <span class="mi">3</span><span class="p">)</span>  <span class="c1"># and the cube of 7</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cubes</span>
+<span class="go">[1, 8, 27, 64, 125, 216, 343]</span>
+</pre></div>
+</div>
+<p>A Pythonban a egyszerű értékadás soha nem másol adatokat. Amikor egy listát egy változóhoz értékedsz, a változó a <em>meglévő listára</em> hivatkozik <em>.</em> A listán az egyik változón keresztül végrehajtott <em>bármilyen</em> változtatás az összes többi változóban is megjelenik, amelyek hivatkoznak rá:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">rgb</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Red"</span><span class="p">,</span> <span class="s2">"Green"</span><span class="p">,</span> <span class="s2">"Blue"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rgba</span> <span class="o">=</span> <span class="n">rgb</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">id</span><span class="p">(</span><span class="n">rgb</span><span class="p">)</span> <span class="o">==</span> <span class="nb">id</span><span class="p">(</span><span class="n">rgba</span><span class="p">)</span>  <span class="c1"># they reference the same object</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rgba</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Alph"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rgb</span>
+<span class="go">["Red", "Green", "Blue", "Alph"]</span>
+</pre></div>
+</div>
+<p>Minden szeletelési művelet egy új listát ad vissza, amely a kért elemeket tartalmazza.  Ez azt jelenti, hogy a következő slice<a class="reference internal" href="../library/copy.html#shallow-vs-deep-copy"><span class="std std-ref">a</span></a> lista<a class="reference internal" href="../library/copy.html#shallow-vs-deep-copy"><span class="std std-ref">sekély másolatát</span></a> adja vissza:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">correct_rgba</span> <span class="o">=</span> <span class="n">rgba</span><span class="p">[:]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">correct_rgba</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"Alpha"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">correct_rgba</span>
+<span class="go">["Red", "Green", "Blue", "Alpha"]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rgba</span>
+<span class="go">["Red", "Green", "Blue", "Alph"]</span>
+</pre></div>
+</div>
+<p>A szeletekhez értékadás is lehetséges, és ez akár a lista méretét is megváltoztathatja, vagy teljesen törölheti azt:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">,</span> <span class="s1">'d'</span><span class="p">,</span> <span class="s1">'e'</span><span class="p">,</span> <span class="s1">'f'</span><span class="p">,</span> <span class="s1">'g'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span>
+<span class="go">['a', 'b', 'c', 'd', 'e', 'f', 'g']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># replace some values</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">5</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'C'</span><span class="p">,</span> <span class="s1">'D'</span><span class="p">,</span> <span class="s1">'E'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span>
+<span class="go">['a', 'b', 'C', 'D', 'E', 'f', 'g']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># now remove them</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">5</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span>
+<span class="go">['a', 'b', 'f', 'g']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># clear the list by replacing all the elements with an empty list</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span><span class="p">[:]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span>
+<span class="go">[]</span>
+</pre></div>
+</div>
+<p>A beépített függvény <a class="reference internal" href="../library/functions.html#len" title="len"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">len()</span></code></a> szintén alkalmazható listákra:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">,</span> <span class="s1">'d'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">letters</span><span class="p">)</span>
+<span class="go">4</span>
+</pre></div>
+</div>
+<p>Lehetőség van például listák egymásba ágyazására (más listákat tartalmazó listák létrehozására):</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">n</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span>
+<span class="go">[['a', 'b', 'c'], [1, 2, 3]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="go">['a', 'b', 'c']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+<span class="go">'b'</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="first-steps-towards-programming">
+<span id="tut-firststeps"></span><h2><span class="section-number">3.2. </span>Első lépések<a class="headerlink" href="#first-steps-towards-programming" title="Link to this heading">a programozás</a> felé<a class="headerlink" href="#first-steps-towards-programming" title="Link to this heading">¶</a></h2>
+<p>Természetesen a Pythont a kettő és kettő összeadásánál bonyolultabb feladatokra is használhatjuk.  Példányok, a<a class="reference external" href="https://en.wikipedia.org/wiki/Fibonacci_sequence">Fibonacci-sorozat</a>kezdeti részsorozatát<a class="reference external" href="https://en.wikipedia.org/wiki/Fibonacci_sequence">a következőképpen</a>írhatjuk le:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Fibonacci series:</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># the sum of two elements defines the next</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">while</span> <span class="n">a</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="o">+</span><span class="n">b</span>
+<span class="gp">...</span>
+<span class="go">0</span>
+<span class="go">1</span>
+<span class="go">1</span>
+<span class="go">2</span>
+<span class="go">3</span>
+<span class="go">5</span>
+<span class="go">8</span>
+</pre></div>
+</div>
+<p>Ez a példa több újdonságot mutat be.</p>
+<ul>
+<li><p>Az első sor <em>többszörös értékadást</em> tartalmaz <em>:</em> a változókat <code class="docutils literal notranslate" translate="no"><span class="pre">a</span></code> és a <code class="docutils literal notranslate" translate="no"><span class="pre">b</span></code>
+egyszerre kapják az új értékeket 0 és 1. Az utolsó sorban ezt ismét felhasználjuk, demonstrálva, hogy a jobb oldali kifejezéseket először kiértékeljük, mielőtt bármelyik értékadás megtörténne.  A jobb oldali kifejezések kiértékelése balról jobbra haladva történik.</p></li>
+<li><p>A <a class="reference internal" href="../reference/compound_stmts.html#while"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">while</span></code></a> ciklus addig fut, amíg a feltétel (itt: <code class="docutils literal notranslate" translate="no"><span class="pre">a</span> <span class="pre">&lt;</span> <span class="pre">10</span></code>) igaz marad.  A Pythonban, akárcsak a C-ben, minden nem nulla egész számérték igaz, a nulla hamis.  A feltétel lehet sztring vagy listaérték is, tulajdonképpen bármilyen sorozat; bármi, aminek a hossza nem nulla, igaz, az üres sorozatok hamisak.  A példában használt teszt egy egyszerű összehasonlítás.  A szabványos összehasonlítás operátorokat ugyanúgy írjuk le, mint a C-ben: <code class="docutils literal notranslate" translate="no"><span class="pre">&lt;</span></code> (kisebb, mint), <code class="docutils literal notranslate" translate="no"><span class="pre">&gt;</span></code> (nagyobb, mint), <code class="docutils literal notranslate" translate="no"><span class="pre">==</span></code>
+(egyenlő), <code class="docutils literal notranslate" translate="no"><span class="pre">&lt;=</span></code> (kisebb vagy egyenlő), <code class="docutils literal notranslate" translate="no"><span class="pre">&gt;=</span></code> (nagyobb vagy egyenlő) és <code class="docutils literal notranslate" translate="no"><span class="pre">!=</span></code> (nem egyenlő).</p></li>
+<li><p><em>A</em> ciklus <em>teste</em> <em>behúzva</em> van <em>:</em> a behúzás a Python módszere az utasítások csoportosítására.  Az interaktív prompt jelben minden egyes behúzott sorhoz be kell írni egy tabulátort vagy egy szóközt (szóközöket).  A gyakorlatban a Python bonyolultabb bevitelét egy szövegszerkesztővel fogja elkészíteni; minden tisztességes szövegszerkesztő rendelkezik automatikus behúzási lehetőséggel.  Ha egy összetett utasítást interaktívan adunk meg, akkor egy üres sornak kell követnie a befejezés jelzésére (mivel az elemző nem tudja kitalálni, hogy mikor gépeltük be az utolsó sort).  Vegye figyelembe, hogy egy alapblokkon belül minden sort ugyanannyival kell behúzni.</p></li>
+<li><p>A <a class="reference internal" href="../library/functions.html#print" title="print"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">print()</span></code></a> függvény a neki megadott argumentum(ok) értékét írja ki. A több argumentum, a lebegőpontos mennyiségek és a sztringek kezelésében különbözik attól, hogy csak a kiírandó kifejezést írja ki (ahogyan azt korábban a számológépes példákban tettük).  Sztringek idézőjelek nélkül kerülnek kiírásra, és az elemek közé szóköz kerül, így a dolgokat szépen formázhatjuk, például így:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">i</span> <span class="o">=</span> <span class="mi">256</span><span class="o">*</span><span class="mi">256</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">'The value of i is'</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+<span class="go">The value of i is 65536</span>
+</pre></div>
+</div>
+<p><em>Az end</em> kulcsszavas argumentummal elkerülhető az újsor a kimenet után, vagy a kimenetet egy másik sztringgel <em>lehet</em> befejezni:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">while</span> <span class="n">a</span> <span class="o">&lt;</span> <span class="mi">1000</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">','</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="o">+</span><span class="n">b</span>
+<span class="gp">...</span>
+<span class="go">0,1,1,2,3,5,8,13,21,34,55,89,144,233,377,610,987,</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<p class="rubric">Lábjegyzetek</p>
+</section>
+</section><div class="clearer"></div></body></html>

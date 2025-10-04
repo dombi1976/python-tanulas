@@ -1,0 +1,345 @@
+﻿<!DOCTYPE html>
+
+<html lang="hu"><head><meta charset="utf-8" /><meta content="width=device-width, initial-scale=1" name="viewport" /><title>6. Modulok - Python 3.13.7 dokumentáció</title><style>body{max-width: 880px;margin: 2rem auto;font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;line-height:1.55;padding:0 1rem;} pre,code{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace;} pre{overflow:auto;background:#f5f5f7;padding:1rem;border-radius:8px;} h1,h2,h3{line-height:1.25} a{color:#0066cc;text-decoration:none} a:hover{text-decoration:underline} hr{border:none;border-top:1px solid #ddd;margin:2rem 0}</style></head><body><section id="modules">
+<span id="tut-modules"></span><h1><span class="section-number">6. </span><a class="headerlink" href="#modules" title="Link to this heading">Modulok¶</a></h1>
+<p>Ha kilépsz a Python-értelmezőből, és újra belépsz, az általad készített definíciók (függvények és változók) elvesznek. Ezért, ha valamivel hosszabb programot akarsz írni, jobban jársz, ha egy szövegszerkesztővel készíted elő a bemenetet az értelmező számára, és ehelyett ezzel a fájlal futtatod az értelmezőt bemenetként.  Ezt nevezzük <em>szkript</em> készítésének <em>.</em> Ha a programod egyre hosszabb lesz, a könnyebb karbantartás érdekében érdemes több fájlra osztani.  Az is előfordulhat, hogy több programban is használni akarsz egy praktikus függvényt, amelyet már megírtál, anélkül, hogy a definícióját minden egyes programba bemásolnád.</p>
+<p>Ennek támogatására a Python rendelkezik egy olyan módszerrel, amellyel a definíciókat egy fájlba helyezhetjük, és egy szkriptben vagy az interpreter egy interaktív példányában használhatjuk őket. Egy ilyen fájlt<em>modulnak</em> nevezünk<em>;</em> a modulból származó definíciókat más <em>modulokba</em> vagy a <em>főmodulba</em> (a változók gyűjteménye, amelyhez a legfelső szinten és számológép üzemmódban végrehajtott szkriptben hozzáférhetünk) lehet <em>importálni</em>.</p>
+<p>A modul egy Python definíciókat és utasításokat tartalmazó fájl.  A fájl neve a modul neve a következő utótaggal kiegészítve <code class="file docutils literal notranslate" translate="no"><span class="pre">.py</span></code> hozzáfűzve.  Egy modulon belül a modul neve (sztringként) a globális változó értékeként érhető el<code class="docutils literal notranslate" translate="no"><span class="pre">__name__</span></code>.  Példány, a kedvenc szövegszerkesztőjével hozzon létre egy fájlt, amelynek a neve <code class="file docutils literal notranslate" translate="no"><span class="pre">fibo.py</span></code> az aktuális könyvtárban a következő tartalommal:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="c1"># Fibonacci numbers module</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fib</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Write Fibonacci series up to n."""</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span>
+    <span class="k">while</span> <span class="n">a</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">' '</span><span class="p">)</span>
+        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="o">+</span><span class="n">b</span>
+    <span class="nb">print</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fib2</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return Fibonacci series up to n."""</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span>
+    <span class="k">while</span> <span class="n">a</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="o">+</span><span class="n">b</span>
+    <span class="k">return</span> <span class="n">result</span>
+</pre></div>
+</div>
+<p>Most lépjen be a Python értelmezőbe, és importálja ezt a modult a következő paranccsal:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">fibo</span>
+</pre></div>
+</div>
+<p>Ez nem adja hozzá a függvények neveit, amelyeket a <code class="docutils literal notranslate" translate="no"><span class="pre">fibo</span></code>  közvetlenül az aktuális <a class="reference internal" href="../glossary.html#term-namespace"><span class="xref std std-term">névtérbe (</span></a> <a class="reference internal" href="classes.html#tut-scopes"><span class="std std-ref">további részletekért</span></a> lásd <a class="reference internal" href="classes.html#tut-scopes"><span class="std std-ref">a Python Scopes and Namespaces című fejezetet</span></a> ); csak a modul nevét adja hozzá. <code class="docutils literal notranslate" translate="no"><span class="pre">fibo</span></code> oda. A modul nevének használatával elérhetjük a függvényeket:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fibo</span><span class="o">.</span><span class="n">fib</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>
+<span class="go">0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fibo</span><span class="o">.</span><span class="n">fib2</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="go">[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fibo</span><span class="o">.</span><span class="vm">__name__</span>
+<span class="go">'fibo'</span>
+</pre></div>
+</div>
+<p>Ha egy függvényt gyakran kíván használni, akkor hozzárendelheti egy helyi névhez:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fib</span> <span class="o">=</span> <span class="n">fibo</span><span class="o">.</span><span class="n">fib</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fib</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>
+<span class="go">0 1 1 2 3 5 8 13 21 34 55 89 144 233 377</span>
+</pre></div>
+</div>
+<section id="more-on-modules">
+<span id="tut-moremodules"></span><h2><span class="section-number">6.1. </span>További információk a modulokról<a class="headerlink" href="#more-on-modules" title="Link to this heading">¶</a></h2>
+<p>Egy modul tartalmazhat futtatható utasításokat és függvénydefiníciókat is. Ezek az utasítások a modul inicializálására szolgálnak. Csak akkor kerülnek végrehajtásra, amikor a modul neve <em>először</em> találkozik egy import utasításban. <a class="footnote-reference brackets" href="#id3" id="id1" role="doc-noteref"><span class="fn-bracket">[1] (</span></a>Akkor is <a class="footnote-reference brackets" href="#id3" id="id1" role="doc-noteref"><span class="fn-bracket"> lefutnak</span></a>, ha a fájl szkriptként kerül végrehajtásra.)</p>
+<p>Minden modulnak saját privát névtere van, amelyet a modulban definiált összes függvény globális névtérként használ. Így a modul szerzője anélkül használhat globális változókat a modulban, hogy aggódnia kellene a felhasználó globális változóival való véletlen ütközés miatt. Másrészt, ha tudjuk, mit csinálunk, akkor a modul globális változóit ugyanazzal a jelöléssel érinthetjük, mint amivel a modul függvényekre hivatkozunk, <code class="docutils literal notranslate" translate="no"><span class="pre">modname.itemname</span></code>.</p>
+<p>A modulok importálhatnak más modulokat.  Szokásos, de nem kötelező az összes<a class="reference internal" href="../reference/simple_stmts.html#import"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">import</span></code></a> utasításokat a modul (vagy akár a szkript) elejére helyezzük.  Az importált modulnevek, ha a modul legfelső szintjén (függvényeken vagy osztályokon kívül) vannak elhelyezve, hozzáadódnak a modul globális névteréhez.</p>
+<p>Van egy változata a <a class="reference internal" href="../reference/simple_stmts.html#import"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">import</span></code></a> utasításnak, amely a modulból származó neveket közvetlenül az importáló modul névtérébe importálja.  Például:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fibo</span><span class="w"> </span><span class="kn">import</span> <span class="n">fib</span><span class="p">,</span> <span class="n">fib2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fib</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>
+<span class="go">0 1 1 2 3 5 8 13 21 34 55 89 144 233 377</span>
+</pre></div>
+</div>
+<p>Ez nem vezeti be a helyi névtérbe a modul nevét, amelyből az importálandó modulok származnak (így a példában, <code class="docutils literal notranslate" translate="no"><span class="pre">fibo</span></code> nincs definiálva).</p>
+<p>Létezik még egy olyan változat is, amely az összes olyan nevet importálja, amelyet egy modul definiál:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fibo</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fib</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>
+<span class="go">0 1 1 2 3 5 8 13 21 34 55 89 144 233 377</span>
+</pre></div>
+</div>
+<p>Ez minden nevet importál, kivétel azokat, amelyek aláhúzással kezdődnek (<code class="docutils literal notranslate" translate="no"><span class="pre">_</span></code>A legtöbb esetben a Python programozók nem használják ezt a lehetőséget, mivel ez egy ismeretlen névhalmazt vezet be az értelmezőbe, és esetleg elrejt néhány már definiált dolgot.</p>
+<p>Vegyük észre, hogy általában az importálás gyakorlata <code class="docutils literal notranslate" translate="no"><span class="pre">*</span></code> egy modulból vagy csomagból történő importálást elítélik, mivel gyakran rosszul olvasható kódot eredményez. Azonban interaktív munkamenetekben nyugodtan használhatjuk, hogy megspóroljuk a gépelést.</p>
+<p>Ha a modul neve után a <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">as</span></code>, akkor az azt követő név <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">as</span></code> közvetlenül az importált modulhoz van kötve.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">fibo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fib</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fib</span><span class="o">.</span><span class="n">fib</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>
+<span class="go">0 1 1 2 3 5 8 13 21 34 55 89 144 233 377</span>
+</pre></div>
+</div>
+<p>Ez gyakorlatilag a modul importálását jelenti, ugyanúgy, ahogyan a <code class="docutils literal notranslate" translate="no"><span class="pre">import</span> <span class="pre">fibo</span></code>
+is megteszi, azzal a különbséggel, hogy a modul elérhető lesz, mint <code class="docutils literal notranslate" translate="no"><span class="pre">fib</span></code>.</p>
+<p>Ez akkor is használható, ha a <a class="reference internal" href="../reference/simple_stmts.html#from"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">from</span></code></a> használata hasonló hatással jár:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fibo</span><span class="w"> </span><span class="kn">import</span> <span class="n">fib</span> <span class="k">as</span> <span class="n">fibonacci</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fibonacci</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>
+<span class="go">0 1 1 2 3 5 8 13 21 34 55 89 144 233 377</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Megjegyzés:</p>
+<p>Hatékonysági okokból minden modul csak egyszer importálódik egy értelmező munkamenetben.  Ezért, ha megváltoztatja a modulokat, újra kell indítania az értelmezőt - vagy, ha csak egy modult szeretne interaktívan tesztelni, használja a <a class="reference internal" href="../library/importlib.html#importlib.reload" title="importlib.reload"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">importlib.reload()</span></code></a>, pl. <code class="docutils literal notranslate" translate="no"><span class="pre">import</span> <span class="pre">importlib;</span>
+<span class="pre">importlib.reload(modulename)</span></code>.</p>
+</div>
+<section id="executing-modules-as-scripts">
+<span id="tut-modulesasscripts"></span><h3><span class="section-number">6.1.1. </span>A modulok<a class="headerlink" href="#executing-modules-as-scripts" title="Link to this heading">szkript</a>ként történő futtatása¶</h3>
+<p>Amikor egy Python modulot futtat a</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">python</span> <span class="n">fibo</span><span class="o">.</span><span class="n">py</span> <span class="o">&lt;</span><span class="n">arguments</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>a modulban lévő kód ugyanúgy végrehajtódik, mintha importáltuk volna, de a <code class="docutils literal notranslate" translate="no"><span class="pre">__name__</span></code> halmazok <code class="docutils literal notranslate" translate="no"><span class="pre">"__main__"</span></code>.  Ez azt jelenti, hogy ha ezt a kódot a modulod végére illeszted:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+    <span class="n">fib</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+</pre></div>
+</div>
+<p>a fájlt szkriptként és importálható modulként is használhatóvá teheted, mert a parancssort elemző kód csak akkor fut le, ha a modult "fő" fájlként hajtod végre:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">$ </span>python<span class="w"> </span>fibo.py<span class="w"> </span><span class="m">50</span>
+<span class="go">0 1 1 2 3 5 8 13 21 34</span>
+</pre></div>
+</div>
+<p>Ha a modul importált, a kód nem fut le:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">fibo</span>
+<span class="gp">&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+<p>Ezt gyakran használják akár arra, hogy kényelmes felhasználói felületet biztosítsanak egy modulhoz, akár tesztelési célokra (a modul szkriptként való futtatása egy tesztcsomagot hajt végre).</p>
+</section>
+<section id="the-module-search-path">
+<span id="tut-searchpath"></span><h3><span class="section-number">6.1.2. </span>A modulkeresési<a class="headerlink" href="#the-module-search-path" title="Link to this heading">elérési út</a></h3>
+<p id="index-0">Amikor egy modul neve <code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">spam</span></code> nevű modult importáljuk, az értelmező először megkeresi az ilyen nevű beépített modult. Ezek a modulnevek a<a class="reference internal" href="../library/sys.html#sys.builtin_module_names" title="sys.builtin_module_names"><code class="xref py py-data docutils literal notranslate" translate="no"><span class="pre">sys.builtin_module_names</span></code></a>. Ha nem találja, akkor a program egy olyan fájlt keres, amelynek a neve <code class="file docutils literal notranslate" translate="no"><span class="pre">spam.py</span></code> a könyvtárak lista, amelyet a változó<a class="reference internal" href="../library/sys.html#sys.path" title="sys.path"><code class="xref py py-data docutils literal notranslate" translate="no"><span class="pre">sys.path</span></code></a>.  <a class="reference internal" href="../library/sys.html#sys.path" title="sys.path"><code class="xref py py-data docutils literal notranslate" translate="no"><span class="pre">sys.path</span></code></a> ezekből a helyekből inicializálódik:</p>
+<ul class="simple">
+<li><p>A bemeneti szkriptet tartalmazó könyvtár (vagy az aktuális könyvtár, ha nincs fájl megadva).</p></li>
+<li><p><span class="target" id="index-1"></span><a class="reference internal" href="../using/cmdline.html#envvar-PYTHONPATH"><code class="xref std std-envvar docutils literal notranslate" translate="no"><span class="pre">PYTHONPATH</span></code></a> könyvtárnevek lista, ugyanazzal a szintaxissal, mint a héjváltozó <span class="target" id="index-2"></span><code class="xref std std-envvar docutils literal notranslate" translate="no"><span class="pre">PATH</span></code>).</p></li>
+<li><p>A telepítéstől függő alapértelmezett (a konvenció szerint egy<code class="docutils literal notranslate" translate="no"><span class="pre">site-packages</span></code> könyvtárat, amelyet a <a class="reference internal" href="../library/site.html#module-site" title="site: Module responsible for site-specific configuration."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">site</span></code></a> modul).</p></li>
+</ul>
+<p><a class="reference internal" href="../library/sys_path_init.html#sys-path-init"><span class="std std-ref">A sys.path modul keresési útvonalának inicializálása.</span></a></p>
+<div class="admonition note">
+<p class="admonition-title">Megjegyzés:</p>
+<p>A szimlinkeket támogató fájlrendszereken a bemeneti szkriptet tartalmazó könyvtár kiszámítása a szimlink követése után történik. Más szóval a szimbolikus linket tartalmazó könyvtár <strong>nem kerül hozzá</strong> a modulkeresési elérési úthoz.</p>
+</div>
+<p>Az inicializálás után a Python programok módosíthatják a <a class="reference internal" href="../library/sys.html#sys.path" title="sys.path"><code class="xref py py-data docutils literal notranslate" translate="no"><span class="pre">sys.path</span></code></a>.  A futtatandó szkriptet tartalmazó könyvtár a keresési útvonal elejére kerül, megelőzve a szabványos könyvtár elérési útvonalát. Ez azt jelenti, hogy az ebben a könyvtárban lévő szkriptek betöltődnek a könyvtárkönyvtár könyvtárában lévő azonos nevű modulok helyett. Ez hiba, kivéve, ha a csere szándékos.  További<a class="reference internal" href="#tut-standardmodules"><span class="std std-ref">információért</span></a> lásd<a class="reference internal" href="#tut-standardmodules"><span class="std std-ref">a Standard modulok</span></a> című szakaszt.</p>
+</section>
+<section id="compiled-python-files">
+<span id="tut-pycache"></span><h3><span class="section-number">6.1.3. </span>"Kompilált" Python fájlok¶</h3>
+<p>A modulok betöltésének felgyorsítása érdekében a Python minden modul lefordított változatát gyorsítótárazza a <code class="docutils literal notranslate" translate="no"><span class="pre">__pycache__</span></code> könyvtárban a <code class="file docutils literal notranslate" translate="no"><span class="pre">module.</span><em><span class="pre">version</span></em><span class="pre">.pyc</span></code>, ahol a verzió kódolja a lefordított fájl formátumát; általában tartalmazza a Python verziószámát.  Például a CPython 3.3-as kiadásában a spam.py lefordított verziója a következőképpen kerülne a gyorsítótárba <code class="docutils literal notranslate" translate="no"><span class="pre">__pycache__/spam.cpython-33.pyc</span></code>.  Ez a névadási konvenció lehetővé teszi, hogy a különböző kiadásokból és Python-verziókból származó lefordított modulok egymás mellett létezzenek.</p>
+<p>A Python ellenőrzi a forrás módosítási dátumát a lefordított verzióval, hogy lássa, nem elavult-e és újra kell-e fordítani.  Ez egy teljesen automatikus folyamat.  A lefordított modulok emellett platformfüggetlenek, így ugyanaz a könyvtár különböző architektúrájú rendszerek között is megosztható.</p>
+<p>A Python két esetben nem ellenőrzi a gyorsítótárat.  Először is, mindig újrafordítja és nem tárolja az eredményt a közvetlenül a parancssorból betöltött modul esetében.  Másodszor, nem ellenőrzi a gyorsítótárat, ha nincs forrásmodul.  A nem forrásmodulos (csak lefordított) disztribúció támogatásához a lefordított modulnak a forráskönyvtárban kell lennie, és nem lehet forrásmodul.</p>
+<p>Néhány tipp a szakértők számára:</p>
+<ul class="simple">
+<li><p>Használhatja a <a class="reference internal" href="../using/cmdline.html#cmdoption-O"><code class="xref std std-option docutils literal notranslate" translate="no"><span class="pre">-O</span></code></a> vagy a <a class="reference internal" href="../using/cmdline.html#cmdoption-OO"><code class="xref std std-option docutils literal notranslate" translate="no"><span class="pre">-OO</span></code></a> kapcsolókat a Python parancsban a lefordított modul méretének csökkentésére.  A <code class="docutils literal notranslate" translate="no"><span class="pre">-O</span></code> kapcsoló eltávolítja az assert utasításokat, a <code class="docutils literal notranslate" translate="no"><span class="pre">-OO</span></code> kapcsoló az assert utasításokat és a __doc__ sztringeket is eltávolítja.  Mivel egyes programok támaszkodhatnak arra, hogy ezek rendelkezésre álljanak, csak akkor használd ezt az opciót, ha tudod, mit csinálsz.  Az "optimalizált" modulok egy <code class="docutils literal notranslate" translate="no"><span class="pre">opt-</span></code> címkével rendelkeznek, és általában kisebbek.  A jövőbeli kiadások megváltoztathatják az optimalizálás hatásait.</p></li>
+<li><p>Egy program nem fut gyorsabban, ha a program beolvasása egy <code class="docutils literal notranslate" translate="no"><span class="pre">.pyc</span></code>
+fájlból, mint amikor egy <code class="docutils literal notranslate" translate="no"><span class="pre">.py</span></code> fájlból; az egyetlen dolog, ami gyorsabb a <code class="docutils literal notranslate" translate="no"><span class="pre">.pyc</span></code> fájlokat, az a betöltésük sebessége.</p></li>
+<li><p>A modul <a class="reference internal" href="../library/compileall.html#module-compileall" title="compileall: Tools for byte-compiling all Python source files in a directory tree."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">compileall</span></code></a> képes .pyc fájlokat létrehozni egy könyvtárban található összes modulhoz.</p></li>
+<li><p>Erről a folyamatról részletesebben<a class="pep reference external" href="https://peps.python.org/pep-3147/"><strong>a</strong></a> <span class="target" id="index-3"></span><a class="pep reference external" href="https://peps.python.org/pep-3147/"><strong></strong></a> PEP 3147 oldalon olvashatunk, beleértve a döntések folyamatábráját is.</p></li>
+</ul>
+</section>
+</section>
+<section id="standard-modules">
+<span id="tut-standardmodules"></span><h2><span class="section-number">6.2. </span>Standard<a class="headerlink" href="#standard-modules" title="Link to this heading">modulok¶</a></h2>
+<p id="index-4">A Python egy szabványos modulokból álló könyvtárral rendelkezik, amelyet egy külön dokumentum, a Python Library Reference ("Library Reference" a továbbiakban) ismertet.  Néhány modul az értelmezőbe van beépítve; ezek olyan műveletekhez biztosítanak hozzáférést, amelyek nem részei a nyelv magjának, de mégis be vannak építve, vagy a hatékonyság érdekében, vagy azért, hogy hozzáférést biztosítsanak az operációs rendszer primitívjeihez, például a rendszerhívásokhoz.  Az ilyen modulok halmazok egy konfigurációs lehetőség, amely a mögöttes platformtól is függ.  Például a <a class="reference internal" href="../library/winreg.html#module-winreg" title="winreg: Routines and objects for manipulating the Windows registry. (Windows)"><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">winreg</span></code></a> modul csak Windows rendszereken érhető el. Egy különleges modul érdemel némi figyelmet:<a class="reference internal" href="../library/sys.html#module-sys" title="sys: Access system-specific parameters and functions."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">sys</span></code></a>, amely minden Python értelmezőbe be van építve.  A változók<code class="docutils literal notranslate" translate="no"><span class="pre">sys.ps1</span></code> és a <code class="docutils literal notranslate" translate="no"><span class="pre">sys.ps2</span></code> meghatározzák az elsődleges és másodlagos prompt jelként használt sztringeket:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sys</span><span class="o">.</span><span class="n">ps1</span>
+<span class="go">'&gt;&gt;&gt; '</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sys</span><span class="o">.</span><span class="n">ps2</span>
+<span class="go">'... '</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sys</span><span class="o">.</span><span class="n">ps1</span> <span class="o">=</span> <span class="s1">'C&gt; '</span>
+<span class="go">C&gt; print('Yuck!')</span>
+<span class="go">Yuck!</span>
+<span class="go">C&gt;</span>
+</pre></div>
+</div>
+<p>Ez a két változó csak akkor kerül definiálásra, ha az interpreter interaktív módban van.</p>
+<p>A változó <code class="docutils literal notranslate" translate="no"><span class="pre">sys.path</span></code> karakterláncok lista, amely meghatározza az értelmező modulok keresési elérési útvonalát. Ez az inicializálása a környezeti változóból vett alapértelmezett elérési útra történik. <span class="target" id="index-5"></span><a class="reference internal" href="../using/cmdline.html#envvar-PYTHONPATH"><code class="xref std std-envvar docutils literal notranslate" translate="no"><span class="pre">PYTHONPATH</span></code></a>, vagy egy beépített alapértelmezettből, ha<span class="target" id="index-6"></span><a class="reference internal" href="../using/cmdline.html#envvar-PYTHONPATH"><code class="xref std std-envvar docutils literal notranslate" translate="no"><span class="pre">PYTHONPATH</span></code></a> nincs beállítva.  A szabványos lista- és lista-aműveletekkel módosítható:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'/ufs/guido/lib/python'</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="the-dir-function">
+<span id="tut-dir"></span><h2><span class="section-number">6.3. </span>A <a class="reference internal" href="../library/functions.html#dir" title="dir"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">dir()</span></code></a><a class="headerlink" href="#the-dir-function" title="Link to this heading">Függvény¶</a></h2>
+<p>A beépített függvény <a class="reference internal" href="../library/functions.html#dir" title="dir"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">dir()</span></code></a> arra szolgál, hogy kiderítsük, mely neveket definiál egy modul.  Egy sztringekből álló sorted rendezés listát ad vissza:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">fibo</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">dir</span><span class="p">(</span><span class="n">fibo</span><span class="p">)</span>
+<span class="go">['__name__', 'fib', 'fib2']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">dir</span><span class="p">(</span><span class="n">sys</span><span class="p">)</span>
+<span class="go">['__breakpointhook__', '__displayhook__', '__doc__', '__excepthook__',</span>
+<span class="go"> '__interactivehook__', '__loader__', '__name__', '__package__', '__spec__',</span>
+<span class="go"> '__stderr__', '__stdin__', '__stdout__', '__unraisablehook__',</span>
+<span class="go"> '_clear_type_cache', '_current_frames', '_debugmallocstats', '_framework',</span>
+<span class="go"> '_getframe', '_git', '_home', '_xoptions', 'abiflags', 'addaudithook',</span>
+<span class="go"> 'api_version', 'argv', 'audit', 'base_exec_prefix', 'base_prefix',</span>
+<span class="go"> 'breakpointhook', 'builtin_module_names', 'byteorder', 'call_tracing',</span>
+<span class="go"> 'callstats', 'copyright', 'displayhook', 'dont_write_bytecode', 'exc_info',</span>
+<span class="go"> 'excepthook', 'exec_prefix', 'executable', 'exit', 'flags', 'float_info',</span>
+<span class="go"> 'float_repr_style', 'get_asyncgen_hooks', 'get_coroutine_origin_tracking_depth',</span>
+<span class="go"> 'getallocatedblocks', 'getdefaultencoding', 'getdlopenflags',</span>
+<span class="go"> 'getfilesystemencodeerrors', 'getfilesystemencoding', 'getprofile',</span>
+<span class="go"> 'getrecursionlimit', 'getrefcount', 'getsizeof', 'getswitchinterval',</span>
+<span class="go"> 'gettrace', 'hash_info', 'hexversion', 'implementation', 'int_info',</span>
+<span class="go"> 'intern', 'is_finalizing', 'last_traceback', 'last_type', 'last_value',</span>
+<span class="go"> 'maxsize', 'maxunicode', 'meta_path', 'modules', 'path', 'path_hooks',</span>
+<span class="go"> 'path_importer_cache', 'platform', 'prefix', 'ps1', 'ps2', 'pycache_prefix',</span>
+<span class="go"> 'set_asyncgen_hooks', 'set_coroutine_origin_tracking_depth', 'setdlopenflags',</span>
+<span class="go"> 'setprofile', 'setrecursionlimit', 'setswitchinterval', 'settrace', 'stderr',</span>
+<span class="go"> 'stdin', 'stdout', 'thread_info', 'unraisablehook', 'version', 'version_info',</span>
+<span class="go"> 'warnoptions']</span>
+</pre></div>
+</div>
+<p>Érvek nélkül, <a class="reference internal" href="../library/functions.html#dir" title="dir"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">dir()</span></code></a> a jelenleg definiált neveket listák:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">fibo</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fib</span> <span class="o">=</span> <span class="n">fibo</span><span class="o">.</span><span class="n">fib</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">dir</span><span class="p">()</span>
+<span class="go">['__builtins__', '__name__', 'a', 'fib', 'fibo', 'sys']</span>
+</pre></div>
+</div>
+<p>Megjegyzendő, hogy minden névtípust listáz: változók, modulok, függvények stb.</p>
+<p id="index-7"><a class="reference internal" href="../library/functions.html#dir" title="dir"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">dir()</span></code></a> a beépített függvények és változók neveit nem lista.  Ha ezek lista listáját szeretné, akkor a szabványos modulban vannak definiálva.<a class="reference internal" href="../library/builtins.html#module-builtins" title="builtins: The module that provides the built-in namespace."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">builtins</span></code></a>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">builtins</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">dir</span><span class="p">(</span><span class="n">builtins</span><span class="p">)</span>
+<span class="go">['ArithmeticError', 'AssertionError', 'AttributeError', 'BaseException',</span>
+<span class="go"> 'BlockingIOError', 'BrokenPipeError', 'BufferError', 'BytesWarning',</span>
+<span class="go"> 'ChildProcessError', 'ConnectionAbortedError', 'ConnectionError',</span>
+<span class="go"> 'ConnectionRefusedError', 'ConnectionResetError', 'DeprecationWarning',</span>
+<span class="go"> 'EOFError', 'Ellipsis', 'EnvironmentError', 'Exception', 'False',</span>
+<span class="go"> 'FileExistsError', 'FileNotFoundError', 'FloatingPointError',</span>
+<span class="go"> 'FutureWarning', 'GeneratorExit', 'IOError', 'ImportError',</span>
+<span class="go"> 'ImportWarning', 'IndentationError', 'IndexError', 'InterruptedError',</span>
+<span class="go"> 'IsADirectoryError', 'KeyError', 'KeyboardInterrupt', 'LookupError',</span>
+<span class="go"> 'MemoryError', 'NameError', 'None', 'NotADirectoryError', 'NotImplemented',</span>
+<span class="go"> 'NotImplementedError', 'OSError', 'OverflowError',</span>
+<span class="go"> 'PendingDeprecationWarning', 'PermissionError', 'ProcessLookupError',</span>
+<span class="go"> 'ReferenceError', 'ResourceWarning', 'RuntimeError', 'RuntimeWarning',</span>
+<span class="go"> 'StopIteration', 'SyntaxError', 'SyntaxWarning', 'SystemError',</span>
+<span class="go"> 'SystemExit', 'TabError', 'TimeoutError', 'True', 'TypeError',</span>
+<span class="go"> 'UnboundLocalError', 'UnicodeDecodeError', 'UnicodeEncodeError',</span>
+<span class="go"> 'UnicodeError', 'UnicodeTranslateError', 'UnicodeWarning', 'UserWarning',</span>
+<span class="go"> 'ValueError', 'Warning', 'ZeroDivisionError', '_', '__build_class__',</span>
+<span class="go"> '__debug__', '__doc__', '__import__', '__name__', '__package__', 'abs',</span>
+<span class="go"> 'all', 'any', 'ascii', 'bin', 'bool', 'bytearray', 'bytes', 'callable',</span>
+<span class="go"> 'chr', 'classmethod', 'compile', 'complex', 'copyright', 'credits',</span>
+<span class="go"> 'delattr', 'dict', 'dir', 'divmod', 'enumerate', 'eval', 'exec', 'exit',</span>
+<span class="go"> 'filter', 'float', 'format', 'frozenset', 'getattr', 'globals', 'hasattr',</span>
+<span class="go"> 'hash', 'help', 'hex', 'id', 'input', 'int', 'isinstance', 'issubclass',</span>
+<span class="go"> 'iter', 'len', 'license', 'list', 'locals', 'map', 'max', 'memoryview',</span>
+<span class="go"> 'min', 'next', 'object', 'oct', 'open', 'ord', 'pow', 'print', 'property',</span>
+<span class="go"> 'quit', 'range', 'repr', 'reversed', 'round', 'set', 'setattr', 'slice',</span>
+<span class="go"> 'sorted', 'staticmethod', 'str', 'sum', 'super', 'tuple', 'type', 'vars',</span>
+<span class="go"> 'zip']</span>
+</pre></div>
+</div>
+</section>
+<section id="packages">
+<span id="tut-packages"></span><h2><span class="section-number">6.4. </span>Csomagok<a class="headerlink" href="#packages" title="Link to this heading">¶</a></h2>
+<p>Csomagok a Python modul névterének strukturálására szolgálnak a "pontozott modulnevek" használatával.  Például a modul neve <code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">A.B</span></code> egy almodult jelöl, amelynek neve <code class="docutils literal notranslate" translate="no"><span class="pre">B</span></code> nevű csomagban található <code class="docutils literal notranslate" translate="no"><span class="pre">A</span></code>.  Ahogy a modulok használata megkíméli a különböző modulok szerzőit attól, hogy egymás globális változóinak neveivel foglalkozzanak, úgy a pontozott modulnevek használata megkíméli a több modulos csomagok, például a NumPy vagy a Pillow szerzőit attól, hogy egymás modulneveivel foglalkozzanak.</p>
+<p>Tegyük fel, hogy modulok gyűjteményét (egy "csomagot") szeretnénk megtervezni a hangfájlok és hangadatok egységes kezelésére.  Számos különböző hangfájlformátum létezik (általában a kiterjesztésükről ismerhető fel, pl: <code class="file docutils literal notranslate" translate="no"><span class="pre">.wav</span></code>,<code class="file docutils literal notranslate" translate="no"><span class="pre">.aiff</span></code>, <code class="file docutils literal notranslate" translate="no"><span class="pre">.au</span></code>), így a különböző fájlformátumok közötti konvertáláshoz egyre növekvő modulgyűjteményt kell létrehoznia és karbantartania. A hangadatokon is sokféle műveletet akarhat elvégezni (például keverés, visszhang hozzáadása, equalizer függvény alkalmazása, mesterséges sztereó effekt létrehozása), így ezen kívül a modulok végeláthatatlan sorát fogja írni az ilyen műveletek elvégzéséhez.  Íme egy lehetséges struktúra a csomagod számára (hierarchikus fájlrendszerben kifejezés):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre translate="no"><span></span>sound/                          Top-level package
+      __init__.py               Initialize the sound package
+      formats/                  Subpackage for file format conversions
+              __init__.py
+              wavread.py
+              wavwrite.py
+              aiffread.py
+              aiffwrite.py
+              auread.py
+              auwrite.py
+              ...
+      effects/                  Subpackage for sound effects
+              __init__.py
+              echo.py
+              surround.py
+              reverse.py
+              ...
+      filters/                  Subpackage for filters
+              __init__.py
+              equalizer.py
+              vocoder.py
+              karaoke.py
+              ...
+</pre></div>
+</div>
+<p>A csomag importálásakor a Python átnézi a könyvtárakat a<code class="docutils literal notranslate" translate="no"><span class="pre">sys.path</span></code> a csomag alkönyvtárát keresi.</p>
+<p>A <code class="file docutils literal notranslate" translate="no"><span class="pre">__init__.py</span></code> fájlokra azért van szükség, hogy a Python csomagként kezelje a fájlt tartalmazó könyvtárakat (hacsak nem használunk <a class="reference internal" href="../glossary.html#term-namespace-package"><span class="xref std std-term">névtér-csomagot, ami</span></a> egy <a class="reference internal" href="../glossary.html#term-namespace-package"><span class="xref std std-term">viszonylag</span></a> fejlett funkció). Ez megakadályozza, hogy a közös nevű könyvtárak, mint például a <code class="docutils literal notranslate" translate="no"><span class="pre">string</span></code>, hogy véletlenül ne rejtsenek el olyan érvényes modulokat, amelyek a modulkeresési elérési úton később szerepelnek. A legegyszerűbb esetben, <code class="file docutils literal notranslate" translate="no"><span class="pre">__init__.py</span></code> lehet egyszerűen egy üres fájl, de a csomag inicializáló kódját is végrehajthatja, vagy beállíthatja a <code class="docutils literal notranslate" translate="no"><span class="pre">__all__</span></code> változót, amelyet később ismertetünk.</p>
+<p>Csomag felhasználói importálhatnak a csomagból egyes modulokat, például:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sound.effects.echo</span>
+</pre></div>
+</div>
+<p>Ez betölti az almodul <code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">sound.effects.echo</span></code>.  Erre a teljes nevével kell hivatkozni.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">sound</span><span class="o">.</span><span class="n">effects</span><span class="o">.</span><span class="n">echo</span><span class="o">.</span><span class="n">echofilter</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">output</span><span class="p">,</span> <span class="n">delay</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">atten</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Az almodul importálásának alternatív módja a következő:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sound.effects</span><span class="w"> </span><span class="kn">import</span> <span class="n">echo</span>
+</pre></div>
+</div>
+<p>Ez szintén betölti az almodul <code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">echo</span></code>, és a csomag előtag nélkül teszi elérhetővé, így az alábbiak szerint használható:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">echo</span><span class="o">.</span><span class="n">echofilter</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">output</span><span class="p">,</span> <span class="n">delay</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">atten</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Egy másik variáció a kívánt függvény vagy változó közvetlen importálása:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sound.effects.echo</span><span class="w"> </span><span class="kn">import</span> <span class="n">echofilter</span>
+</pre></div>
+</div>
+<p>Ez is betölti az almodul <code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">echo</span></code>, de ez a függvényét<code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">echofilter()</span></code> közvetlenül elérhetővé teszi:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">echofilter</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">output</span><span class="p">,</span> <span class="n">delay</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">atten</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Megjegyzendő, hogy a <code class="docutils literal notranslate" translate="no"><span class="pre">from</span> <span class="pre">package</span> <span class="pre">import</span> <span class="pre">item</span></code>az elem lehet a csomag egy almodulja (vagy alcsomagja), vagy a csomagban definiált más név, például egy függvény, osztály vagy változó.  A <code class="docutils literal notranslate" translate="no"><span class="pre">import</span></code> utasítás először megvizsgálja, hogy az elem definiálva van-e a csomagban; ha nem, akkor modulnak feltételezi, és megpróbálja betölteni.  Ha nem találja meg, akkor egy <a class="reference internal" href="../library/exceptions.html#ImportError" title="ImportError"><code class="xref py py-exc docutils literal notranslate" translate="no"><span class="pre">ImportError</span></code></a>
+kivétel dobása</p>
+<p>Ezzel szemben, amikor a szintaxis olyan szavakkal, mint <code class="docutils literal notranslate" translate="no"><span class="pre">import</span> <span class="pre">item.subitem.subsubitem</span></code>, az utolsó kivétel kivételével minden elemnek csomagnak kell lennie; az utolsó elem lehet modul vagy csomag, de nem lehet az előző elemben definiált osztály, függvény vagy változó.</p>
+<section id="importing-from-a-package">
+<span id="tut-pkg-import-star"></span><h3><span class="section-number">6.4.1. </span>Importálás * egy csomagból<a class="headerlink" href="#importing-from-a-package" title="Link to this heading">¶</a></h3>
+<p id="index-8">Most mi történik, ha a felhasználó azt írja <code class="docutils literal notranslate" translate="no"><span class="pre">from</span> <span class="pre">sound.effects</span> <span class="pre">import</span> <span class="pre">*</span></code>?  Ideális esetben azt remélnénk, hogy ez valahogyan kimegy a fájlrendszerbe, megkeresi, hogy mely almodulok vannak jelen a csomagban, és mindet importálja.  Ez hosszú időt vehet igénybe, és az almodulok importálása nem kívánt mellékhatásokkal járhat, amelyeknek csak akkor kellene bekövetkezniük, ha az almodul explicit módon van importálva.</p>
+<p>Az egyetlen megoldás az, ha a csomag szerzője megadja a csomag explicit indexét.  A <a class="reference internal" href="../reference/simple_stmts.html#import"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">import</span></code></a> utasítás a következő konvenciót használja: ha egy csomag<code class="file docutils literal notranslate" translate="no"><span class="pre">__init__.py</span></code> kód definiál egy listát, amelynek neve <code class="docutils literal notranslate" translate="no"><span class="pre">__all__</span></code>definiál, akkor azt a modulnevek listájának kell tekinteni, amelyeket importálni kell, amikor <code class="docutils literal notranslate" translate="no"><span class="pre">from</span> <span class="pre">package</span> <span class="pre">import</span> <span class="pre">*</span></code> találkozik.  A csomag szerzőjének feladata, hogy ezt a listát naprakészen tartsa, amikor a csomag új verziója megjelenik.  A csomagok szerzői dönthetnek úgy is, hogy nem támogatják, ha nem látják szükségét annak, hogy a csomagjukból * importálják.  Például a fájl <code class="file docutils literal notranslate" translate="no"><span class="pre">sound/effects/__init__.py</span></code> tartalmazhatja a következő kódot:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"echo"</span><span class="p">,</span> <span class="s2">"surround"</span><span class="p">,</span> <span class="s2">"reverse"</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Ez azt jelentené, hogy <code class="docutils literal notranslate" translate="no"><span class="pre">from</span> <span class="pre">sound.effects</span> <span class="pre">import</span> <span class="pre">*</span></code> importálná a csomag három megnevezett almodulját. <code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">sound.effects</span></code> csomag.</p>
+<p>Figyeljünk arra, hogy az almodulok árnyékba kerülhetnek a helyileg definiált nevek által. Például, ha hozzáadna egy <code class="docutils literal notranslate" translate="no"><span class="pre">reverse</span></code> függvényt a<code class="file docutils literal notranslate" translate="no"><span class="pre">sound/effects/__init__.py</span></code> fájlhoz, a <code class="docutils literal notranslate" translate="no"><span class="pre">from</span> <span class="pre">sound.effects</span> <span class="pre">import</span> <span class="pre">*</span></code>
+csak a két almodul importálná a <code class="docutils literal notranslate" translate="no"><span class="pre">echo</span></code> és a <code class="docutils literal notranslate" translate="no"><span class="pre">surround</span></code>, <em>de a</em> <code class="docutils literal notranslate" translate="no"><span class="pre">reverse</span></code> almodul, mivel azt a helyileg definiált<code class="docutils literal notranslate" translate="no"><span class="pre">reverse</span></code> függvény:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"echo"</span><span class="p">,</span>      <span class="c1"># refers to the 'echo.py' file</span>
+    <span class="s2">"surround"</span><span class="p">,</span>  <span class="c1"># refers to the 'surround.py' file</span>
+    <span class="s2">"reverse"</span><span class="p">,</span>   <span class="c1"># !!! refers to the 'reverse' function now !!!</span>
+<span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">reverse</span><span class="p">(</span><span class="n">msg</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>  <span class="c1"># &lt;-- this name shadows the 'reverse.py' submodule</span>
+    <span class="k">return</span> <span class="n">msg</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>    <span class="c1">#     in the case of a 'from sound.effects import *'</span>
+</pre></div>
+</div>
+<p>Ha <code class="docutils literal notranslate" translate="no"><span class="pre">__all__</span></code> nincs definiálva, az utasítás <code class="docutils literal notranslate" translate="no"><span class="pre">from</span> <span class="pre">sound.effects</span> <span class="pre">import</span> <span class="pre">*</span></code>
+ <em>nem importálja</em> az összes almodulját a csomagból. <code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">sound.effects</span></code> az aktuális névtérbe; csak azt biztosítja, hogy a package <code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">sound.effects</span></code> importálása megtörtént (esetleg az inicializáló kód lefuttatása a <code class="file docutils literal notranslate" translate="no"><span class="pre">__init__.py</span></code>), majd importálja a csomagban definiált neveket.  Ez magában foglalja az összes olyan nevet, amelyet a package által definiált (és az explicit módon betöltött) almodulok <code class="file docutils literal notranslate" translate="no"><span class="pre">__init__.py</span></code>.  Ez magában foglalja a csomag minden olyan almodulját is, amelyet a korábbi . <a class="reference internal" href="../reference/simple_stmts.html#import"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">import</span></code></a> utasítások által betöltött fájlokat.  Tekintsük ezt a kódot:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sound.effects.echo</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sound.effects.surround</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sound.effects</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+</pre></div>
+</div>
+<p>Ebben a példában a <code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">echo</span></code> és a <code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">surround</span></code> modulok importálva vannak az aktuális névtérben, mivel a <code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">sound.effects</span></code> csomagban definiálták, amikor a <code class="docutils literal notranslate" translate="no"><span class="pre">from...import</span></code> utasítás végrehajtása során.  (Ez akkor is működik, ha<code class="docutils literal notranslate" translate="no"><span class="pre">__all__</span></code> definiálva van.)</p>
+<p>Bár bizonyos modulok úgy vannak kialakítva, hogy csak bizonyos mintákat követő neveket exportáljanak, amikor a <code class="docutils literal notranslate" translate="no"><span class="pre">import</span> <span class="pre">*</span></code>, ez még mindig rossz gyakorlatnak számít a termelési kódban.</p>
+<p>Ne feledje, semmi rossz nincs abban, ha a <code class="docutils literal notranslate" translate="no"><span class="pre">from</span> <span class="pre">package</span> <span class="pre">import</span>
+<span class="pre">specific_submodule</span></code>!  Valójában ez a javasolt jelölés, kivéve, ha az importáló modulnak különböző csomagokból származó azonos nevű almodulokat kell használnia.</p>
+</section>
+<section id="intra-package-references">
+<span id="id2"></span><h3><span class="section-number">6.4.2. </span>Csomagon belüli<a class="headerlink" href="#intra-package-references" title="Link to this heading">hivatkozások¶</a></h3>
+<p>Amikor a csomagok alcsomagokra vannak tagolva (mint például a <code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">sound</span></code> csomag a példában), abszolút importálással hivatkozhatunk a testvércsomagok almoduljaira.  Például, ha a modul <code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">sound.filters.vocoder</span></code> modulnak szüksége van a <code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">echo</span></code> modul a <code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">sound.effects</span></code> csomagban, használhatja a <code class="docutils literal notranslate" translate="no"><span class="pre">from</span>
+<span class="pre">sound.effects</span> <span class="pre">import</span> <span class="pre">echo</span></code>.</p>
+<p>Írhat relatív importálást is, a <code class="docutils literal notranslate" translate="no"><span class="pre">from</span> <span class="pre">module</span> <span class="pre">import</span> <span class="pre">name</span></code> formájú import utasítással.  Ezek az importok vezető pontokkal jelzik a relatív importban részt vevő aktuális és szülőcsomagokat.  A <code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">surround</span></code>
+modul például a következőt használhatjuk:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">echo</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">formats</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">equalizer</span>
+</pre></div>
+</div>
+<p>Vegye figyelembe, hogy a relatív importok az aktuális modul csomagjának nevén alapulnak. Mivel a főmodulnak nincs csomagja, a Python-alkalmazás főmoduljaként használni kívánt moduloknak mindig abszolút importot kell használniuk.</p>
+</section>
+<section id="packages-in-multiple-directories">
+<h3><span class="section-number">6.4.3. </span>Csomagok több könyvtárban<a class="headerlink" href="#packages-in-multiple-directories" title="Link to this heading">¶</a></h3>
+<p>A csomagok még egy speciális attribútumot támogatnak, <a class="reference internal" href="../reference/datamodel.html#module.__path__" title="module.__path__"><code class="xref py py-attr docutils literal notranslate" translate="no"><span class="pre">__path__</span></code></a>.  Ez egy olyan <a class="reference internal" href="../glossary.html#term-sequence"><span class="xref std std-term">sztringek-sorozat</span></a>, amely a csomagokat tartalmazó könyvtár nevét tartalmazza. <code class="file docutils literal notranslate" translate="no"><span class="pre">__init__.py</span></code> a fájlban található kód végrehajtása előtt.  Ez a változó módosítható; ez hatással van a csomagban található modulok és alcsomagok jövőbeli keresésére.</p>
+<p>Bár erre a funkcióra nem gyakran van szükség, használható a csomagban található modulok halmazának bővítésére.</p>
+<p class="rubric">Lábjegyzetek</p>
+</section>
+</section>
+</section><div class="clearer"></div></body></html>

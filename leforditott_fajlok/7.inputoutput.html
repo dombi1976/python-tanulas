@@ -1,0 +1,330 @@
+﻿<!DOCTYPE html>
+
+<html lang="hu"><head><meta charset="utf-8" /><meta content="width=device-width, initial-scale=1" name="viewport" /><title>7. Bemenet és kimenet - Python 3.13.7 dokumentáció</title><style>body{max-width: 880px;margin: 2rem auto;font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;line-height:1.55;padding:0 1rem;} pre,code{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace;} pre{overflow:auto;background:#f5f5f7;padding:1rem;border-radius:8px;} h1,h2,h3{line-height:1.25} a{color:#0066cc;text-decoration:none} a:hover{text-decoration:underline} hr{border:none;border-top:1px solid #ddd;margin:2rem 0}</style></head><body><section id="input-and-output">
+<span id="tut-io"></span><h1><span class="section-number">7. </span>Bemenet és<a class="headerlink" href="#input-and-output" title="Link to this heading">kimenet¶</a></h1>
+<p>Egy program kimenetét többféleképpen lehet megjeleníteni; az adatokat ki lehet nyomtatni ember által olvasható formában, vagy ki lehet írni egy fájlba későbbi felhasználásra. Ez a fejezet néhány lehetőséget tárgyal.</p>
+<section id="fancier-output-formatting">
+<span id="tut-formatting"></span><h2><span class="section-number">7.1. </span>Furfangosabb kimeneti<a class="headerlink" href="#fancier-output-formatting" title="Link to this heading">formázás¶</a></h2>
+<p>Eddig az értékek kiírásának két módjával találkoztunk: a kifejezés <em>utasításokkal és a</em> <a class="reference internal" href="../library/functions.html#print" title="print"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">print()</span></code></a> függvény.  (Egy harmadik mód a <a class="reference internal" href="../library/io.html#io.TextIOBase.write" title="io.TextIOBase.write"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">write()</span></code></a> metódusét a fájlobjektumoknál; a szabványos kimeneti fájlra úgy lehet hivatkozni, hogy <code class="docutils literal notranslate" translate="no"><span class="pre">sys.stdout</span></code>Lásd a Könyvtári referenciát az erről szóló további információkért).</p>
+<p>Gyakran előfordul, hogy a kimenet formázása felett nagyobb kontrollt szeretnénk gyakorolni, mint egyszerűen csak szóközzel elválasztott értékek kiírása. A kimenet formázásának több módja is van.</p>
+<ul>
+<li><p><a class="reference internal" href="#tut-f-strings"><span class="std std-ref">A formázott sztring literálok</span></a> használatához kezdjük a sztringet a következővel <code class="docutils literal notranslate" translate="no"><span class="pre">f</span></code> vagy <code class="docutils literal notranslate" translate="no"><span class="pre">F</span></code> a nyitó idézőjel vagy a hármas idézőjel előtt. Ezen a sztringek belül egy Python-kifejezést írhatsz a következők közé <code class="docutils literal notranslate" translate="no"><span class="pre">{</span></code> és a <code class="docutils literal notranslate" translate="no"><span class="pre">}</span></code>
+karakterek közé, amelyek hivatkozhatnak változókra vagy literális értékekre.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">year</span> <span class="o">=</span> <span class="mi">2016</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">event</span> <span class="o">=</span> <span class="s1">'Referendum'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="sa">f</span><span class="s1">'Results of the </span><span class="si">{</span><span class="n">year</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">event</span><span class="si">}</span><span class="s1">'</span>
+<span class="go">'Results of the 2016 Referendum'</span>
+</pre></div>
+</div>
+</li>
+<li><p>A <a class="reference internal" href="../library/stdtypes.html#str.format" title="str.format"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">str.format()</span></code></a> Metódus a sztringek esetében több kézi munkát igényel.  Továbbra is a <code class="docutils literal notranslate" translate="no"><span class="pre">{</span></code> és a <code class="docutils literal notranslate" translate="no"><span class="pre">}</span></code> a változó behelyettesítésének helyének jelölésére, és részletes formázási utasításokat adhat meg, de a formázandó információt is meg kell adnia. A következő kódblokkban két példát találunk a változók formázására:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">yes_votes</span> <span class="o">=</span> <span class="mi">42_572_654</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">total_votes</span> <span class="o">=</span> <span class="mi">85_705_149</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">percentage</span> <span class="o">=</span> <span class="n">yes_votes</span> <span class="o">/</span> <span class="n">total_votes</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">'</span><span class="si">{:-9}</span><span class="s1"> YES votes  </span><span class="si">{:2.2%}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">yes_votes</span><span class="p">,</span> <span class="n">percentage</span><span class="p">)</span>
+<span class="go">' 42572654 YES votes  49.67%'</span>
+</pre></div>
+</div>
+<p>Vegye észre, hogy a <code class="docutils literal notranslate" translate="no"><span class="pre">yes_votes</span></code> szóközökkel vannak kitöltve, és csak a negatív számok esetén van negatív előjel. A példa kiírja a <code class="docutils literal notranslate" translate="no"><span class="pre">percentage</span></code> 100-zal megszorozva, 2 tizedesjegyekkel, és egy százalékjel követi ( <a class="reference internal" href="../library/string.html#formatspec"><span class="std std-ref">a részletekért</span></a> lásd <a class="reference internal" href="../library/string.html#formatspec"><span class="std std-ref">a</span></a> Formátum <a class="reference internal" href="../library/string.html#formatspec"><span class="std std-ref">-specifikációs mininyelv című részt</span></a> ).</p>
+</li>
+<li><p>Végül, az összes sztring-kezelést elvégezheted magad is, a sztring-szeletelési és -összekötési műveletekkel bármilyen elrendezést létrehozhatsz, amit csak el tudsz képzelni.  A sztring típus rendelkezik néhány metódussal, amelyek hasznos műveleteket végeznek a sztringek adott oszlopszélességre való kitöltésére.</p></li>
+</ul>
+<p>Ha nincs szükséged díszes kimenetre, hanem csak néhány változó gyors megjelenítésére van szükséged hibakeresési célokra, akkor bármely értéket átalakíthatsz sztringekké a <a class="reference internal" href="../library/functions.html#repr" title="repr"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">repr()</span></code></a> vagy a <a class="reference internal" href="../library/stdtypes.html#str" title="str"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">str()</span></code></a> függvények.</p>
+<p>A <a class="reference internal" href="../library/stdtypes.html#str" title="str"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">str()</span></code></a> függvény célja, hogy az értékek olyan ábrázolását adja vissza, amely viszonylag jól olvasható, míg a <a class="reference internal" href="../library/functions.html#repr" title="repr"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">repr()</span></code></a> olyan ábrázolásokat hivatott létrehozni, amelyeket az értelmező olvasni tud (vagy kikényszerít egy <a class="reference internal" href="../library/exceptions.html#SyntaxError" title="SyntaxError"><code class="xref py py-exc docutils literal notranslate" translate="no"><span class="pre">SyntaxError</span></code></a> ha nincs egyenértékű szintaxis).  Olyan objektumok esetében, amelyeknek nincs konkrét, emberi fogyasztásra alkalmas ábrázolása, <a class="reference internal" href="../library/stdtypes.html#str" title="str"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">str()</span></code></a> ugyanazt az értéket adja vissza, mint a<a class="reference internal" href="../library/functions.html#repr" title="repr"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">repr()</span></code></a>.  Sok érték, például számok vagy struktúrák, mint a listák és szótárak, mindkét függvény használatával ugyanolyan ábrázolással rendelkeznek.  Sztringeknek különösen két különböző ábrázolása van.</p>
+<p>Néhány példa:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="s1">'Hello, world.'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="go">'Hello, world.'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">repr</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="go">"'Hello, world.'"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">7</span><span class="p">)</span>
+<span class="go">'0.14285714285714285'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">*</span> <span class="mf">3.25</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="mi">200</span> <span class="o">*</span> <span class="mi">200</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="s1">'The value of x is '</span> <span class="o">+</span> <span class="nb">repr</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="s1">', and y is '</span> <span class="o">+</span> <span class="nb">repr</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">+</span> <span class="s1">'...'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="go">The value of x is 32.5, and y is 40000...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># The repr() of a string adds string quotes and backslashes:</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hello</span> <span class="o">=</span> <span class="s1">'hello, world</span><span class="se">\n</span><span class="s1">'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hellos</span> <span class="o">=</span> <span class="nb">repr</span><span class="p">(</span><span class="n">hello</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">hellos</span><span class="p">)</span>
+<span class="go">'hello, world\n'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># The argument to repr() may be any Python object:</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">repr</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="p">(</span><span class="s1">'spam'</span><span class="p">,</span> <span class="s1">'eggs'</span><span class="p">)))</span>
+<span class="go">"(32.5, 40000, ('spam', 'eggs'))"</span>
+</pre></div>
+</div>
+<p>A <a class="reference internal" href="../library/string.html#module-string" title="string: Common string operations."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">string</span></code></a> modul tartalmaz egy <a class="reference internal" href="../library/string.html#string.Template" title="string.Template"><code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">Template</span></code></a> osztály, amely egy másik módot kínál arra, hogy értékeket helyettesítsünk a sztringekbe, olyan helyőrzőket használva, mint a<code class="docutils literal notranslate" translate="no"><span class="pre">$x</span></code> és egy szótárból származó értékekkel helyettesíti őket, de a formázás sokkal kevésbé szabályozható.</p>
+<section id="formatted-string-literals">
+<span id="tut-f-strings"></span><span id="index-0"></span><h3><span class="section-number">7.1.1. </span>Formázott sztringek<a class="headerlink" href="#formatted-string-literals" title="Link to this heading">¶</a></h3>
+<p><a class="reference internal" href="../reference/lexical_analysis.html#f-strings"><span class="std std-ref">A formázott sztring literálok (</span></a> röviden f-stringeknek is nevezik) lehetővé teszik, hogy a Python-kifejezések értékét egy sztring belsejébe foglaljuk, ha a sztring elé a következő sztringet illesztjük <code class="docutils literal notranslate" translate="no"><span class="pre">f</span></code> vagy a  címmel. <code class="docutils literal notranslate" translate="no"><span class="pre">F</span></code> és a kifejezéseket úgy írjuk le, hogy<code class="docutils literal notranslate" translate="no"><span class="pre">{expression}</span></code>.</p>
+<p>A kifejezés után egy opcionális formátummeghatározó következhet. Ez nagyobb ellenőrzést tesz lehetővé az érték formázása felett. A következő példa a pi-t három tizedesjegyre kerekíti:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'The value of pi is approximately </span><span class="si">{</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">.'</span><span class="p">)</span>
+<span class="go">The value of pi is approximately 3.142.</span>
+</pre></div>
+</div>
+<p>Egy egész szám átadása a <code class="docutils literal notranslate" translate="no"><span class="pre">':'</span></code> átadása azt eredményezi, hogy a mező minimális számú karakterszámú lesz.  Ez hasznos az oszlopok sorba állításához.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">table</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'Sjoerd'</span><span class="p">:</span> <span class="mi">4127</span><span class="p">,</span> <span class="s1">'Jack'</span><span class="p">:</span> <span class="mi">4098</span><span class="p">,</span> <span class="s1">'Dcab'</span><span class="p">:</span> <span class="mi">7678</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">phone</span> <span class="ow">in</span> <span class="n">table</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s1">10</span><span class="si">}</span><span class="s1"> ==&gt; </span><span class="si">{</span><span class="n">phone</span><span class="si">:</span><span class="s1">10d</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">Sjoerd     ==&gt;       4127</span>
+<span class="go">Jack       ==&gt;       4098</span>
+<span class="go">Dcab       ==&gt;       7678</span>
+</pre></div>
+</div>
+<p>Más módosítók is használhatók az érték konvertálására a formázás előtt.<code class="docutils literal notranslate" translate="no"><span class="pre">'!a'</span></code> Alkalmazza a <a class="reference internal" href="../library/functions.html#ascii" title="ascii"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">ascii()</span></code></a>, <code class="docutils literal notranslate" translate="no"><span class="pre">'!s'</span></code> applies <a class="reference internal" href="../library/stdtypes.html#str" title="str"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">str()</span></code></a>, és <code class="docutils literal notranslate" translate="no"><span class="pre">'!r'</span></code>
+applies <a class="reference internal" href="../library/functions.html#repr" title="repr"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">repr()</span></code></a>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">animals</span> <span class="o">=</span> <span class="s1">'eels'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'My hovercraft is full of </span><span class="si">{</span><span class="n">animals</span><span class="si">}</span><span class="s1">.'</span><span class="p">)</span>
+<span class="go">My hovercraft is full of eels.</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'My hovercraft is full of </span><span class="si">{</span><span class="n">animals</span><span class="si">!r}</span><span class="s1">.'</span><span class="p">)</span>
+<span class="go">My hovercraft is full of 'eels'.</span>
+</pre></div>
+</div>
+<p>A <code class="docutils literal notranslate" translate="no"><span class="pre">=</span></code> specifikáló használható egy kifejezés kibővítésére a kifejezés szövegére, egy egyenlőségjelre, majd az értékelt kifejezés ábrázolására:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bugs</span> <span class="o">=</span> <span class="s1">'roaches'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">count</span> <span class="o">=</span> <span class="mi">13</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">area</span> <span class="o">=</span> <span class="s1">'living room'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Debugging </span><span class="si">{</span><span class="n">bugs</span><span class="si">=}</span><span class="s1"> </span><span class="si">{</span><span class="n">count</span><span class="si">=}</span><span class="s1"> </span><span class="si">{</span><span class="n">area</span><span class="si">=}</span><span class="s1">'</span><span class="p">)</span>
+<span class="go">Debugging bugs='roaches' count=13 area='living room'</span>
+</pre></div>
+</div>
+<p>Lásd <a class="reference internal" href="../whatsnew/3.8.html#bpo-36817-whatsnew"><span class="std std-ref">az öndokumentáló kifejezések című</span></a> fejezetben a <code class="docutils literal notranslate" translate="no"><span class="pre">=</span></code> specifikálóról. A formátum-specifikációkkal kapcsolatos referenciát a <a class="reference internal" href="../library/string.html#formatspec"><span class="std std-ref">Formátum-specifikációs mininyelv</span></a> referencia-útmutatójában találja <a class="reference internal" href="../library/string.html#formatspec"><span class="std std-ref">.</span></a></p>
+</section>
+<section id="the-string-format-method">
+<span id="tut-string-format"></span><h3><span class="section-number">7.1.2. </span>A String format() módszer¶</h3>
+<p>A <a class="reference internal" href="../library/stdtypes.html#str.format" title="str.format"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">str.format()</span></code></a> metódus használata a következőképpen néz ki:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">'We are the </span><span class="si">{}</span><span class="s1"> who say "</span><span class="si">{}</span><span class="s1">!"'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s1">'knights'</span><span class="p">,</span> <span class="s1">'Ni'</span><span class="p">))</span>
+<span class="go">We are the knights who say "Ni!"</span>
+</pre></div>
+</div>
+<p>A zárójelek és a bennük lévő karakterek (az úgynevezett formátummezők) helyébe az átadott objektumok lépnek a <a class="reference internal" href="../library/stdtypes.html#str.format" title="str.format"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">str.format()</span></code></a> metódus.  A zárójelben lévő számmal lehet utalni a metódusba átadott objektum pozíciójára.<a class="reference internal" href="../library/stdtypes.html#str.format" title="str.format"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">str.format()</span></code></a> metódus.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="si">{0}</span><span class="s1"> and </span><span class="si">{1}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s1">'spam'</span><span class="p">,</span> <span class="s1">'eggs'</span><span class="p">))</span>
+<span class="go">spam and eggs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="si">{1}</span><span class="s1"> and </span><span class="si">{0}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s1">'spam'</span><span class="p">,</span> <span class="s1">'eggs'</span><span class="p">))</span>
+<span class="go">eggs and spam</span>
+</pre></div>
+</div>
+<p>Ha kulcsszavas argumentumokat használunk a <a class="reference internal" href="../library/stdtypes.html#str.format" title="str.format"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">str.format()</span></code></a> metódusban, azok értékeire az argumentum nevének használatával hivatkozunk.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">'This </span><span class="si">{food}</span><span class="s1"> is </span><span class="si">{adjective}</span><span class="s1">.'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+<span class="gp">... </span>      <span class="n">food</span><span class="o">=</span><span class="s1">'spam'</span><span class="p">,</span> <span class="n">adjective</span><span class="o">=</span><span class="s1">'absolutely horrible'</span><span class="p">))</span>
+<span class="go">This spam is absolutely horrible.</span>
+</pre></div>
+</div>
+<p>A pozicionális és kulcsszavas argumentumok tetszőlegesen kombinálhatók:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">'The story of </span><span class="si">{0}</span><span class="s1">, </span><span class="si">{1}</span><span class="s1">, and </span><span class="si">{other}</span><span class="s1">.'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s1">'Bill'</span><span class="p">,</span> <span class="s1">'Manfred'</span><span class="p">,</span>
+<span class="gp">... </span>                                                   <span class="n">other</span><span class="o">=</span><span class="s1">'Georg'</span><span class="p">))</span>
+<span class="go">The story of Bill, Manfred, and Georg.</span>
+</pre></div>
+</div>
+<p>Ha van egy nagyon hosszú formázó sztringünk, amelyet nem akarunk feldarabolni, jó lenne, ha a formázandó változókra a pozíció helyett a nevükkel hivatkozhatnánk.  Ezt egyszerűen megtehetjük a dict átadásával és szögletes zárójelek használatával. <code class="docutils literal notranslate" translate="no"><span class="pre">'[]'</span></code> a kulcsokhoz való hozzáféréshez.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">table</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'Sjoerd'</span><span class="p">:</span> <span class="mi">4127</span><span class="p">,</span> <span class="s1">'Jack'</span><span class="p">:</span> <span class="mi">4098</span><span class="p">,</span> <span class="s1">'Dcab'</span><span class="p">:</span> <span class="mi">8637678</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">'Jack: </span><span class="si">{0[Jack]:d}</span><span class="s1">; Sjoerd: </span><span class="si">{0[Sjoerd]:d}</span><span class="s1">; '</span>
+<span class="gp">... </span>      <span class="s1">'Dcab: </span><span class="si">{0[Dcab]:d}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">table</span><span class="p">))</span>
+<span class="go">Jack: 4098; Sjoerd: 4127; Dcab: 8637678</span>
+</pre></div>
+</div>
+<p>Ezt úgy is megtehetjük, hogy átadjuk a <code class="docutils literal notranslate" translate="no"><span class="pre">table</span></code> szótár kulcsszavas argumentumként történő átadása a <code class="docutils literal notranslate" translate="no"><span class="pre">**</span></code>
+jelöléssel.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">table</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'Sjoerd'</span><span class="p">:</span> <span class="mi">4127</span><span class="p">,</span> <span class="s1">'Jack'</span><span class="p">:</span> <span class="mi">4098</span><span class="p">,</span> <span class="s1">'Dcab'</span><span class="p">:</span> <span class="mi">8637678</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">'Jack: </span><span class="si">{Jack:d}</span><span class="s1">; Sjoerd: </span><span class="si">{Sjoerd:d}</span><span class="s1">; Dcab: </span><span class="si">{Dcab:d}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">**</span><span class="n">table</span><span class="p">))</span>
+<span class="go">Jack: 4098; Sjoerd: 4127; Dcab: 8637678</span>
+</pre></div>
+</div>
+<p>Ez különösen hasznos a beépített függvényekkel kombinálva.<a class="reference internal" href="../library/functions.html#vars" title="vars"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">vars()</span></code></a>, amely visszaad egy szótár, amely az összes lokális változó tartalmaz:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">table</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">message</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s1">: '</span> <span class="o">+</span> <span class="s1">'{'</span> <span class="o">+</span> <span class="n">k</span> <span class="o">+</span><span class="s1">'};'</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">table</span><span class="o">.</span><span class="n">keys</span><span class="p">()])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">**</span><span class="n">table</span><span class="p">))</span>
+<span class="go">__name__: __main__; __doc__: None; __package__: None; __loader__: ...</span>
+</pre></div>
+</div>
+<p>Példaként a következő sorok egy rendezett, egészek, négyzeteik és kockáik megadó oszlophalmazokat eredményeznek:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="si">{0:2d}</span><span class="s1"> </span><span class="si">{1:3d}</span><span class="s1"> </span><span class="si">{2:4d}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="o">*</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="o">*</span><span class="n">x</span><span class="o">*</span><span class="n">x</span><span class="p">))</span>
+<span class="gp">...</span>
+<span class="go"> 1   1    1</span>
+<span class="go"> 2   4    8</span>
+<span class="go"> 3   9   27</span>
+<span class="go"> 4  16   64</span>
+<span class="go"> 5  25  125</span>
+<span class="go"> 6  36  216</span>
+<span class="go"> 7  49  343</span>
+<span class="go"> 8  64  512</span>
+<span class="go"> 9  81  729</span>
+<span class="go">10 100 1000</span>
+</pre></div>
+</div>
+<p>A sztringformázás teljes áttekintéséhez a <a class="reference internal" href="../library/stdtypes.html#str.format" title="str.format"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">str.format()</span></code></a>lásd<a class="reference internal" href="../library/string.html#formatstrings"><span class="std std-ref">a Sztring formázása szintaxis című fejezetben.</span></a></p>
+</section>
+<section id="manual-string-formatting">
+<h3><span class="section-number">7.1.3. </span>Kézi sztring<a class="headerlink" href="#manual-string-formatting" title="Link to this heading">formázás</a></h3>
+<p>Íme ugyanez a négyzeteket és kockákat tartalmazó táblázat, kézzel formázva:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">rjust</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="nb">repr</span><span class="p">(</span><span class="n">x</span><span class="o">*</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">rjust</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">end</span><span class="o">=</span><span class="s1">' '</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="c1"># Note use of 'end' on previous line</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">x</span><span class="o">*</span><span class="n">x</span><span class="o">*</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">rjust</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="gp">...</span>
+<span class="go"> 1   1    1</span>
+<span class="go"> 2   4    8</span>
+<span class="go"> 3   9   27</span>
+<span class="go"> 4  16   64</span>
+<span class="go"> 5  25  125</span>
+<span class="go"> 6  36  216</span>
+<span class="go"> 7  49  343</span>
+<span class="go"> 8  64  512</span>
+<span class="go"> 9  81  729</span>
+<span class="go">10 100 1000</span>
+</pre></div>
+</div>
+<p>(Vegye figyelembe, hogy az egyes oszlopok közötti egy szóközt egyébként a <a class="reference internal" href="../library/functions.html#print" title="print"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">print()</span></code></a> működik: mindig szóközöket ad az argumentumok közé).</p>
+<p>A <a class="reference internal" href="../library/stdtypes.html#str.rjust" title="str.rjust"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">str.rjust()</span></code></a> metódus a sztring objektumoknál jobbra igazítja a sztringet egy adott szélességű mezőben úgy, hogy a bal oldalon szóközökkel tölti ki. Vannak hasonló metódusok <a class="reference internal" href="../library/stdtypes.html#str.ljust" title="str.ljust"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">str.ljust()</span></code></a> és a <a class="reference internal" href="../library/stdtypes.html#str.center" title="str.center"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">str.center()</span></code></a>. Ezek a metódusok nem írnak ki semmit, csak egy új sztringet adnak vissza. Ha a bemeneti sztringek túl hosszúak, akkor nem csonkítják le, hanem változatlanul visszaadják; ez összezavarja az oszlopok elrendezését, de ez általában jobb, mint az alternatíva, ami egy érték hazugsága lenne. (Ha tényleg csonkítást akarsz, bármikor hozzáadhatsz egy slice műveletet, mint a következőben <code class="docutils literal notranslate" translate="no"><span class="pre">x.ljust(n)[:n]</span></code>.)</p>
+<p>Van egy másik metódus is, <a class="reference internal" href="../library/stdtypes.html#str.zfill" title="str.zfill"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">str.zfill()</span></code></a>, amely a bal oldali numerikus sztringet nullákkal tölti ki.  Ért a plusz és mínusz jelekhez:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="s1">'12'</span><span class="o">.</span><span class="n">zfill</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="go">'00012'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">'-3.14'</span><span class="o">.</span><span class="n">zfill</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="go">'-003.14'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">'3.14159265359'</span><span class="o">.</span><span class="n">zfill</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="go">'3.14159265359'</span>
+</pre></div>
+</div>
+</section>
+<section id="old-string-formatting">
+<h3><span class="section-number">7.1.4. </span>Régi sztringformázás<a class="headerlink" href="#old-string-formatting" title="Link to this heading">¶</a></h3>
+<p>A % operátor (maradékos osztás (%)) is használható a sztringformázásra. Adva van <code class="docutils literal notranslate" translate="no"><span class="pre">format</span> <span class="pre">%</span> <span class="pre">values</span></code> (ahol <em>a format egy</em> sztring),<code class="docutils literal notranslate" translate="no"><span class="pre">%</span></code><em>a formátumban</em> szereplő konverziós specifikációkat nulla vagy több elemű <em>értékekkel</em> <em>helyettesítjük</em> <em>.</em> Ezt a műveletet általában sztringinterpolációnak nevezik. Például:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">'The value of pi is approximately </span><span class="si">%5.3f</span><span class="s1">.'</span> <span class="o">%</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+<span class="go">The value of pi is approximately 3.142.</span>
+</pre></div>
+</div>
+<p>További információ a <a class="reference internal" href="../library/stdtypes.html#old-string-formatting"><span class="std std-ref">printf-stílusú sztringformázás szakaszban</span></a> található.</p>
+</section>
+</section>
+<section id="reading-and-writing-files">
+<span id="tut-files"></span><h2><span class="section-number">7.2. </span><a class="headerlink" href="#reading-and-writing-files" title="Link to this heading">Fájlok</a> olvasása és írása¶</h2>
+<p id="index-1"><a class="reference internal" href="../library/functions.html#open" title="open"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">open()</span></code></a> egy <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">fájlobjektumot</span></a> ad vissza <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">,</span></a> és leggyakrabban két pozicionális és egy kulcsszavas argumentummal használható:<code class="docutils literal notranslate" translate="no"><span class="pre">open(filename,</span> <span class="pre">mode,</span> <span class="pre">encoding=None)</span></code></p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'workfile'</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Az első argumentum a fájlnevet tartalmazó sztring.  A második argumentum egy másik sztring, amely a fájl használatának módját leíró néhány karaktert tartalmaz. mode <em>lehet</em> <code class="docutils literal notranslate" translate="no"><span class="pre">'r'</span></code> ha a fájl csak olvasásra kerül, <code class="docutils literal notranslate" translate="no"><span class="pre">'w'</span></code>
+csak írásra (egy meglévő, azonos nevű fájl törlődik), és<code class="docutils literal notranslate" translate="no"><span class="pre">'a'</span></code> megnyitja az állományt a csatoláshoz; a fájlba írt adatok automatikusan hozzáadódnak a fájl végéhez.  <code class="docutils literal notranslate" translate="no"><span class="pre">'r+'</span></code> megnyitja a fájlt olvasásra és írásra is. A <em>mode argumentum</em> opcionális; <code class="docutils literal notranslate" translate="no"><span class="pre">'r'</span></code> elhagyása esetén a rendszer feltételezi.</p>
+<p>Normális esetben a fájlok megnyitása szöveges <em class="dfn">módban</em> történik <em class="dfn">, azaz</em> a fájlból és a fájlba sztringeket olvasunk és írunk <em class="dfn">,</em> amelyek egy adott kódolással vannak kódolva. Ha <em>a kódolás nincs</em> <em>megadva, az</em> alapértelmezett platformfüggő (lásd a <a class="reference internal" href="../library/functions.html#open" title="open"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">open()</span></code></a>Mivel az UTF-8 a modern de facto szabvány, <code class="docutils literal notranslate" translate="no"><span class="pre">encoding="utf-8"</span></code> ajánlott, hacsak nem tudja, hogy más kódolást kell használnia. Egy <code class="docutils literal notranslate" translate="no"><span class="pre">'b'</span></code> a módhoz, a fájl <em class="dfn">bináris módban</em> nyílik meg <em class="dfn">.</em> A bináris módban az adatok olvasása és írása a <a class="reference internal" href="../library/stdtypes.html#bytes" title="bytes"><code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">bytes</span></code></a> A fájl bináris módban <em>történő megnyitásakor</em> nem adható meg <em>kódolás</em>.</p>
+<p>Szöveges módban olvasáskor az alapértelmezés szerint a platform-specifikus sorvégeket (<code class="docutils literal notranslate" translate="no"><span class="pre">\n</span></code> Unix esetén, <code class="docutils literal notranslate" translate="no"><span class="pre">\r\n</span></code> Windowson) csak <code class="docutils literal notranslate" translate="no"><span class="pre">\n</span></code>.  Szöveges módban történő íráskor az alapértelmezés szerint az alábbi karakterek előfordulásait konvertálja <code class="docutils literal notranslate" translate="no"><span class="pre">\n</span></code> visszafordítja a platform-specifikus sorvégződésekké.  A fájladatoknak ez a színfalak mögötti módosítása a szöveges fájlok esetében rendben van, de a bináris adatokat, mint például a<code class="file docutils literal notranslate" translate="no"><span class="pre">JPEG</span></code> vagy a <code class="file docutils literal notranslate" translate="no"><span class="pre">EXE</span></code> fájlokat.  Legyen nagyon óvatos, ha bináris módot használ, amikor ilyen fájlokat olvas és ír.</p>
+<p>Jó gyakorlat, ha a <a class="reference internal" href="../reference/compound_stmts.html#with"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">with</span></code></a> kulcsszót használjuk, amikor fájlobjektumokkal foglalkozunk.  Ennek előnye, hogy a fájl megfelelően bezáródik, miután befejeződik a csomagja, még akkor is, ha valamikor kivétel dobása történik.  A  használata <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">with</span></code> használata sokkal rövidebb, mint az ezzel egyenértékű <a class="reference internal" href="../reference/compound_stmts.html#try"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">try</span></code></a>-<a class="reference internal" href="../reference/compound_stmts.html#finally"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">finally</span></code></a> blokkokat:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'workfile'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">read_data</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># We can check that the file has been automatically closed.</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">closed</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p>Ha nem használja a <a class="reference internal" href="../reference/compound_stmts.html#with"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">with</span></code></a> kulcsszót, akkor a<code class="docutils literal notranslate" translate="no"><span class="pre">f.close()</span></code> a fájl bezárásához és az általa használt rendszererőforrások azonnali felszabadításához.</p>
+<div class="admonition warning">
+<p class="admonition-title">Figyelmeztetés</p>
+<p>A  meghívása <code class="docutils literal notranslate" translate="no"><span class="pre">f.write()</span></code> használata nélkül a <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">with</span></code> kulcsszó nélkül vagy a<code class="docutils literal notranslate" translate="no"><span class="pre">f.close()</span></code> használata <strong>azt eredményezheti</strong>, hogy az argumentumok a <code class="docutils literal notranslate" translate="no"><span class="pre">f.write()</span></code> nem íródik ki teljesen a lemezre, még akkor sem, ha a program sikeresen kilép.</p>
+</div>
+<p>Miután egy fájlobjektumot bezártunk, akár egy <a class="reference internal" href="../reference/compound_stmts.html#with"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">with</span></code></a> utasítás vagy a <code class="docutils literal notranslate" translate="no"><span class="pre">f.close()</span></code>, a fájlobjektum használatára tett kísérletek automatikusan meghiúsulnak.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">ValueError</span>: <span class="n">I/O operation on closed file.</span>
+</pre></div>
+</div>
+<section id="methods-of-file-objects">
+<span id="tut-filemethods"></span><h3><span class="section-number">7.2.1. </span>A<a class="headerlink" href="#methods-of-file-objects" title="Link to this heading">fájlobjektumok</a> metódusok</h3>
+<p>Az ebben a szakaszban található további példák feltételezik, hogy egy fájlobjektumot nevű<code class="docutils literal notranslate" translate="no"><span class="pre">f</span></code> már létrejött.</p>
+<p>Egy fájl tartalmának beolvasásához hívja meg a <code class="docutils literal notranslate" translate="no"><span class="pre">f.read(size)</span></code>, amely beolvas valamilyen adatmennyiséget, és azt sztringként (szöveges módban) vagy byte-objektumként (bináris módban) adja vissza. size egy opcionális<em>numerikus</em> argumentum.  Ha <em>a size elmarad</em> vagy negatív, akkor a fájl teljes tartalma beolvasásra és visszaadásra kerül; a te problémád, ha a fájl kétszer akkora, mint a géped memóriája. Ellenkező esetben legfeljebb size <em>karakterek</em>(szöveges módban) vagy size bytes ( <em>bináris módban</em> ) kerülnek beolvasásra és visszaküldésre. Ha a fájl végét elértük, <code class="docutils literal notranslate" translate="no"><span class="pre">f.read()</span></code> egy üres sztringet ad vissza (<code class="docutils literal notranslate" translate="no"><span class="pre">''</span></code>).</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="go">'This is the entire file.\n'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="go">''</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate" translate="no"><span class="pre">f.readline()</span></code> egyetlen sort olvas be a fájlból; egy újsor karakter (<code class="docutils literal notranslate" translate="no"><span class="pre">\n</span></code>) a sztring végén marad, és csak akkor hagyja el a fájl utolsó sorát, ha a fájl nem végződik újsorral.  Ez teszi a visszatérési értéket egyértelművé; ha a <code class="docutils literal notranslate" translate="no"><span class="pre">f.readline()</span></code> üres sztringet ad vissza, akkor a fájl végét elértük, míg az üres sort a <code class="docutils literal notranslate" translate="no"><span class="pre">'\n'</span></code>, egy olyan sztring, amely csak egyetlen új sort tartalmaz.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>
+<span class="go">'This is the first line of the file.\n'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>
+<span class="go">'Second line of the file\n'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>
+<span class="go">''</span>
+</pre></div>
+</div>
+<p>A fájlból történő sorolvasáshoz a fájlobjektumon loopolhatunk. Ez memóriahatékony, gyors és egyszerű kódot eredményez:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">This is the first line of the file.</span>
+<span class="go">Second line of the file</span>
+</pre></div>
+</div>
+<p>Ha egy fájl összes sorát egy lista listában szeretné beolvasni, akkor használhatja a<code class="docutils literal notranslate" translate="no"><span class="pre">list(f)</span></code> vagy a  címet. <code class="docutils literal notranslate" translate="no"><span class="pre">f.readlines()</span></code>.</p>
+<p><code class="docutils literal notranslate" translate="no"><span class="pre">f.write(string)</span></code><em>a sztring</em> tartalmát írja <em>a fájlba</em>, visszaadva a kiírt karakterek számát.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'This is a test</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="go">15</span>
+</pre></div>
+</div>
+<p>Más típusú objektumokat az írás előtt át kell konvertálni - vagy sztringgé (szöveges módban), vagy bytes objektummá (bináris módban):</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">value</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'the answer'</span><span class="p">,</span> <span class="mi">42</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>  <span class="c1"># convert the tuple to string</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="go">18</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate" translate="no"><span class="pre">f.tell()</span></code> egy egész számot ad vissza, amely megadja a fájlobjektum aktuális pozícióját a fájlban, a fájl elejétől számított bájtok számokként ábrázolva, ha bináris módban van, és egy átláthatatlan számot, ha szöveges módban van.</p>
+<p>A fájlobjektum pozíciójának megváltoztatásához használja a <code class="docutils literal notranslate" translate="no"><span class="pre">f.seek(offset,</span> <span class="pre">whence)</span></code>.  A pozíciót egy <em>referenciaponthoz való eltolás</em> hozzáadásából számítja ki; a referenciapontot a <em>whence argumentummal</em> választja ki. <em>A</em> 0 <em>értékű whence</em> a fájl elejétől mér, az 1 az aktuális fájlpozíciót használja, a 2 pedig a fájl végét használja referenciapontként. whence <em>elhagyható</em>, és alapértelmezett értéke 0, ami a fájl elejét használja referenciapontként.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'workfile'</span><span class="p">,</span> <span class="s1">'rb+'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">b</span><span class="s1">'0123456789abcdef'</span><span class="p">)</span>
+<span class="go">16</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>      <span class="c1"># Go to the 6th byte in the file</span>
+<span class="go">5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">b'5'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>  <span class="c1"># Go to the 3rd byte before the end</span>
+<span class="go">13</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">b'd'</span>
+</pre></div>
+</div>
+<p>Szöveges fájlokban (a <code class="docutils literal notranslate" translate="no"><span class="pre">b</span></code> a mód sztringekben), csak a fájl elejéhez viszonyított keresés engedélyezett (kivétel a fájl végére való keresés a következővel <code class="docutils literal notranslate" translate="no"><span class="pre">seek(0,</span> <span class="pre">2)</span></code>), és az egyetlen érvényes <em>eltolási értékek</em> azok, amelyeket a <code class="docutils literal notranslate" translate="no"><span class="pre">f.tell()</span></code>, vagy nulla. Bármilyen más <em>offset érték</em> nem definiált viselkedést eredményez.</p>
+<p>A fájl objektumok rendelkeznek néhány további metódussal, mint például <a class="reference internal" href="../library/io.html#io.IOBase.isatty" title="io.IOBase.isatty"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">isatty()</span></code></a> és<a class="reference internal" href="../library/io.html#io.IOBase.truncate" title="io.IOBase.truncate"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">truncate()</span></code></a> amelyeket ritkábban használnak; a fájlobjektumokról szóló teljes útmutatót a Könyvtári referencia tartalmazza.</p>
+</section>
+<section id="saving-structured-data-with-json">
+<span id="tut-json"></span><h3><span class="section-number">7.2.2. </span>Strukturált adatok mentése <a class="reference internal" href="../library/json.html#module-json" title="json: Encode and decode the JSON format."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">json</span></code></a><a class="headerlink" href="#saving-structured-data-with-json" title="Link to this heading">¶</a></h3>
+<p id="index-2">Sztringek könnyen írhatók és olvashatók egy fájlba.  A számok egy kicsit több erőfeszítést igényelnek, mivel a <a class="reference internal" href="../library/io.html#io.TextIOBase.read" title="io.TextIOBase.read"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">read()</span></code></a> metódus csak sztringeket ad vissza, amelyeket át kell adni egy olyan függvénynek, mint a <a class="reference internal" href="../library/functions.html#int" title="int"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">int()</span></code></a>, amely egy olyan sztringet fogad el, mint <code class="docutils literal notranslate" translate="no"><span class="pre">'123'</span></code>
+és visszaadja a 123-as numerikus értékét.  Ha bonyolultabb adattípusokat, például egymásba ágyazott listákat és szótárakat szeretnénk menteni, a kézi elemzés és szerializálás bonyolulttá válik.</p>
+<p>Ahelyett, hogy a felhasználóknak folyamatosan kódot kellene írniuk és hibakeresniük a bonyolult adattípusok fájlba mentéséhez, a Python lehetővé teszi a JSON <a class="reference external" href="https://json.org">(JavaScript Object Notation)</a> nevű népszerű adatcsere-formátum használatát <a class="reference external" href="https://json.org">.</a> A szabványos modul, az úgynevezett <a class="reference internal" href="../library/json.html#module-json" title="json: Encode and decode the JSON format."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">json</span></code></a> képes Python adathierarchiákat venni, és azokat sztring-ábrázolássá alakítani; ezt a folyamatot nevezzük <em class="dfn">szerializálásnak.</em> Az adatok rekonstruálását a sztring-ábrázolásból <em class="dfn">deserializálásnak</em> nevezzük <em class="dfn">.</em> A szerializálás és a deserializálás között az objektumot reprezentáló sztringet tárolhatták egy fájlban vagy adatban, vagy hálózati kapcsolaton keresztül elküldhették egy távoli gépre.</p>
+<div class="admonition note">
+<p class="admonition-title">Megjegyzés:</p>
+<p>A JSON formátumot a modern alkalmazások gyakran használják az adatcsere lehetővé tételére.  Sok programozó már ismeri, ezért jó választás az interoperabilitás szempontjából.</p>
+</div>
+<p>Ha egy objektum <code class="docutils literal notranslate" translate="no"><span class="pre">x</span></code>, egy egyszerű kódsorral megtekintheti annak JSON sztring ábrázolását:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="s1">'simple'</span><span class="p">,</span> <span class="s1">'list'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="go">'[1, "simple", "list"]'</span>
+</pre></div>
+</div>
+<p>Egy másik változata a <a class="reference internal" href="../library/json.html#json.dumps" title="json.dumps"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">dumps()</span></code></a> függvény, az úgynevezett <a class="reference internal" href="../library/json.html#json.dump" title="json.dump"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">dump()</span></code></a>, egyszerűen sorba rendezi az objektumot egy <a class="reference internal" href="../glossary.html#term-text-file"><span class="xref std std-term">szöveges fájlba.</span></a> Tehát ha <code class="docutils literal notranslate" translate="no"><span class="pre">f</span></code> egy írásra megnyitott<a class="reference internal" href="../glossary.html#term-text-file"><span class="xref std std-term">szövegfájl objektum</span></a>, akkor ezt tehetjük:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Az objektum dekódolásához ismét, ha <code class="docutils literal notranslate" translate="no"><span class="pre">f</span></code> egy olvasásra megnyitott <a class="reference internal" href="../glossary.html#term-binary-file"><span class="xref std std-term">bináris fájl vagy</span></a><a class="reference internal" href="../glossary.html#term-text-file"><span class="xref std std-term">szöveges fájl objektum</span></a>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">x</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Megjegyzés</p>
+<p>JSON fájlokat UTF-8 formátumban kell kódolni. Használja a <code class="docutils literal notranslate" translate="no"><span class="pre">encoding="utf-8"</span></code> ha a JSON fájlt <a class="reference internal" href="../glossary.html#term-text-file"><span class="xref std std-term">szöveges fájlként nyitja meg</span></a>, mind olvasás, mind írás <a class="reference internal" href="../glossary.html#term-text-file"><span class="xref std std-term">esetén</span></a>.</p>
+</div>
+<p>Ez az egyszerű szerializációs technika képes kezelni listákat és szótárakat, de tetszőleges osztálypéldányok JSON-ban történő szerializálása egy kis extra erőfeszítést igényel. A hivatkozás a <a class="reference internal" href="../library/json.html#module-json" title="json: Encode and decode the JSON format."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">json</span></code></a> modul tartalmaz erre vonatkozó magyarázatot.</p>
+<div class="admonition seealso">
+<p class="admonition-title">Lásd még</p>
+<p><a class="reference internal" href="../library/pickle.html#module-pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">pickle</span></code></a> - a pickle modul</p>
+<p><a class="reference internal" href="#tut-json"><span class="std std-ref">A JSON-nal</span></a> ellentétben <em>a pickle egy olyan</em> protokoll <a class="reference internal" href="#tut-json"><span class="std std-ref">,</span></a> amely <em>lehetővé teszi</em> tetszőlegesen összetett Python objektumok szerializálását.  Mint ilyen, specifikusan Pythonra jellemző, és nem használható más nyelven írt alkalmazásokkal való kommunikációra.  Emellett alapértelmezés szerint nem biztonságos: a nem megbízható forrásból származó pickle-adatok deserializálása tetszőleges kódot futtathat, ha az adatokat egy ügyes támadó készítette.</p>
+</div>
+</section>
+</section>
+</section><div class="clearer"></div></body></html>

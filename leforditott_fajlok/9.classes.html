@@ -1,0 +1,485 @@
+﻿<!DOCTYPE html>
+
+<html lang="hu"><head><meta charset="utf-8" /><meta content="width=device-width, initial-scale=1" name="viewport" /><title>9. Osztályok - Python 3.13.7 dokumentáció</title><style>body{max-width: 880px;margin: 2rem auto;font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;line-height:1.55;padding:0 1rem;} pre,code{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace;} pre{overflow:auto;background:#f5f5f7;padding:1rem;border-radius:8px;} h1,h2,h3{line-height:1.25} a{color:#0066cc;text-decoration:none} a:hover{text-decoration:underline} hr{border:none;border-top:1px solid #ddd;margin:2rem 0}</style></head><body><section id="classes">
+<span id="tut-classes"></span><h1><span class="section-number">9. </span><a class="headerlink" href="#classes" title="Link to this heading">Osztályok¶</a></h1>
+<p>Az osztályok az adatok és a funkcionalitás összefogásának eszközeit biztosítják.  Egy új osztály létrehozása egy új <em>típusú objektumot</em> hoz létre, amely lehetővé teszi új <em>példányok</em> készítését <em>az adott típusból</em>.  Minden egyes osztálypéldányhoz attribútumok kapcsolódhatnak az állapotának fenntartása érdekében.  Az osztálypéldányok rendelkezhetnek (az osztály által meghatározott) metódusokkal is az állapotuk módosítására.</p>
+<p>Más programozási nyelvekhez képest a Python osztálymechanizmusa minimális új szintaxissal és szemantikával egészíti ki az osztályokat.  Ez a C++-ban és a Modula-3-ban található osztálymechanizmusok keveréke.  A Python-osztályok az objektumorientált programozás összes szabványos jellemzőjét biztosítják: az osztály öröklési mechanizmusa több bázisosztályt tesz lehetővé, egy származtatott osztály felülbírálhatja bázisosztályának vagy osztályainak bármely metódusát, és egy metódus meghívhatja egy azonos nevű bázisosztály metódusát.  Az objektumok tetszőleges mennyiségű és típusú adatot tartalmazhatnak.  A modulokhoz hasonlóan az osztályok is részesülnek a Python dinamikus jellegéből: futásidőben jönnek létre, és létrehozásuk után tovább módosíthatók.</p>
+<p>A C++ terminológiában az osztály tagjai (beleértve az adattagokat is) általában nyilvánosak (<em>kivéve lásd alább</em> a Privát változókat <a class="reference internal" href="#tut-private"><span class="std std-ref">), és minden tagfüggvény</span></a> virtuális.  Ahogy a Modula-3-ban, itt sincsenek rövidítések az objektum tagjaira való hivatkozásra az objektum metódusaiból: a metódusfüggvényt egy explicit első argumentummal deklaráljuk, amely az objektumot képviseli, és amelyet a hívás implicit módon biztosít.  A Smalltalkhoz hasonlóan az osztályok maguk is objektumok.  Ez biztosítja az importálás és átnevezés szemantikáját.  A C++-tól és a Modula-3-tól eltérően a beépített típusok ősosztályokként használhatók a felhasználó általi bővítéshez.  A C++-hoz hasonlóan a legtöbb beépített, speciális szintaxissal rendelkező operátor (aritmetikai operátorok, subscripting stb.) átdefiniálható az osztálypéldányok számára.</p>
+<p>(Mivel az osztályokról (osztályok) való beszédhez nincs általánosan elfogadott terminológia, alkalmanként Smalltalk és C++ kifejezéseket fogok használni.  Használnám a Modula-3 kifejezéseket, mivel annak objektumorientált szemantikája közelebb áll a Pythonéhoz, mint a C++-éhoz, de feltételezem, hogy kevés olvasó hallott róla).</p>
+<section id="a-word-about-names-and-objects">
+<span id="tut-object"></span><h2><span class="section-number">9.1. </span>Egy szó a nevekről és<a class="headerlink" href="#a-word-about-names-and-objects" title="Link to this heading">az objektumokról¶</a></h2>
+<p>Az objektumok egyéniséggel rendelkeznek, és több név (több hatókörben) is köthető ugyanahhoz az objektumhoz.  Ezt más nyelvekben aliasingnek nevezik.  A Pythonban ez általában nem értékelhető első pillantásra, és nyugodtan figyelmen kívül hagyható, ha megváltoztathatatlan alaptípusokkal (számok, sztringek, tuple-ök) van dolgunk.  Az aliasing azonban esetleg meglepő hatással van a Python kód szemantikájára, amely olyan változtatható objektumokkal foglalkozik, mint a listák, szótárak és a legtöbb más típus. Ez általában a program javára válik, mivel az aliasok bizonyos szempontból úgy viselkednek, mint a mutatók.  Például egy objektum átadása olcsó, mivel az implementáció csak egy mutatót ad át; és ha egy függvény módosítja az argumentumként átadott objektumot, a hívó fél látja a változást - így nincs szükség két különböző argumentumátadási mechanizmusra, mint a Pascalban.</p>
+</section>
+<section id="python-scopes-and-namespaces">
+<span id="tut-scopes"></span><h2><span class="section-number">9.2. </span>Python hatókörök és<a class="headerlink" href="#python-scopes-and-namespaces" title="Link to this heading">névterek</a></h2>
+<p>Mielőtt bemutatnám az osztályokat, először is el kell mondanom valamit a Python hatókör szabályairól.  Az osztálydefiníciók néhány ügyes trükköt játszanak a névterekkel, és tudnod kell, hogyan működnek a hatókörök és a névterek, hogy teljesen megértsd, mi történik. Egyébként ennek a témának az ismerete minden haladó Python-programozó számára hasznos.</p>
+<p>Kezdjük néhány definícióval.</p>
+<p>A <em>névtér</em> a nevek és az objektumok leképezése.  A legtöbb névtér jelenleg Python szótárként van implementálva, de ez általában semmilyen szempontból nem észrevehető (kivéve a teljesítményt), és ez a jövőben változhat.  Példák a névterekre: a beépített nevek halmaza (amely olyan függvényeket tartalmaz, mint a <a class="reference internal" href="../library/functions.html#abs" title="abs"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">abs()</span></code></a>, és a beépített kivételek neveit); a globális nevek egy modulban; és a helyi nevek egy függvényhívásban.  Bizonyos értelemben egy objektum attribútumainak halmaza is névteret alkot.  A névtérrel kapcsolatban fontos tudni, hogy a különböző névtérben lévő nevek között egyáltalán nincs kapcsolat; példány két különböző modul egyaránt definiálhat egy függvényt <code class="docutils literal notranslate" translate="no"><span class="pre">maximize</span></code> a modulok felhasználóinak a modul nevének előtagja kell, hogy legyen.</p>
+<p>Egyébként én az <em>attribútum</em> szót használom <em>minden olyan névre</em>, amely egy pontot követ - például a kifejezésben <code class="docutils literal notranslate" translate="no"><span class="pre">z.real</span></code>, <code class="docutils literal notranslate" translate="no"><span class="pre">real</span></code> az objektum attribútuma<code class="docutils literal notranslate" translate="no"><span class="pre">z</span></code>.  Szigorúan véve, a modulokban a nevekre való hivatkozások attribútumhivatkozások: a kifejezésben <code class="docutils literal notranslate" translate="no"><span class="pre">modname.funcname</span></code>, <code class="docutils literal notranslate" translate="no"><span class="pre">modname</span></code> egy modulobjektum és <code class="docutils literal notranslate" translate="no"><span class="pre">funcname</span></code> annak egy attribútuma.  Ebben az esetben a modul attribútumai és a modulban definiált globális nevek között történetesen egyszerű leképezés van: ugyanazt a névteret használják! <a class="footnote-reference brackets" href="#id2" id="id1" role="doc-noteref"><span class="fn-bracket">[1]</span></a></p>
+<p>Az attribútumok lehetnek csak olvashatóak vagy írhatóak.  Az utóbbi esetben az attribútumokhoz értékadás lehetséges.  A modul attribútumai írhatóak: írhatod<code class="docutils literal notranslate" translate="no"><span class="pre">modname.the_answer</span> <span class="pre">=</span> <span class="pre">42</span></code>.  Az írható attribútumok törölhetőek is a<a class="reference internal" href="../reference/simple_stmts.html#del"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">del</span></code></a> utasítás.  Például, <code class="docutils literal notranslate" translate="no"><span class="pre">del</span> <span class="pre">modname.the_answer</span></code> törli az attribútumot <code class="xref py py-attr docutils literal notranslate" translate="no"><span class="pre">the_answer</span></code> az objektumból, amelyet a <code class="docutils literal notranslate" translate="no"><span class="pre">modname</span></code>.</p>
+<p>A névterek különböző időpontokban jönnek létre, és különböző élettartamúak.  A beépített neveket tartalmazó névtér a Python értelmező indításakor jön létre, és soha nem törlődik.  A modul globális névtere a moduldefiníció beolvasásakor jön létre; általában a modul névterek is az értelmező kilépéséig tartanak.  Az interpreter legfelső szintű meghívása által végrehajtott utasítások, akár szkriptfájlból beolvasva, akár interaktívan, egy modul részének tekintendők, az úgynevezett <a class="reference internal" href="../library/__main__.html#module-__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">__main__</span></code></a>, így saját globális névtérrel rendelkeznek.  (A beépített nevek valójában szintén egy modulban élnek; ez az ún. <a class="reference internal" href="../library/builtins.html#module-builtins" title="builtins: The module that provides the built-in namespace."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">builtins</span></code></a>.)</p>
+<p>Egy függvény helyi névtere a függvény meghívásakor jön létre, és törlődik, amikor a függvény visszatér, vagy olyan kivételt dob, amelyet nem a függvényen belül kezelnek.  (Tulajdonképpen a felejtés lenne a jobb kifejezés arra, hogy mi történik valójában).  Természetesen a rekurzív meghívások mindegyike rendelkezik saját helyi névtérrel.</p>
+<p>A <em>hatókör a</em> Python program egy <em>olyan</em> szöveges régiója, ahol egy névtér közvetlenül elérhető.  A "közvetlenül elérhető" itt azt jelenti, hogy egy névre való minősítetlen hivatkozás megpróbálja megtalálni a nevet a névtérben.</p>
+<p>Bár a hatóköröket statikusan határozzuk meg, dinamikusan használjuk őket. A végrehajtás során bármikor van 3-4 olyan beágyazott hatókör, amelyek névterei közvetlenül elérhetőek:</p>
+<ul class="simple">
+<li><p>a legbelső hatókör, amelyet először keresünk, tartalmazza a helyi neveket.</p></li>
+<li><p>a legközelebbi bezáró hatókörrel kezdődően a legközelebbi bezáró hatókörrel kezdődően keresett, nem lokális, de nem globális neveket is tartalmazó függvények hatókörei.</p></li>
+<li><p>az utolsó előtti hatókör az aktuális modul globális neveit tartalmazza.</p></li>
+<li><p>a legkülső (utoljára keresett) hatókör a beépített neveket tartalmazó névtér.</p></li>
+</ul>
+<p>Ha egy név globálisnak van deklarálva, akkor minden hivatkozás és értékadás közvetlenül a modul globális neveit tartalmazó utolsó előtti hatókörbe megy.  A legbelső hatókörön kívül található változók újrakötéséhez a <a class="reference internal" href="../reference/simple_stmts.html#nonlocal"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">nonlocal</span></code></a> utasítás használható; ha nem nonlocal kulcsszóként deklarálták, akkor ezek a változók csak olvashatóak (ha egy ilyen változóra írni próbálunk, akkor egyszerűen egy új lokális <em>változó</em> létrehozása történik a legbelső hatókörben, az azonos nevű külső változó változatlanul marad).</p>
+<p>Általában a helyi hatókör az aktuális függvény (szövegesen) helyi nevére hivatkozik.  A függvényeken kívül a helyi hatókör ugyanarra a névtérre hivatkozik, mint a globális hatókör: a modul névterére. Az osztálydefiníciók még egy másik névteret helyeznek el a helyi hatókörben.</p>
+<p>Fontos tudatosítani, hogy a hatókörök szövegesen kerülnek meghatározásra: egy modulban definiált függvény globális hatókörét az adott modul névtere jelenti, függetlenül attól, hogy a függvényt honnan vagy milyen aliasszal hívjuk.  Másrészt a tényleges névkeresés dinamikusan, futásidőben történik - a nyelvi definíció azonban a statikus névfeloldás irányába fejlődik, "fordítási" időben, tehát ne hagyatkozzunk a dinamikus névfeloldásra!  (Valójában a lokális változókat már statikusan határozzák meg.</p>
+<p>A Python egy különleges sajátossága, hogy - ha nincs <a class="reference internal" href="../reference/simple_stmts.html#global"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">global</span></code></a> vagy <a class="reference internal" href="../reference/simple_stmts.html#nonlocal"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">nonlocal</span></code></a>
+utasítás van érvényben - a nevekhez való hozzárendelések mindig a legbelső hatókörbe kerülnek. A hozzárendelések nem másolnak adatokat - csak neveket kötnek objektumokhoz.  Ugyanez igaz a törlésekre is: az utasítás <code class="docutils literal notranslate" translate="no"><span class="pre">del</span> <span class="pre">x</span></code> eltávolítja a kötést a <code class="docutils literal notranslate" translate="no"><span class="pre">x</span></code> a helyi hatókör által hivatkozott névtérből.  Valójában minden olyan művelet, amely új neveket vezet be, a helyi hatóköröket használja: különösen, <a class="reference internal" href="../reference/simple_stmts.html#import"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">import</span></code></a> utasítások és függvénydefiníciók kötik a modul vagy függvény nevét a helyi hatókörben.</p>
+<p>A <a class="reference internal" href="../reference/simple_stmts.html#global"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">global</span></code></a> utasítás használható annak jelzésére, hogy bizonyos változók a globális hatókörben élnek, és ott kell őket újrakötni; a<a class="reference internal" href="../reference/simple_stmts.html#nonlocal"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">nonlocal</span></code></a> utasítás azt jelzi, hogy bizonyos változók egy körülvevő hatókörben élnek, és ott kell visszahivatkozni őket.</p>
+<section id="scopes-and-namespaces-example">
+<span id="tut-scopeexample"></span><h3><span class="section-number">9.2.1. </span>Hatókörök és névtér<a class="headerlink" href="#scopes-and-namespaces-example" title="Link to this heading">példa¶</a></h3>
+<p>Ez a példa azt mutatja be, hogy hogyan hivatkozhatunk a különböző hatókörökre és névterekre, és hogyan <a class="reference internal" href="../reference/simple_stmts.html#global"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">global</span></code></a> és <a class="reference internal" href="../reference/simple_stmts.html#nonlocal"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">nonlocal</span></code></a> befolyásolják a változók kötését:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">def</span><span class="w"> </span><span class="nf">scope_test</span><span class="p">():</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">do_local</span><span class="p">():</span>
+        <span class="n">spam</span> <span class="o">=</span> <span class="s2">"local spam"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">do_nonlocal</span><span class="p">():</span>
+        <span class="k">nonlocal</span> <span class="n">spam</span>
+        <span class="n">spam</span> <span class="o">=</span> <span class="s2">"nonlocal spam"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">do_global</span><span class="p">():</span>
+        <span class="k">global</span> <span class="n">spam</span>
+        <span class="n">spam</span> <span class="o">=</span> <span class="s2">"global spam"</span>
+
+    <span class="n">spam</span> <span class="o">=</span> <span class="s2">"test spam"</span>
+    <span class="n">do_local</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"After local assignment:"</span><span class="p">,</span> <span class="n">spam</span><span class="p">)</span>
+    <span class="n">do_nonlocal</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"After nonlocal assignment:"</span><span class="p">,</span> <span class="n">spam</span><span class="p">)</span>
+    <span class="n">do_global</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"After global assignment:"</span><span class="p">,</span> <span class="n">spam</span><span class="p">)</span>
+
+<span class="n">scope_test</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"In global scope:"</span><span class="p">,</span> <span class="n">spam</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A példakód kimenete a következő:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre translate="no"><span></span>After local assignment: test spam
+After nonlocal assignment: nonlocal spam
+After global assignment: nonlocal spam
+In global scope: global spam
+</pre></div>
+</div>
+<p>Figyelje meg, hogy a <em>helyi értékadás</em> (ami alapértelmezett) nem változtatta meg <em>a</em> scope_test <em>spam kötését</em>.  A <a class="reference internal" href="../reference/simple_stmts.html#nonlocal"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">nonlocal</span></code></a> értékadás megváltoztatta <em>a scope_test</em> spam kötését, és <em>a</em><a class="reference internal" href="../reference/simple_stmts.html#global"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">global</span></code></a> Értékadás megváltoztatta a modul szintű kötést.</p>
+<p>Azt is láthatjuk, hogy <em>a spamnek</em> nem volt korábbi kötése <em>a</em> <a class="reference internal" href="../reference/simple_stmts.html#global"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">global</span></code></a> értékadás.</p>
+</section>
+</section>
+<section id="a-first-look-at-classes">
+<span id="tut-firstclasses"></span><h2><span class="section-number">9.3. </span>Az<a class="headerlink" href="#a-first-look-at-classes" title="Link to this heading">osztályok¶</a> első pillantása</h2>
+<p>Az osztályok bevezetnek egy kis új szintaxist, három új objektumtípust és néhány új szemantikát.</p>
+<section id="class-definition-syntax">
+<span id="tut-classdefinition"></span><h3><span class="section-number">9.3.1. </span>Osztálydefiníciós<a class="headerlink" href="#class-definition-syntax" title="Link to this heading">szintaxis¶</a></h3>
+<p>Az osztálydefiníció legegyszerűbb formája így néz ki:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ClassName</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">statement</span><span class="o">-</span><span class="mi">1</span><span class="o">&gt;</span>
+    <span class="o">.</span>
+    <span class="o">.</span>
+    <span class="o">.</span>
+    <span class="o">&lt;</span><span class="n">statement</span><span class="o">-</span><span class="n">N</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>Az osztálydefiníciók, akárcsak a függvénydefiníciók (<a class="reference internal" href="../reference/compound_stmts.html#def"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">def</span></code></a> utasítások) is), mielőtt bármilyen hatásuk lenne, végre kell hajtani őket.  Elképzelhető, hogy egy osztálydefiníciót egy ágban helyezhetünk el egy <a class="reference internal" href="../reference/compound_stmts.html#if"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">if</span></code></a> utasításban, vagy egy függvényen belül).</p>
+<p>A gyakorlatban az osztálydefiníción belüli utasítások általában függvénydefiníciók lesznek, de más utasítások is megengedettek, és néha hasznosak - erre később még visszatérünk.  Az osztályon belüli függvények általában sajátos argumentumlistával rendelkeznek, amit a metódusok hívási konvenciói diktálnak - ezt is később fogjuk elmagyarázni.</p>
+<p>Amikor egy osztálydefiníciót adunk meg, egy új névtért hozunk létre, és azt használjuk helyi hatókörként - így a lokális változókhoz való minden értékadás ebbe az új névtérbe kerül.  Különösen a függvények definíciói kötik ide az új függvény nevét.</p>
+<p>Amikor egy osztálydefiníciót normálisan (a végén keresztül) elhagyunk, egy osztályobjektum <em>jön létre.</em> Ez alapvetően egy burkolat az osztálydefiníció által létrehozott névtér tartalma körül; az osztályobjektumokról a következő szakaszban többet fogunk megtudni.  Az eredeti helyi hatókör (az osztálydefiníció beírása előtt érvényben lévő) visszaáll, és az osztályobjektum itt az osztálydefiníció fejlécében megadott osztálynévhez kötődik (<code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">ClassName</span></code> a példában).</p>
+</section>
+<section id="class-objects">
+<span id="tut-classobjects"></span><h3><span class="section-number">9.3.2. </span>Osztályobjektumok<a class="headerlink" href="#class-objects" title="Link to this heading">¶</a></h3>
+<p>Az osztályok kétféle műveletet támogatnak: az attribútumokra való hivatkozást és a példányosítást.</p>
+<p><em>Az attribútumhivatkozások</em> a Pythonban minden attribútumhivatkozásra használt szabványos szintaxist <em>használják</em>: <code class="docutils literal notranslate" translate="no"><span class="pre">obj.name</span></code>.  Az érvényes attribútumnevek mindazok a nevek, amelyek az osztály névtérében voltak az osztályobjektum létrehozásakor.  Tehát, ha az osztály definíciója így nézne ki:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">class</span><span class="w"> </span><span class="nc">MyClass</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A simple example class"""</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="mi">12345</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s1">'hello world'</span>
+</pre></div>
+</div>
+<p>akkor <code class="docutils literal notranslate" translate="no"><span class="pre">MyClass.i</span></code> és <code class="docutils literal notranslate" translate="no"><span class="pre">MyClass.f</span></code> érvényes attribútumhivatkozások, amelyek egy egész számot, illetve egy függvényobjektumot adnak vissza. Az osztály attribútumai is hozzárendelhetők, így megváltoztathatjuk a <code class="docutils literal notranslate" translate="no"><span class="pre">MyClass.i</span></code> értékadással változtathatjuk meg.<a class="reference internal" href="../reference/datamodel.html#type.__doc__" title="type.__doc__"><code class="xref py py-attr docutils literal notranslate" translate="no"><span class="pre">__doc__</span></code></a> szintén érvényes attribútum, amely az osztályhoz tartozó doksistringet adja vissza: <code class="docutils literal notranslate" translate="no"><span class="pre">"A</span> <span class="pre">simple</span> <span class="pre">example</span> <span class="pre">class"</span></code>.</p>
+<p>Az osztályok <em>példányosítása</em> függvényjelölést <em>használ</em>.  Tegyünk úgy, mintha az osztályobjektum egy paraméter nélküli függvény lenne, amely az osztály egy új példányát adja vissza. Például (a fenti osztályt feltételezve):</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">x</span> <span class="o">=</span> <span class="n">MyClass</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>létrehozza <em>az</em> osztály egy új <em>példányát</em>, és ezt az objektumot hozzárendeli a lokális változóhoz. <code class="docutils literal notranslate" translate="no"><span class="pre">x</span></code>.</p>
+<p>A példányosítási művelet ("hívás" az osztályobjektumra) egy üres objektumot hoz létre. Sok osztály szeret olyan objektumokat létrehozni, amelyek példányai egy adott kezdeti állapotra vannak szabva. Ezért egy osztály definiálhat egy speciális metódust<a class="reference internal" href="../reference/datamodel.html#object.__init__" title="object.__init__"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">__init__()</span></code></a>, például így:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="p">[]</span>
+</pre></div>
+</div>
+<p>Amikor egy osztály definiál egy <a class="reference internal" href="../reference/datamodel.html#object.__init__" title="object.__init__"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">__init__()</span></code></a> metódust, az osztály példányosítása automatikusan meghívja a <code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">__init__()</span></code> az újonnan létrehozott osztály példányra.  Tehát ebben a példában egy új, inicializált példányt a következő módon kaphatunk:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">x</span> <span class="o">=</span> <span class="n">MyClass</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Természetesen a <a class="reference internal" href="../reference/datamodel.html#object.__init__" title="object.__init__"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">__init__()</span></code></a> metódusnak lehetnek argumentumai a nagyobb rugalmasság érdekében.  Ebben az esetben az osztályinsztanciáló operátornak megadott argumentumokat a <code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">__init__()</span></code>.  Például,</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">Complex</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">realpart</span><span class="p">,</span> <span class="n">imagpart</span><span class="p">):</span>
+<span class="gp">... </span>        <span class="bp">self</span><span class="o">.</span><span class="n">r</span> <span class="o">=</span> <span class="n">realpart</span>
+<span class="gp">... </span>        <span class="bp">self</span><span class="o">.</span><span class="n">i</span> <span class="o">=</span> <span class="n">imagpart</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">Complex</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">4.5</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="o">.</span><span class="n">r</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">i</span>
+<span class="go">(3.0, -4.5)</span>
+</pre></div>
+</div>
+</section>
+<section id="instance-objects">
+<span id="tut-instanceobjects"></span><h3><span class="section-number">9.3.3. </span>Instance<a class="headerlink" href="#instance-objects" title="Link to this heading">Objects¶</a></h3>
+<p>Most mit tehetünk a példányobjektumokkal?  A példányok által megértett egyetlen művelet az attribútumhivatkozás.  Kétféle érvényes attribútumnév létezik: adatattribútumok és metódusok.</p>
+<p><em>Az adatattribútumok</em> a Smalltalkban a "példányváltozóknak", a C++-ban pedig az "adattagoknak" <em>felelnek meg</em>.  Az adatattribútumokat nem kell deklarálni; a lokális változóhoz hasonlóan ezek is akkor jönnek létre, amikor először kapják meg az értékadásukat.  Például, ha<code class="docutils literal notranslate" translate="no"><span class="pre">x</span></code> a példány a <code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">MyClass</span></code> a fentiekben létrehozott érték, a következő kódrészlet kiírja az értéket <code class="docutils literal notranslate" translate="no"><span class="pre">16</span></code>, anélkül, hogy nyomot hagyna:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">x</span><span class="o">.</span><span class="n">counter</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="k">while</span> <span class="n">x</span><span class="o">.</span><span class="n">counter</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span>
+    <span class="n">x</span><span class="o">.</span><span class="n">counter</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">counter</span> <span class="o">*</span> <span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">counter</span><span class="p">)</span>
+<span class="k">del</span> <span class="n">x</span><span class="o">.</span><span class="n">counter</span>
+</pre></div>
+</div>
+<p>A másik fajta példányattribútum-hivatkozás egy <em>metódus.</em> A metódus egy olyan függvény, amely egy objektumhoz "tartozik".</p>
+<p id="index-0">Egy példányobjektum érvényes metódusnevei az osztályától függnek.  Definíció szerint egy osztály minden attribútuma, amely függvényobjektum, meghatározza a példányainak megfelelő metódusait.  Tehát a példánkban, <code class="docutils literal notranslate" translate="no"><span class="pre">x.f</span></code> egy érvényes metódushivatkozás, mivel <code class="docutils literal notranslate" translate="no"><span class="pre">MyClass.f</span></code> egy függvény, de <code class="docutils literal notranslate" translate="no"><span class="pre">x.i</span></code> nem az, mivel<code class="docutils literal notranslate" translate="no"><span class="pre">MyClass.i</span></code> nem az.  De <code class="docutils literal notranslate" translate="no"><span class="pre">x.f</span></code> nem ugyanaz, mint <code class="docutils literal notranslate" translate="no"><span class="pre">MyClass.f</span></code> - ez <em>egy metódusobjektum</em>, nem pedig egy függvényobjektum.</p>
+</section>
+<section id="method-objects">
+<span id="tut-methodobjects"></span><h3><span class="section-number">9.3.4. </span>M<a class="headerlink" href="#method-objects" title="Link to this heading">ó</a>dszerobjektumok</h3>
+<p>Általában egy metódust közvetlenül a kötés után hívunk meg:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">x</span><span class="o">.</span><span class="n">f</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Ha <code class="docutils literal notranslate" translate="no"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">MyClass()</span></code>, mint fentebb, ez a sztringet fogja visszaadni <code class="docutils literal notranslate" translate="no"><span class="pre">'hello</span> <span class="pre">world'</span></code>Azonban nem szükséges egy metódust azonnal meghívni: <code class="docutils literal notranslate" translate="no"><span class="pre">x.f</span></code> egy metódusobjektum, és el lehet tárolni, és később meg lehet hívni.  Például:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">xf</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">f</span>
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">xf</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>folytatja a nyomtatást <code class="docutils literal notranslate" translate="no"><span class="pre">hello</span> <span class="pre">world</span></code> az idő végéig.</p>
+<p>Mi történik pontosan egy metódus hívásakor?  Talán észrevetted, hogy<code class="docutils literal notranslate" translate="no"><span class="pre">x.f()</span></code> argumentum nélkül lett meghívva, annak ellenére, hogy a függvény definíciója a <code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">f()</span></code> megadja az argumentumot.  Mi történt az argumentummal? Bizonyára a Python kivétel dobása, ha egy argumentumot igénylő függvényt argumentum nélkül hívjuk meg - még akkor is, ha az argumentumot valójában nem használjuk...</p>
+<p>Tulajdonképpen már kitalálhattad a választ: a metódusok különlegessége, hogy a példányobjektumot a függvény első argumentumaként adjuk át.  Példánkban a hívás <code class="docutils literal notranslate" translate="no"><span class="pre">x.f()</span></code> pontosan megegyezik a <code class="docutils literal notranslate" translate="no"><span class="pre">MyClass.f(x)</span></code>.  Általában egy metódus hívása egy n <em>argumentumból</em> álló listával egyenértékű a megfelelő függvény hívásával egy olyan argumentumlistával, amelyet a metódus példányobjektumának az első argumentum előtti beillesztésével hozunk létre.</p>
+<p>Általában a metódusok a következőképpen működnek.  Ha egy példány nem adat attribútumára hivatkozunk, akkor a példány osztályát keressük. Ha a név egy érvényes osztály attribútumot jelöl, amely egy függvényobjektum, akkor mind a példányobjektumra, mind a függvényobjektumra való hivatkozásokat egy metódusobjektumba csomagoljuk.  Amikor a metódusobjektumot egy argumentumlistával hívjuk meg, a példányobjektumból és az argumentumlistából egy új argumentumlista jön létre, és a függvényobjektumot ezzel az új argumentumlistával hívjuk meg.</p>
+</section>
+<section id="class-and-instance-variables">
+<span id="tut-class-and-instance-variables"></span><h3><span class="section-number">9.3.5. </span>Osztály- és példány<a class="headerlink" href="#class-and-instance-variables" title="Link to this heading">változók</a></h3>
+<p>Általánosságban elmondható, hogy a példányváltozók az egyes példányok egyedi adataihoz, az osztályváltozók pedig az osztály összes példánya által közösen használt attribútumokhoz és metódusokhoz tartoznak:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Dog</span><span class="p">:</span>
+
+    <span class="n">kind</span> <span class="o">=</span> <span class="s1">'canine'</span>         <span class="c1"># class variable shared by all instances</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>    <span class="c1"># instance variable unique to each instance</span>
+
+<span class="o">&gt;&gt;&gt;</span> <span class="n">d</span> <span class="o">=</span> <span class="n">Dog</span><span class="p">(</span><span class="s1">'Fido'</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Dog</span><span class="p">(</span><span class="s1">'Buddy'</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">d</span><span class="o">.</span><span class="n">kind</span>                  <span class="c1"># shared by all dogs</span>
+<span class="s1">'canine'</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">e</span><span class="o">.</span><span class="n">kind</span>                  <span class="c1"># shared by all dogs</span>
+<span class="s1">'canine'</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">d</span><span class="o">.</span><span class="n">name</span>                  <span class="c1"># unique to d</span>
+<span class="s1">'Fido'</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">e</span><span class="o">.</span><span class="n">name</span>                  <span class="c1"># unique to e</span>
+<span class="s1">'Buddy'</span>
+</pre></div>
+</div>
+<p>Amint azt az Egy <a class="reference internal" href="#tut-object"><span class="std std-ref">szó a nevekről és az objektumokról című</span></a> fejezetben tárgyaltuk <a class="reference internal" href="#tut-object"><span class="std std-ref">,</span></a> a megosztott adatoknak esetleg meglepő hatásai lehetnek <a class="reference internal" href="../glossary.html#term-mutable"><span class="xref std std-term">a változtatható objektumok</span></a>, például listák és szótárak bevonásával. Például <em>a következő kódban szereplő</em> trükkel listát nem szabadna osztályváltozóként használni, mert csak egyetlen listát osztana meg az összes Dog példány <em>:</em></p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Dog</span><span class="p">:</span>
+
+    <span class="n">tricks</span> <span class="o">=</span> <span class="p">[]</span>             <span class="c1"># mistaken use of a class variable</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_trick</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trick</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tricks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">trick</span><span class="p">)</span>
+
+<span class="o">&gt;&gt;&gt;</span> <span class="n">d</span> <span class="o">=</span> <span class="n">Dog</span><span class="p">(</span><span class="s1">'Fido'</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Dog</span><span class="p">(</span><span class="s1">'Buddy'</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">d</span><span class="o">.</span><span class="n">add_trick</span><span class="p">(</span><span class="s1">'roll over'</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">e</span><span class="o">.</span><span class="n">add_trick</span><span class="p">(</span><span class="s1">'play dead'</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">d</span><span class="o">.</span><span class="n">tricks</span>                <span class="c1"># unexpectedly shared by all dogs</span>
+<span class="p">[</span><span class="s1">'roll over'</span><span class="p">,</span> <span class="s1">'play dead'</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Az osztály helyes kialakításának ehelyett egy példányváltozót kellene használnia:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Dog</span><span class="p">:</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tricks</span> <span class="o">=</span> <span class="p">[]</span>    <span class="c1"># creates a new empty list for each dog</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_trick</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trick</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tricks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">trick</span><span class="p">)</span>
+
+<span class="o">&gt;&gt;&gt;</span> <span class="n">d</span> <span class="o">=</span> <span class="n">Dog</span><span class="p">(</span><span class="s1">'Fido'</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Dog</span><span class="p">(</span><span class="s1">'Buddy'</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">d</span><span class="o">.</span><span class="n">add_trick</span><span class="p">(</span><span class="s1">'roll over'</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">e</span><span class="o">.</span><span class="n">add_trick</span><span class="p">(</span><span class="s1">'play dead'</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">d</span><span class="o">.</span><span class="n">tricks</span>
+<span class="p">[</span><span class="s1">'roll over'</span><span class="p">]</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">e</span><span class="o">.</span><span class="n">tricks</span>
+<span class="p">[</span><span class="s1">'play dead'</span><span class="p">]</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="random-remarks">
+<span id="tut-remarks"></span><h2><span class="section-number">9.4. </span>Véletlenszerű<a class="headerlink" href="#random-remarks" title="Link to this heading">megjegyzések¶</a></h2>
+<p>Ha ugyanaz az attribútumnév egy példányban és egy osztályban is előfordul, akkor az attribútumkeresés a példányt részesíti előnyben:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">Warehouse</span><span class="p">:</span>
+<span class="gp">... </span>   <span class="n">purpose</span> <span class="o">=</span> <span class="s1">'storage'</span>
+<span class="gp">... </span>   <span class="n">region</span> <span class="o">=</span> <span class="s1">'west'</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">w1</span> <span class="o">=</span> <span class="n">Warehouse</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">w1</span><span class="o">.</span><span class="n">purpose</span><span class="p">,</span> <span class="n">w1</span><span class="o">.</span><span class="n">region</span><span class="p">)</span>
+<span class="go">storage west</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">w2</span> <span class="o">=</span> <span class="n">Warehouse</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">w2</span><span class="o">.</span><span class="n">region</span> <span class="o">=</span> <span class="s1">'east'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">w2</span><span class="o">.</span><span class="n">purpose</span><span class="p">,</span> <span class="n">w2</span><span class="o">.</span><span class="n">region</span><span class="p">)</span>
+<span class="go">storage east</span>
+</pre></div>
+</div>
+<p>Az adatattribútumokra a metódusok és az objektum egyszerű felhasználói ("kliensek") is hivatkozhatnak.  Más szóval az osztályok nem használhatók tiszta absztrakt adattípusok megvalósítására.  Valójában a Pythonban semmi sem teszi lehetővé az adatok elrejtésének kikényszerítését - minden a konvención alapul.  (Másrészt a C nyelven írt Python implementáció teljesen elrejtheti a megvalósítás részleteit, és szükség esetén szabályozhatja az objektumhoz való hozzáférést; ezt a Python C nyelven írt kiterjesztései használhatják.</p>
+<p>Az ügyfeleknek óvatosan kell használniuk az adatattribútumokat - az ügyfelek az adatattribútumok megbélyegzésével összezavarhatják a metódusok által fenntartott invariánsokat.  Megjegyzendő, hogy az ügyfelek saját adatattribútumokat adhatnak hozzá egy példányobjektumhoz anélkül, hogy ez befolyásolná a metódusok érvényességét, amíg a névkonfliktusok elkerülhetők - itt is a névadási konvenció sok fejfájástól kímélhet meg.</p>
+<p>Nincs rövidítés az adatattribútumokra (vagy más metódusokra!) való hivatkozásra a metódusokon belül.  Úgy találom, hogy ez valójában növeli a metódusok olvashatóságát: nincs esély arra, hogy egy metóduson átnézve összekeverjük a lokális változókat és a példányváltozókat.</p>
+<p>Gyakran előfordul, hogy egy metódus első argumentumát a <code class="docutils literal notranslate" translate="no"><span class="pre">self</span></code>.  Ez nem más, mint egy konvenció: a név <code class="docutils literal notranslate" translate="no"><span class="pre">self</span></code> névnek egyáltalán nincs különleges jelentése a Python számára.  Vegyük azonban figyelembe, hogy ha nem követjük ezt a konvenciót, akkor a kódunk kevésbé lesz olvasható más Python-programozók számára, és az is elképzelhető, hogy<em>egy</em> osztályböngésző<em>programot írunk</em>, amely ilyen konvencióra támaszkodik.</p>
+<p>Minden olyan függvényobjektum, amely egy osztály attribútuma, egy metódust definiál az adott osztály példányai számára.  Nem szükséges, hogy a függvénydefiníció szövegesen az osztálydefinícióba legyen zárva: az is rendben van, ha egy függvényobjektumot az osztály egy lokális változóhoz értékadjuk.  Például:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="c1"># Function defined outside the class</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">f1</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="o">+</span><span class="n">y</span><span class="p">)</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">C</span><span class="p">:</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">f1</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">g</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s1">'hello world'</span>
+
+    <span class="n">h</span> <span class="o">=</span> <span class="n">g</span>
+</pre></div>
+</div>
+<p>Most <code class="docutils literal notranslate" translate="no"><span class="pre">f</span></code>, <code class="docutils literal notranslate" translate="no"><span class="pre">g</span></code> és <code class="docutils literal notranslate" translate="no"><span class="pre">h</span></code> mind az osztály attribútumai <code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">C</span></code> objektumokra utaló attribútumok, és következésképpen ezek mind a<code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">C</span></code> - <code class="docutils literal notranslate" translate="no"><span class="pre">h</span></code> amelyek pontosan egyenértékűek a <code class="docutils literal notranslate" translate="no"><span class="pre">g</span></code>.  Vegyük észre, hogy ez a gyakorlat általában csak arra szolgál, hogy összezavarja a program olvasóját.</p>
+<p>A metódusok más metódusokat hívhatnak meg a metódus attribútumok használatával a <code class="docutils literal notranslate" translate="no"><span class="pre">self</span></code>
+argumentum:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Bag</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">addtwice</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A metódusok ugyanúgy hivatkozhatnak globális nevekre, mint a közönséges függvények.  A metódushoz tartozó globális hatókör a metódus definícióját tartalmazó modul.  (Egy osztály soha nem használható globális hatókörként.) Bár ritkán találkozunk jó okkal arra, hogy globális adatokat használjunk egy metódusban, a globális hatókörnek számos legitim felhasználási módja van: egyrészt a globális hatókörbe importált függvényeket és modulokat használhatják a metódusok, valamint a benne definiált függvényeket és osztályokat.  Általában a metódust tartalmazó osztály maga is ebben a globális hatókörben van definiálva, és a következő részben találunk néhány jó okot, amiért egy metódus a saját osztályára akar hivatkozni.</p>
+<p>Minden érték egy objektum, és ezért van egy osztálya <em>(más</em> néven típusa). Ezt <em>tároljuk</em>, mint <code class="docutils literal notranslate" translate="no"><span class="pre">object.__class__</span></code>.</p>
+</section>
+<section id="inheritance">
+<span id="tut-inheritance"></span><h2><span class="section-number">9.5. </span><a class="headerlink" href="#inheritance" title="Link to this heading">Öröklődés¶</a></h2>
+<p>Természetesen egy nyelvi funkció nem lenne méltó az "osztály" névre az öröklődés támogatása nélkül.  A származtatott osztály definíciójának szintaxisa így néz ki:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">class</span><span class="w"> </span><span class="nc">DerivedClassName</span><span class="p">(</span><span class="n">BaseClassName</span><span class="p">):</span>
+    <span class="o">&lt;</span><span class="n">statement</span><span class="o">-</span><span class="mi">1</span><span class="o">&gt;</span>
+    <span class="o">.</span>
+    <span class="o">.</span>
+    <span class="o">.</span>
+    <span class="o">&lt;</span><span class="n">statement</span><span class="o">-</span><span class="n">N</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>A név <code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">BaseClassName</span></code> névtérben kell definiálni, amely a származtatott osztály definícióját tartalmazó hatókörből elérhető.  Az ősosztály neve helyett más tetszőleges kifejezések is megengedettek.  Ez hasznos lehet például akkor, ha az ősosztály egy másik modulban van definiálva:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">class</span><span class="w"> </span><span class="nc">DerivedClassName</span><span class="p">(</span><span class="n">modname</span><span class="o">.</span><span class="n">BaseClassName</span><span class="p">):</span>
+</pre></div>
+</div>
+<p>A származtatott osztály definíciójának végrehajtása ugyanúgy történik, mint az ősosztályé. Az osztályobjektum létrehozásakor az ősosztályra emlékezünk.  Ez az attribútumhivatkozások feloldására szolgál: ha egy kért attribútum nem található az osztályban, a keresés az ősosztályban folytatódik.  Ezt a szabályt rekurzívan alkalmazzuk, ha maga az ősosztály is egy másik osztályból származik.</p>
+<p>A származtatott osztályok példányosításában nincs semmi különös:<code class="docutils literal notranslate" translate="no"><span class="pre">DerivedClassName()</span></code> Az osztály egy új példányát hozza létre.  A metódusok feloldása a következőképpen történik: a megfelelő osztályattribútumot keressük, szükség esetén az ősosztályok láncolatán lefelé haladva, és a metódusok feloldása érvényes, ha ez függvényobjektumot eredményez.</p>
+<p>A származtatott osztályok felülbírálhatják az alaposztályaik metódusait.  Mivel a metódusok nem rendelkeznek különleges jogosultságokkal, amikor ugyanazon objektum más metódusait hívják, egy ősosztály metódusa, amely egy másik, ugyanabban az ősosztályban definiált metódust hív, végül egy származtatott osztály metódusát hívhatja, amely felülírja azt.  (C++ programozóknak: a Pythonban minden metódus gyakorlatilag <code class="docutils literal notranslate" translate="no"><span class="pre">virtual</span></code>.)</p>
+<p>Egy származtatott osztályban a felülbíráló metódus valójában inkább bővíteni akarja az azonos nevű bázisosztály metódust, mint egyszerűen helyettesíteni. Van egy egyszerű módja az ősosztály metódusának közvetlen meghívásának: egyszerűen hívjuk meg a <code class="docutils literal notranslate" translate="no"><span class="pre">BaseClassName.methodname(self,</span>
+<span class="pre">arguments)</span></code>.  Ez esetenként az ügyfelek számára is hasznos lehet.  (Megjegyzendő, hogy ez csak akkor működik, ha az ősosztály elérhető mint <code class="docutils literal notranslate" translate="no"><span class="pre">BaseClassName</span></code> a globális hatókörben.)</p>
+<p>A Pythonban két beépített függvény működik az öröklődéssel:</p>
+<ul class="simple">
+<li><p>A  használata <a class="reference internal" href="../library/functions.html#isinstance" title="isinstance"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">isinstance()</span></code></a> a példány típusának ellenőrzéséhez: <code class="docutils literal notranslate" translate="no"><span class="pre">isinstance(obj,</span> <span class="pre">int)</span></code>
+lesz <code class="docutils literal notranslate" translate="no"><span class="pre">True</span></code> csak akkor, ha <code class="docutils literal notranslate" translate="no"><span class="pre">obj.__class__</span></code> a <a class="reference internal" href="../library/functions.html#int" title="int"><code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">int</span></code></a> vagy valamilyen, a <a class="reference internal" href="../library/functions.html#int" title="int"><code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">int</span></code></a>.</p></li>
+<li><p>Használja a <a class="reference internal" href="../library/functions.html#issubclass" title="issubclass"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">issubclass()</span></code></a> az osztály öröklődés ellenőrzésére: <code class="docutils literal notranslate" translate="no"><span class="pre">issubclass(bool,</span> <span class="pre">int)</span></code>
+is <code class="docutils literal notranslate" translate="no"><span class="pre">True</span></code> mivel <a class="reference internal" href="../library/functions.html#bool" title="bool"><code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">bool</span></code></a> alosztálya a <a class="reference internal" href="../library/functions.html#int" title="int"><code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">int</span></code></a>.  Azonban,<code class="docutils literal notranslate" translate="no"><span class="pre">issubclass(float,</span> <span class="pre">int)</span></code> a <code class="docutils literal notranslate" translate="no"><span class="pre">False</span></code> mivel <a class="reference internal" href="../library/functions.html#float" title="float"><code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">float</span></code></a> nem alosztálya a <a class="reference internal" href="../library/functions.html#int" title="int"><code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">int</span></code></a>.</p></li>
+</ul>
+<section id="multiple-inheritance">
+<span id="tut-multiple"></span><h3><span class="section-number">9.5.1. </span>Többszörös<a class="headerlink" href="#multiple-inheritance" title="Link to this heading">öröklődés</a></h3>
+<p>A Python támogatja a többszörös öröklődés egy formáját is.  Egy több ősosztályt tartalmazó osztály így néz ki:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">class</span><span class="w"> </span><span class="nc">DerivedClassName</span><span class="p">(</span><span class="n">Base1</span><span class="p">,</span> <span class="n">Base2</span><span class="p">,</span> <span class="n">Base3</span><span class="p">):</span>
+    <span class="o">&lt;</span><span class="n">statement</span><span class="o">-</span><span class="mi">1</span><span class="o">&gt;</span>
+    <span class="o">.</span>
+    <span class="o">.</span>
+    <span class="o">.</span>
+    <span class="o">&lt;</span><span class="n">statement</span><span class="o">-</span><span class="n">N</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>A legtöbb célra, a legegyszerűbb esetekben úgy gondolhatunk a szülő osztályból örökölt attribútumok keresésére, mint mélységben első, balról jobbra, nem keresve kétszer ugyanabban az osztályban, ahol átfedés van a hierarchiában. Így, ha egy attribútum nem található meg a következő osztályban <code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">DerivedClassName</span></code>nem található, akkor az osztályban <code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">Base1</span></code>, majd (rekurzív módon) az attribútum ősosztályaiban <code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">Base1</span></code>, és ha ott nem találták meg, akkor az osztályokban keresik meg <code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">Base2</span></code>, és így tovább.</p>
+<p>Valójában ez ennél valamivel összetettebb; a metódusfelbontás sorrendje dinamikusan változik, hogy támogassa a kooperatív hívásokat a <a class="reference internal" href="../library/functions.html#super" title="super"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">super()</span></code></a>.  Ez a megközelítés néhány más többszörös öröklődésű nyelvben call-next-method néven ismert, és erősebb, mint az egy öröklődésű nyelvekben található szuperhívás.</p>
+<p>A dinamikus sorrendre azért van szükség, mert a többszörös öröklődés minden esete egy vagy több gyémántkapcsolatot mutat (ahol legalább az egyik szülő osztály több úton is elérhető a legalsó osztályból).  Például minden osztály örököl a <a class="reference internal" href="../library/functions.html#object" title="object"><code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">object</span></code></a>, így a többszörös öröklődés bármelyik esete egynél több elérési útot biztosít az osztályok eléréséhez. <a class="reference internal" href="../library/functions.html#object" title="object"><code class="xref py py-class docutils literal notranslate" translate="no"><span class="pre">object</span></code></a>.  Annak érdekében, hogy az ősosztályokat ne lehessen többször elérni, a dinamikus algoritmus úgy linearizálja a keresési sorrendet, hogy az egyes osztályokban megadott balról jobbra sorrend megmaradjon, minden szülő osztály csak egyszer legyen meghívva, és monoton legyen (ami azt jelenti, hogy egy osztály alosztályozható anélkül, hogy a szülei elsőbbségi sorrendjét befolyásolná). Ezek a tulajdonságok együttesen lehetővé teszik megbízható és bővíthető osztályok tervezését többszörös örökléssel.  További részletekért lásd: A<a class="reference internal" href="../howto/mro.html#python-2-3-mro"><span class="std std-ref">Python 2.3 metódusfelbontási sorrend.</span></a></p>
+</section>
+</section>
+<section id="private-variables">
+<span id="tut-private"></span><h2><span class="section-number">9.6. </span>Privát<a class="headerlink" href="#private-variables" title="Link to this heading">változók¶</a></h2>
+<p>"Privát" példányváltozók, amelyekhez csak az objektumon belülről lehet hozzáférni, nem léteznek a Pythonban.  Van azonban egy konvenció, amelyet a legtöbb Python kód követ: egy aláhúzással előtagolt név (pl. <code class="docutils literal notranslate" translate="no"><span class="pre">_spam</span></code>) az API nem nyilvános részeként kell kezelni (legyen az egy függvény, egy metódus vagy egy adattag).  Ezt implementációs részletnek kell tekinteni, és előzetes értesítés nélkül megváltoztatható.</p>
+<p id="index-1">Mivel az osztály-privát tagoknak van egy érvényes felhasználási módja (nevezetesen a nevek és az alosztályok által definiált nevek ütközésének elkerülése), korlátozottan támogatott egy ilyen mechanizmus, az úgynevezett névmangling.  Minden olyan azonosító, amely a<code class="docutils literal notranslate" translate="no"><span class="pre">__spam</span></code> (legalább két vezető aláhúzás, legfeljebb egy hátul lévő aláhúzás) szövegesen a következővel helyettesíti <code class="docutils literal notranslate" translate="no"><span class="pre">_classname__spam</span></code>, ahol <code class="docutils literal notranslate" translate="no"><span class="pre">classname</span></code> az aktuális osztály neve a vezető aláhúzás(ok) eltávolításával.  Ez az átalakítás az osztály azonosító szintaktikai helyétől függetlenül történik, amíg az osztály definíciójában szerepel.</p>
+<div class="admonition seealso">
+<p class="admonition-title">Lásd még</p>
+<p>A <a class="reference internal" href="../reference/expressions.html#private-name-mangling"><span class="std std-ref">privát névmángorlási</span></a>specifikációkat a részletekért és speciális esetekért.</p>
+</div>
+<p>A névmángorlás hasznos ahhoz, hogy az alosztályok az osztályon belüli metódushívások megszakítása nélkül felülbírálhassák a metódusokat.  Például:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Mapping</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">iterable</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">items_list</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__update</span><span class="p">(</span><span class="n">iterable</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">iterable</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">iterable</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">items_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+
+    <span class="n">__update</span> <span class="o">=</span> <span class="n">update</span>   <span class="c1"># private copy of original update() method</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MappingSubclass</span><span class="p">(</span><span class="n">Mapping</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">keys</span><span class="p">,</span> <span class="n">values</span><span class="p">):</span>
+        <span class="c1"># provides new signature for update()</span>
+        <span class="c1"># but does not break __init__()</span>
+        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">values</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">items_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A fenti példa akkor is működne, ha <code class="docutils literal notranslate" translate="no"><span class="pre">MappingSubclass</span></code> bevezetne egy<code class="docutils literal notranslate" translate="no"><span class="pre">__update</span></code> azonosítót használnánk, mivel azt a <code class="docutils literal notranslate" translate="no"><span class="pre">_Mapping__update</span></code> a<code class="docutils literal notranslate" translate="no"><span class="pre">Mapping</span></code> osztály és <code class="docutils literal notranslate" translate="no"><span class="pre">_MappingSubclass__update</span></code> a <code class="docutils literal notranslate" translate="no"><span class="pre">MappingSubclass</span></code>
+osztályban, illetve.</p>
+<p>Megjegyezzük, hogy az elkódolás szabályai leginkább a balesetek elkerülésére szolgálnak; továbbra is lehetséges, hogy hozzáférjünk vagy módosítsunk egy privátnak tekintett változót.  Ez speciális körülmények között, például a hibakeresőben még hasznos is lehet.</p>
+<p>Vegyük észre, hogy a <code class="docutils literal notranslate" translate="no"><span class="pre">exec()</span></code> vagy a <code class="docutils literal notranslate" translate="no"><span class="pre">eval()</span></code> nem tekinti a hívó osztály osztálynevét az aktuális osztálynak; ez hasonlóan hat, mint a <code class="docutils literal notranslate" translate="no"><span class="pre">global</span></code> utasításhoz, amelynek hatása szintén a byte-összekompilált kódra korlátozódik.  Ugyanez a korlátozás vonatkozik a<code class="docutils literal notranslate" translate="no"><span class="pre">getattr()</span></code>, <code class="docutils literal notranslate" translate="no"><span class="pre">setattr()</span></code> és a <code class="docutils literal notranslate" translate="no"><span class="pre">delattr()</span></code>, valamint a hivatkozásokra is, amikor a<code class="docutils literal notranslate" translate="no"><span class="pre">__dict__</span></code> közvetlenül.</p>
+</section>
+<section id="odds-and-ends">
+<span id="tut-odds"></span><h2><span class="section-number">9.7. </span>Esetlegességek<a class="headerlink" href="#odds-and-ends" title="Link to this heading">¶</a></h2>
+<p>Néha hasznos lehet egy, a Pascal "record"-hoz vagy a C "struct"-hoz hasonló adattípus, amely néhány megnevezett adatelemet foglal össze. Az idiomatikus megközelítés a <a class="reference internal" href="../library/dataclasses.html#module-dataclasses" title="dataclasses: Generate special methods on user-defined classes."><code class="xref py py-mod docutils literal notranslate" translate="no"><span class="pre">dataclasses</span></code></a> erre a célra:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Employee</span><span class="p">:</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">dept</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">salary</span><span class="p">:</span> <span class="nb">int</span>
+</pre></div>
+</div>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">john</span> <span class="o">=</span> <span class="n">Employee</span><span class="p">(</span><span class="s1">'john'</span><span class="p">,</span> <span class="s1">'computer lab'</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">john</span><span class="o">.</span><span class="n">dept</span>
+<span class="go">'computer lab'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">john</span><span class="o">.</span><span class="n">salary</span>
+<span class="go">1000</span>
+</pre></div>
+</div>
+<p>Egy olyan Python kódrészletnek, amely egy adott absztrakt adattípust vár el, gyakran átadható egy olyan osztály, amely ehelyett az adott adattípus metódusait emulálja.  Ha példányként tekintünk egy olyan függvényünkre, amely egy fájlobjektumból formáz valamilyen adatot, definiálhatunk egy osztályt, amelynek metódusai a következők. <a class="reference internal" href="../library/io.html#io.TextIOBase.read" title="io.TextIOBase.read"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">read()</span></code></a> és<a class="reference internal" href="../library/io.html#io.TextIOBase.readline" title="io.TextIOBase.readline"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">readline()</span></code></a> amely az adatokat egy sztring-pufferből szerzi be, és átadja azt argumentumként.</p>
+<p><a class="reference internal" href="../reference/datamodel.html#instance-methods"><span class="std std-ref">Az instance metódusobjektumok</span></a> attribútumokkal is <a class="reference internal" href="../reference/datamodel.html#instance-methods"><span class="std std-ref">rendelkeznek</span></a>:<a class="reference internal" href="../reference/datamodel.html#method.__self__" title="method.__self__"><code class="xref py py-attr docutils literal notranslate" translate="no"><span class="pre">m.__self__</span></code></a> az a példányobjektum a metódussal <code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">m()</span></code>, és <a class="reference internal" href="../reference/datamodel.html#method.__func__" title="method.__func__"><code class="xref py py-attr docutils literal notranslate" translate="no"><span class="pre">m.__func__</span></code></a> a metódusnak megfelelő <a class="reference internal" href="../reference/datamodel.html#user-defined-funcs"><span class="std std-ref">függvényobjektum</span></a>.</p>
+</section>
+<section id="iterators">
+<span id="tut-iterators"></span><h2><span class="section-number">9.8. </span><a class="headerlink" href="#iterators" title="Link to this heading">Iterátorok¶</a></h2>
+<p>Mostanra már valószínűleg észrevette, hogy a legtöbb konténerobjektumon át lehet lépkedni egy <a class="reference internal" href="../reference/compound_stmts.html#for"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">for</span></code></a> utasítás:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">{</span><span class="s1">'one'</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span> <span class="s1">'two'</span><span class="p">:</span><span class="mi">2</span><span class="p">}:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">char</span> <span class="ow">in</span> <span class="s2">"123"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">char</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"myfile.txt"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Ez a hozzáférési stílus világos, tömör és kényelmes.  Az iterátorok használata áthatja és egységesíti a Pythont.  A színfalak mögött a <a class="reference internal" href="../reference/compound_stmts.html#for"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">for</span></code></a> utasítás hívja a <a class="reference internal" href="../library/functions.html#iter" title="iter"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">iter()</span></code></a> a konténer objektumot.  A függvény egy iterátor objektumot ad vissza, amely meghatározza a metódust <a class="reference internal" href="../library/stdtypes.html#iterator.__next__" title="iterator.__next__"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">__next__()</span></code></a> amely a konténer elemeit egyenként éri el.  Amikor már nincs több elem,<a class="reference internal" href="../library/stdtypes.html#iterator.__next__" title="iterator.__next__"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">__next__()</span></code></a> egy <a class="reference internal" href="../library/exceptions.html#StopIteration" title="StopIteration"><code class="xref py py-exc docutils literal notranslate" translate="no"><span class="pre">StopIteration</span></code></a> kivételt, amely közli a<code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">for</span></code> ciklus befejezésére.  Meghívhatja a <a class="reference internal" href="../library/stdtypes.html#iterator.__next__" title="iterator.__next__"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">__next__()</span></code></a> metódust a <a class="reference internal" href="../library/functions.html#next" title="next"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">next()</span></code></a> beépített függvény; ez a példa bemutatja, hogyan működik az egész:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="s1">'abc'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">it</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">it</span>
+<span class="go">&lt;str_iterator object at 0x10c90e650&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">)</span>
+<span class="go">'a'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">)</span>
+<span class="go">'b'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">)</span>
+<span class="go">'c'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="w">    </span><span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">)</span>
+<span class="gr">StopIteration</span>
+</pre></div>
+</div>
+<p>Miután megismertük az iterátor protokoll mögötti mechanikát, könnyen hozzáadhatunk iterátor viselkedést az osztályokhoz.  Definiáljunk egy <a class="reference internal" href="../library/stdtypes.html#container.__iter__" title="container.__iter__"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">__iter__()</span></code></a> metódus, amely visszaad egy objektumot egy <a class="reference internal" href="../library/stdtypes.html#iterator.__next__" title="iterator.__next__"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">__next__()</span></code></a> metódus.  Ha az osztály definiálja a <code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">__next__()</span></code>, akkor <code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">__iter__()</span></code> egyszerűen visszaadhatja a <code class="docutils literal notranslate" translate="no"><span class="pre">self</span></code>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Reverse</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Iterator for looping over a sequence backwards."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">data</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__next__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">StopIteration</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">index</span><span class="p">]</span>
+</pre></div>
+</div>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">rev</span> <span class="o">=</span> <span class="n">Reverse</span><span class="p">(</span><span class="s1">'spam'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">iter</span><span class="p">(</span><span class="n">rev</span><span class="p">)</span>
+<span class="go">&lt;__main__.Reverse object at 0x00A1DB50&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">char</span> <span class="ow">in</span> <span class="n">rev</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">char</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">m</span>
+<span class="go">a</span>
+<span class="go">p</span>
+<span class="go">s</span>
+</pre></div>
+</div>
+</section>
+<section id="generators">
+<span id="tut-generators"></span><h2><span class="section-number">9.9. </span><a class="headerlink" href="#generators" title="Link to this heading">Generátorok¶</a></h2>
+<p><a class="reference internal" href="../glossary.html#term-generator"><span class="xref std std-term">A generátorok</span></a> egy egyszerű és hatékony eszköz az iterátorok létrehozására.  Úgy íródnak, mint a hagyományos függvények, de a <a class="reference internal" href="../reference/simple_stmts.html#yield"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">yield</span></code></a> utasítást használnak, amikor adatokat akarnak visszaadni.  Minden egyes alkalommal <a class="reference internal" href="../library/functions.html#next" title="next"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">next()</span></code></a> meghívjuk, a generátor ott folytatja, ahol abbahagyta (megjegyzi az összes adatértéket és azt, hogy melyik utasítást hajtották végre utoljára).  Egy példa mutatja, hogy a generátorok triviálisan könnyen létrehozhatók:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">def</span><span class="w"> </span><span class="nf">reverse</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+        <span class="k">yield</span> <span class="n">data</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+</pre></div>
+</div>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">char</span> <span class="ow">in</span> <span class="n">reverse</span><span class="p">(</span><span class="s1">'golf'</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">char</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">f</span>
+<span class="go">l</span>
+<span class="go">o</span>
+<span class="go">g</span>
+</pre></div>
+</div>
+<p>Bármi, ami generátorokkal elvégezhető, az előző szakaszban leírt osztályalapú iterátorokkal is elvégezhető.  A generátorokat az teszi olyan kompaktá, hogy a <a class="reference internal" href="../library/stdtypes.html#iterator.__iter__" title="iterator.__iter__"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">__iter__()</span></code></a> és a <a class="reference internal" href="../reference/expressions.html#generator.__next__" title="generator.__next__"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">__next__()</span></code></a> metódusok automatikusan létrejönnek.</p>
+<p>Egy másik fontos tulajdonsága, hogy a lokális változatok és a végrehajtás állapota automatikusan elmentésre kerül a hívások között.  Ez megkönnyítette a függvény megírását és sokkal áttekinthetőbbé tette, mint a példányváltozókat használó megközelítés, mint például a <code class="docutils literal notranslate" translate="no"><span class="pre">self.index</span></code>
+és <code class="docutils literal notranslate" translate="no"><span class="pre">self.data</span></code>.</p>
+<p>A metódusok automatikus létrehozása és a programállapot mentése mellett a generátorok a generátorok befejezésekor automatikusan felvetik a <a class="reference internal" href="../library/exceptions.html#StopIteration" title="StopIteration"><code class="xref py py-exc docutils literal notranslate" translate="no"><span class="pre">StopIteration</span></code></a>. Ezek a funkciók együttesen megkönnyítik az iterátorok létrehozását, és nem jelentenek több erőfeszítést, mint egy hagyományos függvény megírása.</p>
+</section>
+<section id="generator-expressions">
+<span id="tut-genexps"></span><h2><span class="section-number">9.10. </span>Generátor<a class="headerlink" href="#generator-expressions" title="Link to this heading">kifejezések</a></h2>
+<p>Néhány egyszerű generátort tömören kifejezésekként lehet kódolni, a lista‑komprehenziókhoz hasonló szintaxist használva, de szögletes zárójelek helyett zárójelekkel. Ezek a kifejezések olyan helyzetekre készültek, amikor a generátort azonnal használja egy körülvevő függvény.  A generátor‑kifejezés tömörebbek, de kevésbé sokoldalú, mint a teljes generátor‑definíciók, és általában memóriabarátabb, mint az egyenértékű lista‑komprehenziók.</p>
+<p>Példák:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">sum</span><span class="p">(</span><span class="n">i</span><span class="o">*</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>                 <span class="c1"># sum of squares</span>
+<span class="go">285</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">xvec</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">yvec</span> <span class="o">=</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="o">*</span><span class="n">y</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">xvec</span><span class="p">,</span> <span class="n">yvec</span><span class="p">))</span>         <span class="c1"># dot product</span>
+<span class="go">260</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">unique_words</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">word</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">page</span>  <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">valedictorian</span> <span class="o">=</span> <span class="nb">max</span><span class="p">((</span><span class="n">student</span><span class="o">.</span><span class="n">gpa</span><span class="p">,</span> <span class="n">student</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">student</span> <span class="ow">in</span> <span class="n">graduates</span><span class="p">)</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">data</span> <span class="o">=</span> <span class="s1">'golf'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">['f', 'l', 'o', 'g']</span>
+</pre></div>
+</div>
+<p class="rubric">Lábjegyzetek</p>
+</section>
+</section><div class="clearer"></div></body></html>

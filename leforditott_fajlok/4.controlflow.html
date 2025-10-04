@@ -1,0 +1,759 @@
+﻿<!DOCTYPE html>
+
+<html lang="hu"><head><meta charset="utf-8" /><meta content="width=device-width, initial-scale=1" name="viewport" /><title>4. További vezérlésáramlási eszközök - Python 3.13.7 dokumentáció</title><style>body{max-width: 880px;margin: 2rem auto;font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;line-height:1.55;padding:0 1rem;} pre,code{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace;} pre{overflow:auto;background:#f5f5f7;padding:1rem;border-radius:8px;} h1,h2,h3{line-height:1.25} a{color:#0066cc;text-decoration:none} a:hover{text-decoration:underline} hr{border:none;border-top:1px solid #ddd;margin:2rem 0}</style></head><body><section id="more-control-flow-tools">
+<span id="tut-morecontrol"></span><h1><span class="section-number">4. </span>További vezérlésáramlási<a class="headerlink" href="#more-control-flow-tools" title="Link to this heading">eszközök¶</a></h1>
+<p>Valamint a <a class="reference internal" href="../reference/compound_stmts.html#while"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">while</span></code></a> utasítás mellett a Python még néhány másikat is használ, amelyekkel ebben a fejezetben találkozni fogunk.</p>
+<section id="if-statements">
+<span id="tut-if"></span><h2><span class="section-number">4.1. </span><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">if</span></code><a class="headerlink" href="#if-statements" title="Link to this heading">Állítások¶</a></h2>
+<p>Talán a legismertebb utasítás-típus a <a class="reference internal" href="../reference/compound_stmts.html#if"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">if</span></code></a> utasítás.  Például:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Please enter an integer: "</span><span class="p">))</span>
+<span class="go">Please enter an integer: 42</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">if</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s1">'Negative changed to zero'</span><span class="p">)</span>
+<span class="gp">... </span><span class="k">elif</span> <span class="n">x</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s1">'Zero'</span><span class="p">)</span>
+<span class="gp">... </span><span class="k">elif</span> <span class="n">x</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s1">'Single'</span><span class="p">)</span>
+<span class="gp">... </span><span class="k">else</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s1">'More'</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">More</span>
+</pre></div>
+</div>
+<p>Lehet nulla vagy több <a class="reference internal" href="../reference/compound_stmts.html#elif"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">elif</span></code></a> rész, és a <a class="reference internal" href="../reference/compound_stmts.html#else"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">else</span></code></a> rész opcionális.  A kulcsszó '<code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">elif</span></code>' az 'else if' rövidítése, és hasznos a túlzott behúzás elkerülésére.  A <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">if</span></code> ... <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">elif</span></code> ...<code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">elif</span></code> ... szekvencia helyettesíti a <code class="docutils literal notranslate" translate="no"><span class="pre">switch</span></code> vagy<code class="docutils literal notranslate" translate="no"><span class="pre">case</span></code> utasítások helyett, amelyek más nyelvekben megtalálhatóak.</p>
+<p>Ha ugyanazt az értéket több konstanshoz hasonlítja, vagy bizonyos típusokat vagy attribútumokat ellenőriz, akkor a <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">match</span></code> utasítást is hasznosnak találja. További részletekért lásd <a class="reference internal" href="#tut-match"><span class="std std-ref">a match utasítások című részt.</span></a></p>
+</section>
+<section id="for-statements">
+<span id="tut-for"></span><h2><span class="section-number">4.2. </span><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">for</span></code><a class="headerlink" href="#for-statements" title="Link to this heading">Utasítások¶</a></h2>
+<p id="index-0">A <a class="reference internal" href="../reference/compound_stmts.html#for"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">for</span></code></a> utasítás a Pythonban egy kicsit eltér attól, amit a C vagy Pascal nyelvben megszokhattunk.  Ahelyett, hogy mindig számok aritmetikai sorozatán iterálna (mint a Pascalban), vagy a felhasználónak megadná a lehetőséget az iterálás lépés és a megállási feltétel definiálására (mint a C-ben), a Pythonban a <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">for</span></code> utasítás bármely sorozat (lista vagy sztring) elemein iterál, abban a sorrendben, ahogyan azok a sorozatban megjelennek.  Például (nem szándékos szóvicc):</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Measure some strings:</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'cat'</span><span class="p">,</span> <span class="s1">'window'</span><span class="p">,</span> <span class="s1">'defenestrate'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">words</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">))</span>
+<span class="gp">...</span>
+<span class="go">cat 3</span>
+<span class="go">window 6</span>
+<span class="go">defenestrate 12</span>
+</pre></div>
+</div>
+<p>Az olyan kód, amely egy gyűjteményt módosít, miközben ugyanezen a gyűjteményen iterál, nehezen kivitelezhető.  Ehelyett általában egyszerűbb a gyűjtemény egy másolata fölött ciklusozni, vagy egy új gyűjteményt létrehozni:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="c1"># Create a sample collection</span>
+<span class="n">users</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'Hans'</span><span class="p">:</span> <span class="s1">'active'</span><span class="p">,</span> <span class="s1">'Éléonore'</span><span class="p">:</span> <span class="s1">'inactive'</span><span class="p">,</span> <span class="s1">'景太郎'</span><span class="p">:</span> <span class="s1">'active'</span><span class="p">}</span>
+
+<span class="c1"># Strategy:  Iterate over a copy</span>
+<span class="k">for</span> <span class="n">user</span><span class="p">,</span> <span class="n">status</span> <span class="ow">in</span> <span class="n">users</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">status</span> <span class="o">==</span> <span class="s1">'inactive'</span><span class="p">:</span>
+        <span class="k">del</span> <span class="n">users</span><span class="p">[</span><span class="n">user</span><span class="p">]</span>
+
+<span class="c1"># Strategy:  Create a new collection</span>
+<span class="n">active_users</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">user</span><span class="p">,</span> <span class="n">status</span> <span class="ow">in</span> <span class="n">users</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">status</span> <span class="o">==</span> <span class="s1">'active'</span><span class="p">:</span>
+        <span class="n">active_users</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="n">status</span>
+</pre></div>
+</div>
+</section>
+<section id="the-range-function">
+<span id="tut-range"></span><h2><span class="section-number">4.3. </span>A <a class="reference internal" href="../library/stdtypes.html#range" title="range"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">range()</span></code></a><a class="headerlink" href="#the-range-function" title="Link to this heading">Függvény¶</a></h2>
+<p>Ha mégis végig kell iterálnunk egy számsorozaton, akkor a beépített függvény<a class="reference internal" href="../library/stdtypes.html#range" title="range"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">range()</span></code></a> hasznos lehet.  Aritmetikai haladványokat generál:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">0</span>
+<span class="go">1</span>
+<span class="go">2</span>
+<span class="go">3</span>
+<span class="go">4</span>
+</pre></div>
+</div>
+<p>A megadott végpont soha nem része a generált sorozatnak; <code class="docutils literal notranslate" translate="no"><span class="pre">range(10)</span></code> 10 értéket generál, a 10 hosszúságú sorozat elemeinek legális indexeit.  Lehetőség van arra, hogy a tartomány más számmal kezdődjön, vagy más (akár negatív; ezt néha "lépésnek" nevezik) növekményt adjunk meg:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="go">[5, 6, 7, 8, 9]</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="go">[0, 3, 6, 9]</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="o">-</span><span class="mi">30</span><span class="p">))</span>
+<span class="go">[-10, -40, -70]</span>
+</pre></div>
+</div>
+<p>Egy sorozat indexein való iterációhoz kombinálhatjuk a következő elemeket <a class="reference internal" href="../library/stdtypes.html#range" title="range"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">range()</span></code></a> és a<a class="reference internal" href="../library/functions.html#len" title="len"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">len()</span></code></a> a következőképpen:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Mary'</span><span class="p">,</span> <span class="s1">'had'</span><span class="p">,</span> <span class="s1">'a'</span><span class="p">,</span> <span class="s1">'little'</span><span class="p">,</span> <span class="s1">'lamb'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<span class="gp">...</span>
+<span class="go">0 Mary</span>
+<span class="go">1 had</span>
+<span class="go">2 a</span>
+<span class="go">3 little</span>
+<span class="go">4 lamb</span>
+</pre></div>
+</div>
+<p>A legtöbb ilyen esetben azonban célszerű használni a <a class="reference internal" href="../library/functions.html#enumerate" title="enumerate"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">enumerate()</span></code></a>
+függvényt használjuk, lásd a <a class="reference internal" href="datastructures.html#tut-loopidioms"><span class="std std-ref">Hurozási technikák című fejezetet.</span></a></p>
+<p>Furcsa dolog történik, ha csak egy range-t nyomtatunk ki:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="go">range(0, 10)</span>
+</pre></div>
+</div>
+<p>Sok szempontból a <a class="reference internal" href="../library/stdtypes.html#range" title="range"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">range()</span></code></a> úgy viselkedik, mintha egy lista lenne, de valójában nem az. Ez egy olyan objektum, amely a kívánt sorozat egymást követő elemeit adja vissza, amikor iteráljuk rajta, de valójában nem készít listát, így helyet takarít meg.</p>
+<p>Azt mondjuk <a class="reference internal" href="../glossary.html#term-iterable"><span class="xref std std-term">,</span></a> hogy egy ilyen objektum <a class="reference internal" href="../glossary.html#term-iterable"><span class="xref std std-term">iterálható,</span></a> vagyis alkalmas célpontként olyan függvények és konstrukciók számára, amelyek várnak valamit, amiből az egymást követő elemeket megkaphatják, amíg a készlet ki nem merül.  Láttuk, hogy a <a class="reference internal" href="../reference/compound_stmts.html#for"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">for</span></code></a> utasítás egy ilyen konstrukció, míg egy példa az iterálhatót használó függvényre a következő <a class="reference internal" href="../library/functions.html#sum" title="sum"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">sum()</span></code></a>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">sum</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>  <span class="c1"># 0 + 1 + 2 + 3</span>
+<span class="go">6</span>
+</pre></div>
+</div>
+<p>A későbbiekben több olyan függvényt fogunk látni, amelyek iterábilisokat adnak vissza, és iterábilisokat fogadnak el argumentumként. <a class="reference internal" href="datastructures.html#tut-structures"><span class="std std-ref">Az Adatszerkezetek</span></a> fejezetben részletesebben tárgyaljuk majd a<a class="reference internal" href="../library/stdtypes.html#list" title="list"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">list()</span></code></a>.</p>
+</section>
+<section id="break-and-continue-statements">
+<span id="tut-break"></span><h2><span class="section-number">4.4. </span><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">break</span></code> és a <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">continue</span></code><a class="headerlink" href="#break-and-continue-statements" title="Link to this heading">Utasítások</a></h2>
+<p>A <a class="reference internal" href="../reference/simple_stmts.html#break"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">break</span></code></a> utasítás kiszakad a legbelső körülvevő<a class="reference internal" href="../reference/compound_stmts.html#for"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">for</span></code></a> vagy <a class="reference internal" href="../reference/compound_stmts.html#while"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">while</span></code></a> hurokból:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<span class="gp">... </span>        <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">x</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">... </span>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> equals </span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2"> * </span><span class="si">{</span><span class="n">n</span><span class="o">//</span><span class="n">x</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="gp">... </span>            <span class="k">break</span>
+<span class="gp">...</span>
+<span class="go">4 equals 2 * 2</span>
+<span class="go">6 equals 2 * 3</span>
+<span class="go">8 equals 2 * 4</span>
+<span class="go">9 equals 3 * 3</span>
+</pre></div>
+</div>
+<p>A <a class="reference internal" href="../reference/simple_stmts.html#continue"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">continue</span></code></a> utasítás a ciklus következő iterálásával folytatódik:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">num</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">if</span> <span class="n">num</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Found an even number </span><span class="si">{</span><span class="n">num</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="k">continue</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Found an odd number </span><span class="si">{</span><span class="n">num</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">Found an even number 2</span>
+<span class="go">Found an odd number 3</span>
+<span class="go">Found an even number 4</span>
+<span class="go">Found an odd number 5</span>
+<span class="go">Found an even number 6</span>
+<span class="go">Found an odd number 7</span>
+<span class="go">Found an even number 8</span>
+<span class="go">Found an odd number 9</span>
+</pre></div>
+</div>
+</section>
+<section id="else-clauses-on-loops">
+<span id="break-and-continue-statements-and-else-clauses-on-loops"></span><span id="tut-for-else"></span><h2><span class="section-number">4.5. </span><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">else</span></code><a class="headerlink" href="#else-clauses-on-loops" title="Link to this heading">Hurokra</a> vonatkozó záradékok¶</h2>
+<p>Egy <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">for</span></code> vagy <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">while</span></code> ciklusban a <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">break</span></code> utasítás párosítható egy <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">else</span></code> záradékkal.  Ha a ciklus anélkül fejeződik be, hogy a <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">break</span></code>, a <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">else</span></code> záradék végrehajtódik.</p>
+<p>Egy <a class="reference internal" href="../reference/compound_stmts.html#for"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">for</span></code></a> ciklusban a <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">else</span></code> záradék azután hajtódik végre, hogy a ciklus befejezte az utolsó iterálását, vagyis ha nem történt megszakítás.</p>
+<p>Egy <a class="reference internal" href="../reference/compound_stmts.html#while"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">while</span></code></a> ciklusban a záradék azután hajtódik végre, hogy a ciklus feltétele hamis lesz.</p>
+<p>Mindkét hurokfajtában a <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">else</span></code> záradék <strong>nem</strong> kerül <strong>végrehajtásra</strong>, ha a ciklus egy <a class="reference internal" href="../reference/simple_stmts.html#break"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">break</span></code></a>.  Természetesen a ciklus korai befejezésének más módjai, mint például a <a class="reference internal" href="../reference/simple_stmts.html#return"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">return</span></code></a> vagy egy kivétel dobása, szintén kihagyja a ciklus végrehajtását. <a class="reference internal" href="../reference/compound_stmts.html#else"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">else</span></code></a> záradék végrehajtását.</p>
+<p>Ezt a következő példával szemléltetjük <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">for</span></code> ciklus, amely prímszámokat keres:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<span class="gp">... </span>        <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">x</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">... </span>            <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="s1">'equals'</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="s1">'*'</span><span class="p">,</span> <span class="n">n</span><span class="o">//</span><span class="n">x</span><span class="p">)</span>
+<span class="gp">... </span>            <span class="k">break</span>
+<span class="gp">... </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="c1"># loop fell through without finding a factor</span>
+<span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="s1">'is a prime number'</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">2 is a prime number</span>
+<span class="go">3 is a prime number</span>
+<span class="go">4 equals 2 * 2</span>
+<span class="go">5 is a prime number</span>
+<span class="go">6 equals 2 * 3</span>
+<span class="go">7 is a prime number</span>
+<span class="go">8 equals 2 * 4</span>
+<span class="go">9 equals 3 * 3</span>
+</pre></div>
+</div>
+<p>(Igen, ez a helyes kód.  Nézze meg jól: a <code class="docutils literal notranslate" translate="no"><span class="pre">else</span></code> záradék a <code class="docutils literal notranslate" translate="no"><span class="pre">for</span></code> ciklushoz tartozik, nem <strong>a</strong> <code class="docutils literal notranslate" translate="no"><span class="pre">if</span></code> utasítás.)</p>
+<p>Az else záradékot például úgy is elképzelhetjük, hogy az else záradékot a <code class="docutils literal notranslate" translate="no"><span class="pre">if</span></code>
+a cikluson belül.  A ciklus végrehajtása során egy if/if/if/if/else szekvencia fut le. A <code class="docutils literal notranslate" translate="no"><span class="pre">if</span></code> a cikluson belül van, és találkoztak egy számú alkalommal. Ha a feltétel valaha is igaz, egy <code class="docutils literal notranslate" translate="no"><span class="pre">break</span></code> bekövetkezik. Ha a feltétel soha nem igaz, akkor a <code class="docutils literal notranslate" translate="no"><span class="pre">else</span></code> feltétel a cikluson kívül fog végrehajtódni.</p>
+<p>Ha egy ciklusban használjuk, a <code class="docutils literal notranslate" translate="no"><span class="pre">else</span></code> záradéknak több köze van a <code class="docutils literal notranslate" translate="no"><span class="pre">else</span></code>
+záradékához. <a class="reference internal" href="../reference/compound_stmts.html#try"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">try</span></code></a> utasításhoz, mint a <code class="docutils literal notranslate" translate="no"><span class="pre">if</span></code>
+utasításokkal: egy <code class="docutils literal notranslate" translate="no"><span class="pre">try</span></code> utasítás <code class="docutils literal notranslate" translate="no"><span class="pre">else</span></code> záradék akkor fut le, ha nem történik kivétel, míg egy ciklus <code class="docutils literal notranslate" translate="no"><span class="pre">else</span></code> záradék akkor fut, ha nincs <code class="docutils literal notranslate" translate="no"><span class="pre">break</span></code> fordul elő. További információ a <code class="docutils literal notranslate" translate="no"><span class="pre">try</span></code> utasításról és a kivételekről lásd <a class="reference internal" href="errors.html#tut-handling"><span class="std std-ref">a Kivételek kezelése című fejezetben.</span></a></p>
+</section>
+<section id="pass-statements">
+<span id="tut-pass"></span><span id="index-1"></span><h2><span class="section-number">4.6. </span><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">pass</span></code><a class="headerlink" href="#pass-statements" title="Link to this heading">Utasítások</a></h2>
+<p>A <a class="reference internal" href="../reference/simple_stmts.html#pass"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">pass</span></code></a> utasítás nem csinál semmit. Akkor használható, ha szintaktikailag szükség van egy utasításra, de a program nem igényel semmilyen műveletet. Például:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="k">pass</span>  <span class="c1"># Busy-wait for keyboard interrupt (Ctrl+C)</span>
+<span class="gp">...</span>
+</pre></div>
+</div>
+<p>Ezt általában minimális osztályok létrehozására használják:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">MyEmptyClass</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="k">pass</span>
+<span class="gp">...</span>
+</pre></div>
+</div>
+<p>Egy másik hely <a class="reference internal" href="../reference/simple_stmts.html#pass"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">pass</span></code></a> használható egy függvény vagy feltételes test helytartójaként, amikor új kódon dolgozunk, lehetővé téve, hogy absztraktabb szinten gondolkodjunk.  A <code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">pass</span></code> szótlanul figyelmen kívül hagyjuk:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">initlog</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">pass</span>   <span class="c1"># Remember to implement this!</span>
+<span class="gp">...</span>
+</pre></div>
+</div>
+<p>Ez utóbbi esetre sokan használják az ellipszis szókezdetet. <code class="code docutils literal notranslate" translate="no"><span class="pre">...</span></code> helyett<code class="code docutils literal notranslate" translate="no"><span class="pre">pass</span></code>. Ennek a használatnak nincs különleges jelentése a Python számára, és nem része a nyelvi definíciónak (itt bármilyen konstans kifejezést használhatnánk), de a<code class="code docutils literal notranslate" translate="no"><span class="pre">...</span></code> konvencionálisan helyőrző testként is használják. Lásd Az <a class="reference internal" href="../library/stdtypes.html#bltin-ellipsis-object"><span class="std std-ref">ellipszis objektum.</span></a></p>
+</section>
+<section id="match-statements">
+<span id="tut-match"></span><h2><span class="section-number">4.7. </span><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">match</span></code><a class="headerlink" href="#match-statements" title="Link to this heading">Utasítások¶</a></h2>
+<p>A <a class="reference internal" href="../reference/compound_stmts.html#match"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">match</span></code></a> utasítás egy kifejezést vesz, és annak értékét összehasonlítja az egy vagy több esetblokk formájában megadott egymást követő mintákkal.  Ez felületesen hasonlít a switch utasításhoz a C, a Java vagy a JavaScript (és sok más nyelv) nyelvekben, de sokkal inkább hasonlít a mintaillesztéshez olyan nyelvekben, mint a Rust vagy a Haskell. Csak az első egyező minta kerül végrehajtásra, és az értékből komponenseket (szekvenciaelemeket vagy objektumattribútumokat) is ki tud vonni változókba.</p>
+<p>Legegyszerűbb formája egy tárgyértéket hasonlít össze egy vagy több literálissal:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">def</span><span class="w"> </span><span class="nf">http_error</span><span class="p">(</span><span class="n">status</span><span class="p">):</span>
+    <span class="k">match</span> <span class="n">status</span><span class="p">:</span>
+        <span class="k">case</span> <span class="mi">400</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"Bad request"</span>
+        <span class="k">case</span> <span class="mi">404</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"Not found"</span>
+        <span class="k">case</span> <span class="mi">418</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"I'm a teapot"</span>
+        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"Something's wrong with the internet"</span>
+</pre></div>
+</div>
+<p>Figyeljük meg az utolsó blokkot: a "változó neve" <code class="docutils literal notranslate" translate="no"><span class="pre">_</span></code><em>jokerként</em> működik, és soha nem hibázik az egyezésnél. Ha egyetlen eset sem egyezik, egyik ág sem hajtódik végre.</p>
+<p>Több irodalmi karaktert is kombinálhat egyetlen mintában a következővel <code class="docutils literal notranslate" translate="no"><span class="pre">|</span></code> ("vagy"):</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">case</span> <span class="mi">401</span> <span class="o">|</span> <span class="mi">403</span> <span class="o">|</span> <span class="mi">404</span><span class="p">:</span>
+    <span class="k">return</span> <span class="s2">"Not allowed"</span>
+</pre></div>
+</div>
+<p>A minták úgy nézhetnek ki, mint a kicsomagoló értékadások, és használhatók változók kötésére:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="c1"># point is an (x, y) tuple</span>
+<span class="k">match</span> <span class="n">point</span><span class="p">:</span>
+    <span class="k">case</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Origin"</span><span class="p">)</span>
+    <span class="k">case</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Y=</span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">case</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"X=</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">case</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"X=</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">, Y=</span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Not a point"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Tanulmányozza ezt alaposan!  Az első minta két literálból áll, és a fent bemutatott literálminta kiterjesztésének tekinthető.  A következő két minta azonban egy literált és egy változót kombinál, és a változó <em>egy értéket</em> köt meg a tárgyból (<code class="docutils literal notranslate" translate="no"><span class="pre">point</span></code>).  A negyedik minta két értéket rögzít, ami fogalmilag hasonlóvá teszi a kicsomagolási értékadást <code class="docutils literal notranslate" translate="no"><span class="pre">(x,</span> <span class="pre">y)</span> <span class="pre">=</span> <span class="pre">point</span></code>.</p>
+<p>Ha osztályokat használ az adatok strukturálására, akkor használhatja az osztály nevét, amelyet egy konstruktorhoz hasonló argumentumlista követ, de azzal a képességgel, hogy az attribútumokat változókba foglalhatja:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Point</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">x</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">y</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">where_is</span><span class="p">(</span><span class="n">point</span><span class="p">):</span>
+    <span class="k">match</span> <span class="n">point</span><span class="p">:</span>
+        <span class="k">case</span> <span class="n">Point</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Origin"</span><span class="p">)</span>
+        <span class="k">case</span> <span class="n">Point</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Y=</span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">case</span> <span class="n">Point</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"X=</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">case</span> <span class="n">Point</span><span class="p">():</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Somewhere else"</span><span class="p">)</span>
+        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Not a point"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A pozicionális paramétereket néhány beépített osztályokkal használhatja, amelyek az attribútumokhoz rendezést biztosítanak (pl. adatosztályok). Az attribútumok meghatározott pozícióját is meghatározhatja a mintákban az attribútumok számára, ha beállítja a <code class="docutils literal notranslate" translate="no"><span class="pre">__match_args__</span></code> speciális attribútum beállításával az osztályokban. Ha ez a beállítás ("x", "y"), akkor a következő minták mind egyenértékűek (és mind kötik a <code class="docutils literal notranslate" translate="no"><span class="pre">y</span></code> attribútumot a <code class="docutils literal notranslate" translate="no"><span class="pre">var</span></code> változóhoz):</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">var</span><span class="p">)</span>
+<span class="n">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">var</span><span class="p">)</span>
+<span class="n">Point</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">var</span><span class="p">)</span>
+<span class="n">Point</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="n">var</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A minták olvasásának ajánlott módja az, hogy úgy tekintsünk rájuk, mint egy kiterjesztett formájára annak, amit egy értékadás bal oldalára tennénk, hogy megértsük, mely változókat mire állítanánk be. Csak az önálló nevek (mint például a <code class="docutils literal notranslate" translate="no"><span class="pre">var</span></code> fenti) a match utasítással hozzárendeltek. A pontozott nevek (mint a fenti <code class="docutils literal notranslate" translate="no"><span class="pre">foo.bar</span></code>), attribútumnevek (a <code class="docutils literal notranslate" translate="no"><span class="pre">x=</span></code> és <code class="docutils literal notranslate" translate="no"><span class="pre">y=</span></code> fenti) vagy az osztálynevek (amelyeket a mellettük lévő "(...)" felismerhető, mint például a <code class="docutils literal notranslate" translate="no"><span class="pre">Point</span></code> fent) soha nem történik értékadásuk.</p>
+<p>A minták tetszőlegesen egymásba ágyazhatók.  Például, ha van egy rövid lista a Pontok, a <code class="docutils literal notranslate" translate="no"><span class="pre">__match_args__</span></code> hozzáadva, akkor így illeszthetjük össze:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Point</span><span class="p">:</span>
+    <span class="n">__match_args__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'x'</span><span class="p">,</span> <span class="s1">'y'</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">x</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">y</span>
+
+<span class="k">match</span> <span class="n">points</span><span class="p">:</span>
+    <span class="k">case</span> <span class="p">[]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"No points"</span><span class="p">)</span>
+    <span class="k">case</span> <span class="p">[</span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"The origin"</span><span class="p">)</span>
+    <span class="k">case</span> <span class="p">[</span><span class="n">Point</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Single point </span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">case</span> <span class="p">[</span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">y1</span><span class="p">),</span> <span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">y2</span><span class="p">)]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Two on the Y axis at </span><span class="si">{</span><span class="n">y1</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">y2</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Something else"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Hozzáadhatunk egy <code class="docutils literal notranslate" translate="no"><span class="pre">if</span></code> záradékot a mintához, amit "guard"-nak nevezünk.  Ha a guard hamis, <code class="docutils literal notranslate" translate="no"><span class="pre">match</span></code> a következő esetblokkot próbáljuk meg.  Vegyük észre, hogy az értékrögzítés a guard kiértékelése előtt történik:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">match</span> <span class="n">point</span><span class="p">:</span>
+    <span class="k">case</span> <span class="n">Point</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="k">if</span> <span class="n">x</span> <span class="o">==</span> <span class="n">y</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Y=X at </span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">case</span> <span class="n">Point</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Not on the diagonal"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Ennek az utasításnak több más fontos jellemzője is van:</p>
+<ul>
+<li><p>A kicsomagolási hozzárendelésekhez hasonlóan a tuple- és listamintáknak pontosan ugyanaz a jelentésük, és valójában tetszőleges szekvenciákhoz illeszkednek.  Fontos kivétel, hogy nem illeszkednek iterátorokhoz vagy sztringekhez.</p></li>
+<li><p>A szekvencia minták támogatják a kiterjesztett kicsomagolást: <code class="docutils literal notranslate" translate="no"><span class="pre">[x,</span> <span class="pre">y,</span> <span class="pre">*rest]</span></code> és <code class="docutils literal notranslate" translate="no"><span class="pre">(x,</span> <span class="pre">y,</span>
+<span class="pre">*rest)</span></code> a kicsomagolási hozzárendelésekhez hasonlóan működnek.  A név után <code class="docutils literal notranslate" translate="no"><span class="pre">*</span></code> után is lehet <code class="docutils literal notranslate" translate="no"><span class="pre">_</span></code>, így <code class="docutils literal notranslate" translate="no"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">*_)</span></code> legalább két elemből álló sorozatra illeszkedik anélkül, hogy a fennmaradó elemeket megkötné.</p></li>
+<li><p>Leképezési minták: <code class="docutils literal notranslate" translate="no"><span class="pre">{"bandwidth":</span> <span class="pre">b,</span> <span class="pre">"latency":</span> <span class="pre">l}</span></code> rögzíti a<code class="docutils literal notranslate" translate="no"><span class="pre">"bandwidth"</span></code> és <code class="docutils literal notranslate" translate="no"><span class="pre">"latency"</span></code> értékeket egy szótárból.  A szekvencia-mintákkal ellentétben az extra kulcsokat figyelmen kívül hagyja.  Egy olyan kicsomagolás, mint a <code class="docutils literal notranslate" translate="no"><span class="pre">**rest</span></code> szintén támogatott.  (De <code class="docutils literal notranslate" translate="no"><span class="pre">**_</span></code> redundáns lenne, ezért nem engedélyezett.)</p></li>
+<li><p>Az almintákat a <code class="docutils literal notranslate" translate="no"><span class="pre">as</span></code> kulcsszóval:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">case</span> <span class="p">(</span><span class="n">Point</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">),</span> <span class="n">Point</span><span class="p">(</span><span class="n">x2</span><span class="p">,</span> <span class="n">y2</span><span class="p">)</span> <span class="k">as</span> <span class="n">p2</span><span class="p">):</span> <span class="o">...</span>
+</pre></div>
+</div>
+<p>a bemenet második elemét a <code class="docutils literal notranslate" translate="no"><span class="pre">p2</span></code> (amennyiben a bemenet két pontból álló sorozat)</p>
+</li>
+<li><p>A legtöbb literál összehasonlítása egyenlőséggel történik, azonban a singletonok <code class="docutils literal notranslate" translate="no"><span class="pre">True</span></code>,<code class="docutils literal notranslate" translate="no"><span class="pre">False</span></code> és a <code class="docutils literal notranslate" translate="no"><span class="pre">None</span></code> az azonosság alapján hasonlítjuk össze.</p></li>
+<li><p>A minták használhatnak megnevezett konstansokat.  Ezeknek pontozott neveknek kell lenniük, hogy ne lehessen őket elfogadó változóként értelmezni:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Color</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+    <span class="n">RED</span> <span class="o">=</span> <span class="s1">'red'</span>
+    <span class="n">GREEN</span> <span class="o">=</span> <span class="s1">'green'</span>
+    <span class="n">BLUE</span> <span class="o">=</span> <span class="s1">'blue'</span>
+
+<span class="n">color</span> <span class="o">=</span> <span class="n">Color</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter your choice of 'red', 'blue' or 'green': "</span><span class="p">))</span>
+
+<span class="k">match</span> <span class="n">color</span><span class="p">:</span>
+    <span class="k">case</span> <span class="n">Color</span><span class="o">.</span><span class="n">RED</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"I see red!"</span><span class="p">)</span>
+    <span class="k">case</span> <span class="n">Color</span><span class="o">.</span><span class="n">GREEN</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Grass is green"</span><span class="p">)</span>
+    <span class="k">case</span> <span class="n">Color</span><span class="o">.</span><span class="n">BLUE</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"I'm feeling the blues :("</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<p>Részletesebb magyarázatot és további példákat a<span class="target" id="index-2"></span> PEP 636 oldalon talál, amely oktatóanyag formájában íródott.</p>
+</section>
+<section id="defining-functions">
+<span id="tut-functions"></span><h2><span class="section-number">4.8. </span><a class="headerlink" href="#defining-functions" title="Link to this heading">Függvények</a> definiálása</h2>
+<p>Létrehozhatunk egy olyan függvényt, amely a Fibonacci-sorozatot egy tetszőleges határértékre írja:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">fib</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>    <span class="c1"># write Fibonacci series less than n</span>
+<span class="gp">... </span><span class="w">    </span><span class="sd">"""Print a Fibonacci series less than n."""</span>
+<span class="gp">... </span>    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span>
+<span class="gp">... </span>    <span class="k">while</span> <span class="n">a</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">' '</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="o">+</span><span class="n">b</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">()</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># Now call the function we just defined:</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fib</span><span class="p">(</span><span class="mi">2000</span><span class="p">)</span>
+<span class="go">0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597</span>
+</pre></div>
+</div>
+<p id="index-3">A kulcsszó <a class="reference internal" href="../reference/compound_stmts.html#def"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">def</span></code></a> bevezet egy <em>függvénydefiníciót.</em> Ezt követnie kell a függvény nevének és a formális paraméterek zárójeles listájának. A függvény testét alkotó utasítások a következő sorban kezdődnek, és behúzva kell őket szerepeltetni.</p>
+<p>A függvénytest első utasítása opcionálisan lehet egy sztring literál; ez a sztring literál a függvény dokumentációs sztringje, vagy doksistring. ( <em class="dfn">A doksistringekről bővebben</em> a Dokumentációs sztringek című részben olvashat.) <a class="reference internal" href="#tut-docstrings"><span class="std std-ref">Vannak olyan eszközök, amelyek</span></a> a doksistringeket online vagy nyomtatott dokumentáció automatikus előállítására használják, vagy arra, hogy a felhasználó interaktívan böngészhessen a kódban; jó gyakorlat, hogy a doksistringeket beépítsük az általunk írt kódba, tehát szoktassuk meg.</p>
+<p>Egy függvény <em>végrehajtása</em> egy új szimbólumtáblát vezet be, amelyet a függvény lokális változóihoz használnak.  Pontosabban, egy függvényben minden változó értékadása tárolja az értéket a helyi szimbólumtáblában; míg a változóhivatkozások először a helyi szimbólumtáblában, majd a környező függvények helyi szimbólumtábláiban, aztán a globális szimbólumtáblában, végül pedig a beépített nevek táblázatában keresnek. Így a globális változóknak és a bezáró függvények változóinak nem lehet közvetlenül értéket rendelni egy függvényen belül (kivéve, ha a globális változók esetében a nevük egy <a class="reference internal" href="../reference/simple_stmts.html#global"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">global</span></code></a> utasításban, vagy a bezáró függvények változói esetében pedig egy <a class="reference internal" href="../reference/simple_stmts.html#nonlocal"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">nonlocal</span></code></a> utasításban), bár hivatkozni lehet rájuk.</p>
+<p>A függvényhívás tényleges paraméterei (argumentumai) a hívott függvény hívásakor kerülnek be a hívott függvény helyi szimbólumtáblájába; az argumentumok átadása tehát a call by value használatával történik ( <em>ahol az érték</em> mindig egy <em>objektumreferencia</em>, nem pedig <em>az objektum értéke</em>). <a class="footnote-reference brackets" href="#id2" id="id1" role="doc-noteref"><span class="fn-bracket"> Amikor egy függvény</span></a> meghív egy másik függvényt, vagy rekurzívan hívja meg önmagát, a híváshoz új helyi szimbólumtábla jön létre.</p>
+<p>A függvénydefiníció a függvénynevet az aktuális szimbólumtáblában lévő függvényobjektumhoz társítja.  Az értelmező az adott név által mutatott objektumot felhasználó által definiált függvényként ismeri fel.  Más nevek is mutathatnak ugyanarra a függvényobjektumra, és szintén használhatók a függvény elérésére:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fib</span>
+<span class="go">&lt;function fib at 10042ed0&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">fib</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="go">0 1 1 2 3 5 8 13 21 34 55 89</span>
+</pre></div>
+</div>
+<p>Más nyelvekből érkezve ellenvetésként merülhet fel, hogy <code class="docutils literal notranslate" translate="no"><span class="pre">fib</span></code> nem függvény, hanem eljárás, mivel nem ad vissza értéket.  Valójában még a függvények is, amelyeknek nincs<a class="reference internal" href="../reference/simple_stmts.html#return"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">return</span></code></a> utasítás nélküli függvények is visszaadnak értéket, bár elég unalmasat.  Ezt az értéket úgy hívják <code class="docutils literal notranslate" translate="no"><span class="pre">None</span></code> (ez egy beépített név).  Az érték írása <code class="docutils literal notranslate" translate="no"><span class="pre">None</span></code> általában elnyomja az értelmező, ha ez lenne az egyetlen kiírt érték. Ha nagyon akarod, akkor a következővel láthatod. <a class="reference internal" href="../library/functions.html#print" title="print"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">print()</span></code></a>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fib</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fib</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="go">None</span>
+</pre></div>
+</div>
+<p>Egyszerű olyan függvényt írni, amely a Fibonacci-sorozat számainak listáját adja vissza, ahelyett, hogy kinyomtatná:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">fib2</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>  <span class="c1"># return Fibonacci series up to n</span>
+<span class="gp">... </span><span class="w">    </span><span class="sd">"""Return a list containing the Fibonacci series up to n."""</span>
+<span class="gp">... </span>    <span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="gp">... </span>    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span>
+<span class="gp">... </span>    <span class="k">while</span> <span class="n">a</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>    <span class="c1"># see below</span>
+<span class="gp">... </span>        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="o">+</span><span class="n">b</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="n">result</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f100</span> <span class="o">=</span> <span class="n">fib2</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>    <span class="c1"># call it</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f100</span>                <span class="c1"># write the result</span>
+<span class="go">[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]</span>
+</pre></div>
+</div>
+<p>Ez a példa szokás szerint néhány új Python-funkciót mutat be:</p>
+<ul class="simple">
+<li><p>A <a class="reference internal" href="../reference/simple_stmts.html#return"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">return</span></code></a> utasítás egy függvényből származó értékkel tér vissza.<code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">return</span></code> kifejezés argumentum nélkül visszatér <code class="docutils literal notranslate" translate="no"><span class="pre">None</span></code>. Egy függvény végéről való leesés is visszatér. <code class="docutils literal notranslate" translate="no"><span class="pre">None</span></code>.</p></li>
+<li><p>Az utasítás <code class="docutils literal notranslate" translate="no"><span class="pre">result.append(a)</span></code> a listaobjektum egy <em>metódusát</em> hívja meg<code class="docutils literal notranslate" translate="no"><span class="pre">result</span></code>.  A metódus egy olyan függvény, amely egy objektumhoz "tartozik", és a neve<code class="docutils literal notranslate" translate="no"><span class="pre">obj.methodname</span></code>, ahol <code class="docutils literal notranslate" translate="no"><span class="pre">obj</span></code> valamilyen objektum (ez lehet kifejezés is), és <code class="docutils literal notranslate" translate="no"><span class="pre">methodname</span></code> az objektum típusa által definiált metódus neve. A különböző típusok különböző metódusokat definiálnak.  A különböző típusok metódusainak ugyanaz lehet a neve anélkül, hogy ez félreérthetőséget okozna.  Lehetőség van saját objektumtípusok és metódusok definiálására, osztályok segítségével, <em>lásd: Osztályok</em>) A <a class="reference internal" href="classes.html#tut-classes"><span class="std std-ref">metódus</span></a><a class="reference internal" href="../library/stdtypes.html#list.append" title="list.append"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">append()</span></code></a> a példában látható metódus listaobjektumokhoz van definiálva; egy új elemet ad a lista végére.  Ebben a példában ez a következővel egyenértékű<code class="docutils literal notranslate" translate="no"><span class="pre">result</span> <span class="pre">=</span> <span class="pre">result</span> <span class="pre">+</span> <span class="pre">[a]</span></code>, de hatékonyabb.</p></li>
+</ul>
+</section>
+<section id="more-on-defining-functions">
+<span id="tut-defining"></span><h2><span class="section-number">4.9. </span>Bővebben a<a class="headerlink" href="#more-on-defining-functions" title="Link to this heading">függvények</a> definiálásáról¶</h2>
+<p>Lehetőség van változó számú argumentummal rendelkező függvények definiálására is. Három formája létezik, amelyek kombinálhatók.</p>
+<section id="default-argument-values">
+<span id="tut-defaultargs"></span><h3><span class="section-number">4.9.1. </span>Alapértelmezett argumentumértékek<a class="headerlink" href="#default-argument-values" title="Link to this heading">¶</a></h3>
+<p>A leghasznosabb forma, ha egy vagy több argumentumhoz alapértelmezett értéket adunk meg. Ezáltal olyan függvényt hozunk létre, amely kevesebb argumentummal hívható, mint amennyit a definíció szerint megenged.  Például:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ask_ok</span><span class="p">(</span><span class="n">prompt</span><span class="p">,</span> <span class="n">retries</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">reminder</span><span class="o">=</span><span class="s1">'Please try again!'</span><span class="p">):</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">reply</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">reply</span> <span class="ow">in</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">,</span> <span class="s1">'ye'</span><span class="p">,</span> <span class="s1">'yes'</span><span class="p">}:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">if</span> <span class="n">reply</span> <span class="ow">in</span> <span class="p">{</span><span class="s1">'n'</span><span class="p">,</span> <span class="s1">'no'</span><span class="p">,</span> <span class="s1">'nop'</span><span class="p">,</span> <span class="s1">'nope'</span><span class="p">}:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="n">retries</span> <span class="o">=</span> <span class="n">retries</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">retries</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'invalid user response'</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">reminder</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Ezt a függvényt többféleképpen is meg lehet hívni:</p>
+<ul class="simple">
+<li><p>csak a kötelező argumentumot adjuk meg:<code class="docutils literal notranslate" translate="no"><span class="pre">ask_ok('Do</span> <span class="pre">you</span> <span class="pre">really</span> <span class="pre">want</span> <span class="pre">to</span> <span class="pre">quit?')</span></code></p></li>
+<li><p>a választható argumentumok egyikének megadása:<code class="docutils literal notranslate" translate="no"><span class="pre">ask_ok('OK</span> <span class="pre">to</span> <span class="pre">overwrite</span> <span class="pre">the</span> <span class="pre">file?',</span> <span class="pre">2)</span></code></p></li>
+<li><p>vagy akár az összes argumentum megadása:<code class="docutils literal notranslate" translate="no"><span class="pre">ask_ok('OK</span> <span class="pre">to</span> <span class="pre">overwrite</span> <span class="pre">the</span> <span class="pre">file?',</span> <span class="pre">2,</span> <span class="pre">'Come</span> <span class="pre">on,</span> <span class="pre">only</span> <span class="pre">yes</span> <span class="pre">or</span> <span class="pre">no!')</span></code></p></li>
+</ul>
+<p>Ez a példa bemutatja a <a class="reference internal" href="../reference/expressions.html#in"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">in</span></code></a> kulcsszót. Ez azt vizsgálja, hogy egy sorozat tartalmaz-e egy bizonyos értéket.</p>
+<p>Az alapértelmezett értékek kiértékelése a függvény definíciójának pontján történik a<em>definiáló hatókörben</em>, így a</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">i</span> <span class="o">=</span> <span class="mi">5</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">arg</span><span class="o">=</span><span class="n">i</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span>
+
+<span class="n">i</span> <span class="o">=</span> <span class="mi">6</span>
+<span class="n">f</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>kiírja <code class="docutils literal notranslate" translate="no"><span class="pre">5</span></code>.</p>
+<p><strong>Fontos figyelmeztetés:</strong> Az alapértelmezett érték csak egyszer kerül kiértékelésre. Ez akkor jelent különbséget, ha az alapértelmezett érték egy változtatható objektum, például egy lista, szótár vagy a legtöbb osztály példányok.  A következő függvény például a későbbi hívások során felhalmozza a neki átadott argumentumokat:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">L</span><span class="o">=</span><span class="p">[]):</span>
+    <span class="n">L</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">L</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Ez kiírja</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+<span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Ha nem szeretné, hogy az alapértelmezettet a későbbi hívások között megossza, akkor a függvényt ehelyett így írhatja meg:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">L</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">L</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">L</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">L</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">L</span>
+</pre></div>
+</div>
+</section>
+<section id="keyword-arguments">
+<span id="tut-keywordargs"></span><h3><span class="section-number">4.9.2. </span>Kulcsszavas<a class="headerlink" href="#keyword-arguments" title="Link to this heading">argumentumok</a></h3>
+<p>A függvények <a class="reference internal" href="../glossary.html#term-keyword-argument"><span class="xref std std-term">kulcsszó-</span></a>argumentumokkal is hívhatók a következő formában <code class="docutils literal notranslate" translate="no"><span class="pre">kwarg=value</span></code>.  Példány, a következő függvény:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">def</span><span class="w"> </span><span class="nf">parrot</span><span class="p">(</span><span class="n">voltage</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s1">'a stiff'</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">'voom'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s1">'Norwegian Blue'</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"-- This parrot wouldn't"</span><span class="p">,</span> <span class="n">action</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">' '</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"if you put"</span><span class="p">,</span> <span class="n">voltage</span><span class="p">,</span> <span class="s2">"volts through it."</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"-- Lovely plumage, the"</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"-- It's"</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="s2">"!"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>egy szükséges argumentumot fogad el (<code class="docutils literal notranslate" translate="no"><span class="pre">voltage</span></code>) és három választható argumentumot (<code class="docutils literal notranslate" translate="no"><span class="pre">state</span></code>, <code class="docutils literal notranslate" translate="no"><span class="pre">action</span></code>, és <code class="docutils literal notranslate" translate="no"><span class="pre">type</span></code>).  Ez a függvény a következő módokon hívható:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">parrot</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>                                          <span class="c1"># 1 positional argument</span>
+<span class="n">parrot</span><span class="p">(</span><span class="n">voltage</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>                                  <span class="c1"># 1 keyword argument</span>
+<span class="n">parrot</span><span class="p">(</span><span class="n">voltage</span><span class="o">=</span><span class="mi">1000000</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">'VOOOOOM'</span><span class="p">)</span>             <span class="c1"># 2 keyword arguments</span>
+<span class="n">parrot</span><span class="p">(</span><span class="n">action</span><span class="o">=</span><span class="s1">'VOOOOOM'</span><span class="p">,</span> <span class="n">voltage</span><span class="o">=</span><span class="mi">1000000</span><span class="p">)</span>             <span class="c1"># 2 keyword arguments</span>
+<span class="n">parrot</span><span class="p">(</span><span class="s1">'a million'</span><span class="p">,</span> <span class="s1">'bereft of life'</span><span class="p">,</span> <span class="s1">'jump'</span><span class="p">)</span>         <span class="c1"># 3 positional arguments</span>
+<span class="n">parrot</span><span class="p">(</span><span class="s1">'a thousand'</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s1">'pushing up the daisies'</span><span class="p">)</span>  <span class="c1"># 1 positional, 1 keyword</span>
+</pre></div>
+</div>
+<p>de a következő hívások mindegyike érvénytelen lenne:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">parrot</span><span class="p">()</span>                     <span class="c1"># required argument missing</span>
+<span class="n">parrot</span><span class="p">(</span><span class="n">voltage</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="s1">'dead'</span><span class="p">)</span>  <span class="c1"># non-keyword argument after a keyword argument</span>
+<span class="n">parrot</span><span class="p">(</span><span class="mi">110</span><span class="p">,</span> <span class="n">voltage</span><span class="o">=</span><span class="mi">220</span><span class="p">)</span>     <span class="c1"># duplicate value for the same argument</span>
+<span class="n">parrot</span><span class="p">(</span><span class="n">actor</span><span class="o">=</span><span class="s1">'John Cleese'</span><span class="p">)</span>  <span class="c1"># unknown keyword argument</span>
+</pre></div>
+</div>
+<p>A függvényhívásban a kulcsszóargumentumoknak a pozicionális argumentumok után kell következniük. Az összes átadott kulcsszóargumentumnak meg kell egyeznie a függvény által elfogadott argumentumok egyikével (pl. <code class="docutils literal notranslate" translate="no"><span class="pre">actor</span></code> nem érvényes argumentum a<code class="docutils literal notranslate" translate="no"><span class="pre">parrot</span></code> függvény), és a sorrendjük nem fontos.  Ez vonatkozik a nem opcionális argumentumokra is (pl. <code class="docutils literal notranslate" translate="no"><span class="pre">parrot(voltage=1000)</span></code> is érvényes). Egyetlen argumentum sem kaphat többször értéket. Íme egy példa, amely e korlátozás miatt nem sikerül:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">function</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">pass</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">function</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">TypeError</span>: <span class="n">function() got multiple values for argument 'a'</span>
+</pre></div>
+</div>
+<p>Amikor egy végső formális paraméter a <code class="docutils literal notranslate" translate="no"><span class="pre">**name</span></code> jelen van, akkor egy szótárat kap (lásd <a class="reference internal" href="../library/stdtypes.html#typesmapping"><span class="std std-ref">Típusok</span></a> leképezése <a class="reference internal" href="../library/stdtypes.html#typesmapping"><span class="std std-ref">- dict), amely tartalmazza</span></a> az összes kulcsszavas argumentumot, kivéve a formális paraméternek megfelelőket.  Ez kombinálható egy formális paraméter formájú formális paraméterrel. <code class="docutils literal notranslate" translate="no"><span class="pre">*name</span></code> (amelyet a következő alfejezetben ismertetünk), amely egy olyan tuple-t kap, amely a formális paraméterlistán kívüli pozicionális argumentumokat <a class="reference internal" href="datastructures.html#tut-tuples"><span class="std std-ref">tartalmazza</span></a>.  (<code class="docutils literal notranslate" translate="no"><span class="pre">*name</span></code> előbb kell előfordulnia, mint a <code class="docutils literal notranslate" translate="no"><span class="pre">**name</span></code>.) Ha például így definiálunk egy függvényt:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">def</span><span class="w"> </span><span class="nf">cheeseshop</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="o">*</span><span class="n">arguments</span><span class="p">,</span> <span class="o">**</span><span class="n">keywords</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"-- Do you have any"</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="s2">"?"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"-- I'm sorry, we're all out of"</span><span class="p">,</span> <span class="n">kind</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">arg</span> <span class="ow">in</span> <span class="n">arguments</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">kw</span> <span class="ow">in</span> <span class="n">keywords</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">kw</span><span class="p">,</span> <span class="s2">":"</span><span class="p">,</span> <span class="n">keywords</span><span class="p">[</span><span class="n">kw</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Így hívható meg:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="n">cheeseshop</span><span class="p">(</span><span class="s2">"Limburger"</span><span class="p">,</span> <span class="s2">"It's very runny, sir."</span><span class="p">,</span>
+           <span class="s2">"It's really very, VERY runny, sir."</span><span class="p">,</span>
+           <span class="n">shopkeeper</span><span class="o">=</span><span class="s2">"Michael Palin"</span><span class="p">,</span>
+           <span class="n">client</span><span class="o">=</span><span class="s2">"John Cleese"</span><span class="p">,</span>
+           <span class="n">sketch</span><span class="o">=</span><span class="s2">"Cheese Shop Sketch"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>és természetesen kiírná:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre translate="no"><span></span>-- Do you have any Limburger ?
+-- I'm sorry, we're all out of Limburger
+It's very runny, sir.
+It's really very, VERY runny, sir.
+----------------------------------------
+shopkeeper : Michael Palin
+client : John Cleese
+sketch : Cheese Shop Sketch
+</pre></div>
+</div>
+<p>Megjegyezzük, hogy a kulcsszóargumentumok nyomtatási sorrendje garantáltan megegyezik a függvényhívásban megadott sorrenddel.</p>
+</section>
+<section id="special-parameters">
+<h3><span class="section-number">4.9.3. </span>Speciális<a class="headerlink" href="#special-parameters" title="Link to this heading">paraméterek¶</a></h3>
+<p>Alapértelmezés szerint az argumentumok átadhatók egy Python függvénynek vagy pozíció szerint, vagy kifejezetten kulcsszó szerint. Az olvashatóság és a teljesítmény érdekében érdemes korlátozni az argumentumok átadásának módját, hogy a fejlesztőnek csak a függvénydefiníciót kelljen megnéznie annak megállapításához, hogy az elemeket pozíció szerint, pozíció vagy kulcsszó szerint, vagy kulcsszó szerint kell-e átadni.</p>
+<p>Egy függvény így nézhet ki:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre translate="no"><span></span>def f(pos1, pos2, /, pos_or_kwd, *, kwd1, kwd2):
+      -----------    ----------     ----------
+        |             |                  |
+        |        Positional or keyword   |
+        |                                - Keyword only
+         -- Positional only
+</pre></div>
+</div>
+<p>ahol <code class="docutils literal notranslate" translate="no"><span class="pre">/</span></code> és <code class="docutils literal notranslate" translate="no"><span class="pre">*</span></code> opcionálisak. Ha ezeket a szimbólumokat használjuk, akkor ezek a szimbólumok jelzik, hogy az argumentumok milyen típusú paraméterek alapján adhatók át a függvénynek: csak pozicionálisan, csak pozicionálisan vagy kulcsszóval, és csak kulcsszóval. A kulcsszavas paramétereket nevesített paramétereknek is nevezik.</p>
+<section id="positional-or-keyword-arguments">
+<h4><span class="section-number">4.9.3.1. </span>Pozicionális vagy kulcsszavas<a class="headerlink" href="#positional-or-keyword-arguments" title="Link to this heading">argumentumok¶</a></h4>
+<p>Ha <code class="docutils literal notranslate" translate="no"><span class="pre">/</span></code> és <code class="docutils literal notranslate" translate="no"><span class="pre">*</span></code> nem szerepelnek a függvény definíciójában, az argumentumok pozíció vagy kulcsszó szerint is átadhatók a függvénynek.</p>
+</section>
+<section id="positional-only-parameters">
+<h4><span class="section-number">4.9.3.2. </span>Csak pozicionális<a class="headerlink" href="#positional-only-parameters" title="Link to this heading">paraméterek¶</a></h4>
+<p>Ha ezt egy kicsit részletesebben nézzük, akkor lehetséges bizonyos paramétereket <em>csak pozicionálisnak</em> jelölni <em>.</em> Ha <em>csak pozicionális,</em> akkor a paraméterek sorrendje számít, és a paramétereket nem lehet kulcsszóval átadni. A csak pozicionális paraméterek egy <code class="docutils literal notranslate" translate="no"><span class="pre">/</span></code> (előrevágott kötőjel) elé kerülnek. A <code class="docutils literal notranslate" translate="no"><span class="pre">/</span></code> arra szolgál, hogy logikailag elválassza a csak pozicionális paramétereket a többi paramétertől. Ha nincs <code class="docutils literal notranslate" translate="no"><span class="pre">/</span></code> a függvény definíciójában, akkor nincsenek csak pozicionális paraméterek.</p>
+<p>A paraméterek a <code class="docutils literal notranslate" translate="no"><span class="pre">/</span></code> lehetnek <em>pozicionális vagy kulcsszavas vagy</em> <em>csak kulcsszavas</em> <em>paraméterek</em> <em>.</em></p>
+</section>
+<section id="keyword-only-arguments">
+<h4><span class="section-number">4.9.3.3. </span>Csak kulcsszavas<a class="headerlink" href="#keyword-only-arguments" title="Link to this heading">argumentumok</a></h4>
+<p>A paraméterek <em>csak kulcsszavasként</em> való megjelöléséhez <em>,</em> ami azt jelzi <em>,</em> hogy a paramétereket kulcsszavas argumentummal kell átadni, helyezzen el egy <code class="docutils literal notranslate" translate="no"><span class="pre">*</span></code> az argumentumlistában közvetlenül az első,<em>csak kulcsszavas paraméter</em> előtt.</p>
+</section>
+<section id="function-examples">
+<h4><span class="section-number">4.9.3.4. </span>Függvény<a class="headerlink" href="#function-examples" title="Link to this heading">példák</a></h4>
+<p>Nézzük meg a következő példafüggvény-definíciókat, és figyeljünk a jelölésekre <code class="docutils literal notranslate" translate="no"><span class="pre">/</span></code> és <code class="docutils literal notranslate" translate="no"><span class="pre">*</span></code>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">standard_arg</span><span class="p">(</span><span class="n">arg</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">pos_only_arg</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span> <span class="o">/</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">kwd_only_arg</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">arg</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">combined_example</span><span class="p">(</span><span class="n">pos_only</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="n">standard</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">kwd_only</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">pos_only</span><span class="p">,</span> <span class="n">standard</span><span class="p">,</span> <span class="n">kwd_only</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Az első függvénydefiníció, <code class="docutils literal notranslate" translate="no"><span class="pre">standard_arg</span></code>, a legismertebb forma, nem korlátozza a hívási konvenciót, és az argumentumok átadhatók pozíció vagy kulcsszó szerint:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">standard_arg</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">2</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">standard_arg</span><span class="p">(</span><span class="n">arg</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">2</span>
+</pre></div>
+</div>
+<p>A második függvény <code class="docutils literal notranslate" translate="no"><span class="pre">pos_only_arg</span></code> csak pozicionális paraméterek használatára van korlátozva, mivel van egy <code class="docutils literal notranslate" translate="no"><span class="pre">/</span></code> a függvénydefinícióban:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pos_only_arg</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">1</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pos_only_arg</span><span class="p">(</span><span class="n">arg</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">TypeError</span>: <span class="n">pos_only_arg() got some positional-only arguments passed as keyword arguments: 'arg'</span>
+</pre></div>
+</div>
+<p>A harmadik függvény <code class="docutils literal notranslate" translate="no"><span class="pre">kwd_only_arg</span></code> csak kulcsszavas argumentumokat enged meg, amit az a <code class="docutils literal notranslate" translate="no"><span class="pre">*</span></code> a függvény definíciójában:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">kwd_only_arg</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">TypeError</span>: <span class="n">kwd_only_arg() takes 0 positional arguments but 1 was given</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kwd_only_arg</span><span class="p">(</span><span class="n">arg</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">3</span>
+</pre></div>
+</div>
+<p>Az utolsó pedig mindhárom hívási konvenciót használja ugyanabban a függvénydefinícióban:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">combined_example</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">TypeError</span>: <span class="n">combined_example() takes 2 positional arguments but 3 were given</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">combined_example</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">kwd_only</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">1 2 3</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">combined_example</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">standard</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">kwd_only</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">1 2 3</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">combined_example</span><span class="p">(</span><span class="n">pos_only</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">standard</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">kwd_only</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">TypeError</span>: <span class="n">combined_example() got some positional-only arguments passed as keyword arguments: 'pos_only'</span>
+</pre></div>
+</div>
+<p>Végezetül nézzük meg ezt a függvénydefiníciót, amely potenciális ütközést okoz a pozicionális argumentumok között. <code class="docutils literal notranslate" translate="no"><span class="pre">name</span></code>  és a <code class="docutils literal notranslate" translate="no"><span class="pre">**kwds</span></code> amely a <code class="docutils literal notranslate" translate="no"><span class="pre">name</span></code> kulcsként szerepel:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">def</span><span class="w"> </span><span class="nf">foo</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwds</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s1">'name'</span> <span class="ow">in</span> <span class="n">kwds</span>
+</pre></div>
+</div>
+<p>Nincs olyan lehetséges hívás, amely visszaadja a <code class="docutils literal notranslate" translate="no"><span class="pre">True</span></code> mint a kulcsszó <code class="docutils literal notranslate" translate="no"><span class="pre">'name'</span></code>
+mindig az első paraméterhez kötődik. Például:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">foo</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">**</span><span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">TypeError</span>: <span class="n">foo() got multiple values for argument 'name'</span>
+<span class="gp">&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+<p>De a <code class="docutils literal notranslate" translate="no"><span class="pre">/</span></code> (csak pozicionális argumentumok) használatával lehetséges, mivel lehetővé teszi a <code class="docutils literal notranslate" translate="no"><span class="pre">name</span></code> mint pozicionális argumentumot és <code class="docutils literal notranslate" translate="no"><span class="pre">'name'</span></code> mint kulcsszavas argumentumot:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">foo</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">**</span><span class="n">kwds</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="s1">'name'</span> <span class="ow">in</span> <span class="n">kwds</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">foo</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">**</span><span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p>Más szóval, a csak pozicionális paraméterek nevei használhatók a<code class="docutils literal notranslate" translate="no"><span class="pre">**kwds</span></code> félreértés nélkül.</p>
+</section>
+<section id="recap">
+<h4><span class="section-number">4.9.3.5. </span><a class="headerlink" href="#recap" title="Link to this heading">Recap¶</a></h4>
+<p>A használati eset határozza meg, hogy milyen paramétereket használjunk a függvénydefinícióban:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">pos1</span><span class="p">,</span> <span class="n">pos2</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="n">pos_or_kwd</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">kwd1</span><span class="p">,</span> <span class="n">kwd2</span><span class="p">):</span>
+</pre></div>
+</div>
+<p>Iránymutatásként:</p>
+<ul class="simple">
+<li><p>Használja a csak pozicionális opciót, ha azt szeretné, hogy a paraméterek neve ne legyen elérhető a felhasználó számára. Ez akkor hasznos, ha a paraméterneveknek nincs valódi jelentésük, ha a függvény hívásakor az argumentumok sorrendjét akarjuk kikényszeríteni, vagy ha néhány pozicionális paramétert és tetszőleges kulcsszavakat kell felvenni.</p></li>
+<li><p>Csak kulcsszavas használatot akkor használjon, ha a neveknek van jelentésük, és a függvény definíciója érthetőbb, ha a nevek egyértelműek, vagy ha meg akarja akadályozni, hogy a felhasználók az átadott argumentum pozíciójára hagyatkozzanak.</p></li>
+<li><p>Egy API esetében használja a csak pozicionális paramétert, hogy megakadályozza az API módosításainak megtörését, ha a paraméter neve a jövőben módosul.</p></li>
+</ul>
+</section>
+</section>
+<section id="arbitrary-argument-lists">
+<span id="tut-arbitraryargs"></span><h3><span class="section-number">4.9.4. </span><a class="headerlink" href="#arbitrary-argument-lists" title="Link to this heading">T</a>etszőleges argumentumlisták</h3>
+<p id="index-4">Végül a legkevésbé gyakran használt lehetőség annak megadása, hogy egy függvény tetszőleges számú argumentummal hívható.  Ezeket az argumentumokat egy tuple-ba csomagoljuk (lásd <a class="reference internal" href="datastructures.html#tut-tuples"><span class="std std-ref">Tuple-ök és szekvenciák).</span></a> A tetszőleges számú argumentum előtt nulla vagy több normál argumentum is előfordulhat.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="k">def</span><span class="w"> </span><span class="nf">write_multiple_items</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">separator</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
+    <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">separator</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Normális esetben ezek <em>a változó argumentumok</em> a formális paraméterek listájában utolsók lesznek, mert ezek felhalmozzák az összes többi bemeneti argumentumot, amelyet a függvénynek átadunk. Minden olyan formális paraméter, amely a <code class="docutils literal notranslate" translate="no"><span class="pre">*args</span></code>
+paraméter után következő függvényparaméterek "csak kulcsszavas" argumentumok, ami azt jelenti, hogy csak kulcsszóként használhatók, nem pedig pozicionális argumentumként.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">concat</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"/"</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="n">sep</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">concat</span><span class="p">(</span><span class="s2">"earth"</span><span class="p">,</span> <span class="s2">"mars"</span><span class="p">,</span> <span class="s2">"venus"</span><span class="p">)</span>
+<span class="go">'earth/mars/venus'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">concat</span><span class="p">(</span><span class="s2">"earth"</span><span class="p">,</span> <span class="s2">"mars"</span><span class="p">,</span> <span class="s2">"venus"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"."</span><span class="p">)</span>
+<span class="go">'earth.mars.venus'</span>
+</pre></div>
+</div>
+</section>
+<section id="unpacking-argument-lists">
+<span id="tut-unpacking-arguments"></span><h3><span class="section-number">4.9.5. </span><a class="headerlink" href="#unpacking-argument-lists" title="Link to this heading">Argumentumlisták</a> kicsomagolása¶</h3>
+<p>A fordított helyzet akkor fordul elő, amikor az argumentumok már egy listában vagy tuple-ban vannak, de ki kell csomagolni őket egy külön pozicionális argumentumokat igénylő függvényhíváshoz.  Példány, a beépített <a class="reference internal" href="../library/stdtypes.html#range" title="range"><code class="xref py py-func docutils literal notranslate" translate="no"><span class="pre">range()</span></code></a> függvény külön<em>start és</em> <em>stop argumentumokat</em> vár el.  Ha ezek nem állnak külön-külön rendelkezésre, akkor a függvényhívást a <code class="docutils literal notranslate" translate="no"><span class="pre">*</span></code>-operátorral, hogy az argumentumokat egy listaából vagy tuple-ból csomagolja ki:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>            <span class="c1"># normal call with separate arguments</span>
+<span class="go">[3, 4, 5]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">args</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">))</span>            <span class="c1"># call with arguments unpacked from a list</span>
+<span class="go">[3, 4, 5]</span>
+</pre></div>
+</div>
+<p id="index-5">Ugyanígy a szótárak is szállíthatnak kulcsszavas argumentumokat a<code class="docutils literal notranslate" translate="no"><span class="pre">**</span></code>-operátorral:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">parrot</span><span class="p">(</span><span class="n">voltage</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s1">'a stiff'</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">'voom'</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"-- This parrot wouldn't"</span><span class="p">,</span> <span class="n">action</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">' '</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"if you put"</span><span class="p">,</span> <span class="n">voltage</span><span class="p">,</span> <span class="s2">"volts through it."</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">' '</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"E's"</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="s2">"!"</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"voltage"</span><span class="p">:</span> <span class="s2">"four million"</span><span class="p">,</span> <span class="s2">"state"</span><span class="p">:</span> <span class="s2">"bleedin' demised"</span><span class="p">,</span> <span class="s2">"action"</span><span class="p">:</span> <span class="s2">"VOOM"</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">parrot</span><span class="p">(</span><span class="o">**</span><span class="n">d</span><span class="p">)</span>
+<span class="go">-- This parrot wouldn't VOOM if you put four million volts through it. E's bleedin' demised !</span>
+</pre></div>
+</div>
+</section>
+<section id="lambda-expressions">
+<span id="tut-lambda"></span><h3><span class="section-number">4.9.6. </span>Lambda<a class="headerlink" href="#lambda-expressions" title="Link to this heading">kifejezések</a></h3>
+<p>Kis névtelen függvények hozhatók létre a <a class="reference internal" href="../reference/expressions.html#lambda"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">lambda</span></code></a> Ez a függvény két argumentumának összegét adja vissza: <code class="docutils literal notranslate" translate="no"><span class="pre">lambda</span> <span class="pre">a,</span> <span class="pre">b:</span> <span class="pre">a+b</span></code>. A lambda kifejezések mindenütt használhatók, ahol függvényobjektumokra van szükség.  Szintaktikailag egyetlen kifejezésre korlátozódnak.  Szemantikailag csak egy normál függvénydefiníció szintaktikai kiegészítései.  A beágyazott függvénydefiníciókhoz hasonlóan a lambda függvények is hivatkozhatnak változókra a tartalmazó hatókörből:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">make_incrementor</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">+</span> <span class="n">n</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">make_incrementor</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="go">42</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">43</span>
+</pre></div>
+</div>
+<p>A fenti példa egy lambda-kifejezést használ egy függvény visszaadására.  Egy másik felhasználási mód egy kis függvény átadása argumentumként.  Példány, például, <a class="reference internal" href="../library/stdtypes.html#list.sort" title="list.sort"><code class="xref py py-meth docutils literal notranslate" translate="no"><span class="pre">list.sort()</span></code></a>
+egy rendező kulcs függvény <em>kulcsát</em> veszi át, <em>amely</em> lehet egy lambda függvény:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pairs</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="s1">'one'</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s1">'two'</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="s1">'three'</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="s1">'four'</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pairs</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">pair</span><span class="p">:</span> <span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pairs</span>
+<span class="go">[(4, 'four'), (1, 'one'), (3, 'three'), (2, 'two')]</span>
+</pre></div>
+</div>
+</section>
+<section id="documentation-strings">
+<span id="tut-docstrings"></span><h3><span class="section-number">4.9.7. </span>Dokumentációs<a class="headerlink" href="#documentation-strings" title="Link to this heading">sztringek</a></h3>
+<p id="index-6">A dokumentációs sztringek tartalmára és formázására vonatkozó néhány konvenció.</p>
+<p>Az első sor mindig a tárgy céljának rövid, tömör összefoglalása legyen.  A rövidség kedvéért nem szabad kifejezetten megadni az objektum nevét vagy típusát, mivel ezek más módon is elérhetők (kivéve, ha a név történetesen egy függvény működését leíró ige).  Ennek a sornak nagybetűvel kell kezdődnie és ponttal kell végződnie.</p>
+<p>Ha a dokumentációs sztringben több sor van, a második sornak üresnek kell lennie, vizuálisan elválasztva az összefoglalót a leírás többi részétől.  A következő sorok egy vagy több bekezdésből álljanak, amelyek az objektum hívási konvencióit, mellékhatásait stb. írják le.</p>
+<p>A Python elemzője nem szedi le a behúzást a többsoros sztring literálokból Pythonban, így a dokumentációt feldolgozó eszközöknek, ha szükséges, el kell távolítaniuk a behúzást.  Ezt a következő konvenció szerint kell elvégezni. A karakterlánc első<em>sora utáni első</em> nem üres<em>sor</em> határozza meg a teljes dokumentációs sztringek behúzásának mértékét.  (Az első sort nem használhatjuk, mivel az általában a sztring nyitó idézőjeleivel szomszédos, így annak behúzása nem látszik a sztring literáljában).  A sztring összes sorának elejéről eltávolítjuk az ezzel a behúzással "egyenértékű" üres teret.  Kevésbé behúzott sorok nem fordulhatnak elő, de ha előfordulnak, akkor az összes vezető fehérteret el kell távolítani.  A szóközök egyenértékűségét a tabulátorok kiterjesztése után kell vizsgálni (általában 8 szóközig).</p>
+<p>Íme egy példa egy többsoros doksistringre:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">my_function</span><span class="p">():</span>
+<span class="gp">... </span><span class="w">    </span><span class="sd">"""Do nothing, but document it.</span>
+<span class="gp">...</span>
+<span class="gp">... </span><span class="sd">    No, really, it doesn't do anything.</span>
+<span class="gp">... </span><span class="sd">    """</span>
+<span class="gp">... </span>    <span class="k">pass</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">my_function</span><span class="o">.</span><span class="vm">__doc__</span><span class="p">)</span>
+<span class="go">Do nothing, but document it.</span>
+
+<span class="go">No, really, it doesn't do anything.</span>
+</pre></div>
+</div>
+</section>
+<section id="function-annotations">
+<span id="tut-annotations"></span><h3><span class="section-number">4.9.8. </span><a class="headerlink" href="#function-annotations" title="Link to this heading">F</a>unkciómegjegyzések</h3>
+<p id="index-7"><a class="reference internal" href="../reference/compound_stmts.html#function"><span class="std std-ref">A függvényjegyzések</span></a> teljesen opcionális<a class="reference internal" href="../reference/compound_stmts.html#function"><span class="std std-ref">metaadat-információk</span></a> a felhasználó által definiált függvények által használt típusokról (további információkért lásd <span class="target" id="index-8"></span><a class="pep reference external" href="https://peps.python.org/pep-0484/"><strong>PEP 3107 és</strong></a><span class="target" id="index-9"></span><a class="pep reference external" href="https://peps.python.org/pep-0484/"><strong></strong></a> PEP 484).</p>
+<p><a class="reference internal" href="../glossary.html#term-function-annotation"><span class="xref std std-term">Annotációk</span></a> a <code class="xref py py-attr docutils literal notranslate" translate="no"><span class="pre">__annotations__</span></code>
+attribútumában tárolódnak szótárként, és nincs hatásuk a függvény más részeire.  A paraméter megjegyzések a paraméter neve után egy kettősponttal, majd a megjegyzés értékére kiértékelő kifejezéssel definiálhatók.  A visszatérési annotációk egy szó szerinti <code class="docutils literal notranslate" translate="no"><span class="pre">-&gt;</span></code>, amelyet egy kifejezés követ, a paraméterlista és a kettőspont között, amely a függvény végét jelöli. <a class="reference internal" href="../reference/compound_stmts.html#def"><code class="xref std std-keyword docutils literal notranslate" translate="no"><span class="pre">def</span></code></a> utasítás.  A következő példában egy kötelező argumentum, egy opcionális argumentum és a visszatérési érték van megjegyezve:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre translate="no"><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">ham</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">eggs</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'eggs'</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Annotations:"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="vm">__annotations__</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Arguments:"</span><span class="p">,</span> <span class="n">ham</span><span class="p">,</span> <span class="n">eggs</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="n">ham</span> <span class="o">+</span> <span class="s1">' and '</span> <span class="o">+</span> <span class="n">eggs</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="p">(</span><span class="s1">'spam'</span><span class="p">)</span>
+<span class="go">Annotations: {'ham': &lt;class 'str'&gt;, 'return': &lt;class 'str'&gt;, 'eggs': &lt;class 'str'&gt;}</span>
+<span class="go">Arguments: spam eggs</span>
+<span class="go">'spam and eggs'</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="intermezzo-coding-style">
+<span id="tut-codingstyle"></span><h2><span class="section-number">4.10. </span>Intermezzo: Kódolási stílus¶</h2>
+<p id="index-10">Most, hogy hosszabb, összetettebb Python-műveket fogsz írni, itt az ideje, hogy beszéljünk a kódolási <em>stílusról.</em> A legtöbb nyelvet <em>különböző stílusban</em> lehet megírni (vagy tömörebben, formázni <em>)</em>; egyesek olvashatóbbak, mint mások. Mindig jó ötlet, hogy mások számára megkönnyítsük a kódod olvasását, és egy szép kódolási stílus elfogadása óriási segítséget jelent ebben.</p>
+<p>A Python esetében<a class="pep reference external" href="https://peps.python.org/pep-0008/"><strong>a</strong></a> <span class="target" id="index-11"></span><a class="pep reference external" href="https://peps.python.org/pep-0008/"><strong></strong></a> PEP 8 a legtöbb projekt által követett stílusirányelvvé vált; ez egy nagyon olvasható és szemet gyönyörködtető kódolási stílust támogat.  Minden Python-fejlesztőnek el kellene olvasnia valamikor; itt a legfontosabb pontokat kivonatoltuk neked:</p>
+<ul>
+<li><p>Használjon 4 szóközös behúzást, és ne használjon tabulátorokat.</p>
+<p>A 4 szóköz jó kompromisszum a kis behúzás (nagyobb beágyazási mélységet tesz lehetővé) és a nagy behúzás (könnyebb olvashatóság) között.  A tabulátorok zavart okoznak, ezért jobb, ha elhagyjuk őket.</p>
+</li>
+<li><p>A sorokat úgy tekerje fel, hogy ne haladják meg a 79 karaktert.</p>
+<p>Ez segít a kis kijelzővel rendelkező felhasználóknak, és lehetővé teszi, hogy nagyobb kijelzőn több kódfájl egymás mellett legyen.</p>
+</li>
+<li><p>Használjon üres sorokat a függvények és osztályok, valamint a függvényeken belüli nagyobb kódblokkok elválasztására.</p></li>
+<li><p>Ha lehetséges, a megjegyzéseket helyezze saját sorba.</p></li>
+<li><p>Használjon doksistringeket.</p></li>
+<li><p>Használjon szóközöket az operátorok körül és a vesszők után, de ne közvetlenül a zárójeles szerkezeteken belül: <code class="docutils literal notranslate" translate="no"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">f(1,</span> <span class="pre">2)</span> <span class="pre">+</span> <span class="pre">g(3,</span> <span class="pre">4)</span></code>.</p></li>
+<li><p>Az osztályok és függvények elnevezése következetesen; a konvenció a következő<code class="docutils literal notranslate" translate="no"><span class="pre">UpperCamelCase</span></code> az osztályokra és <code class="docutils literal notranslate" translate="no"><span class="pre">lowercase_with_underscores</span></code> a függvények és metódusok esetében.  Mindig használjon <code class="docutils literal notranslate" translate="no"><span class="pre">self</span></code> az első metódusargumentum neveként ( <a class="reference internal" href="classes.html#tut-firstclasses"><span class="std std-ref">az osztályokról</span></a> és <a class="reference internal" href="classes.html#tut-firstclasses"><span class="std std-ref">metódusokról bővebben</span></a> lásd: Az osztályok és metódusok <a class="reference internal" href="classes.html#tut-firstclasses"><span class="std std-ref">első áttekintése</span></a> ).</p></li>
+<li><p>Ne használjon díszes kódolásokat, ha a kódját nemzetközi környezetben kívánja használni.  A Python alapértelmezett, UTF-8, vagy akár a sima ASCII minden esetben a legjobban működik.</p></li>
+<li><p>Hasonlóképpen, ne használjon nem ASCII karaktereket az azonosítókban, ha csak a legkisebb esélye is van annak, hogy más nyelvet beszélő emberek olvassák vagy karbantartják a kódot.</p></li>
+</ul>
+<p class="rubric">Lábjegyzetek</p>
+</section>
+</section><div class="clearer"></div></body></html>
